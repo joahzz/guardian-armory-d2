@@ -22,11 +22,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
+      - run: python tools/weapons.py
       - run: python tools/rotation.py
-      - run: python tools/profile.py
+      - run: python tools/defs.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rotation.json profile.json img
-          git diff --cached --quiet || (git commit -m "Update rotation and profile data" && git push)
+          git add weapons.json rotation.json defs.json img
+          git diff --cached --quiet || (git commit -m "Daily data update" && git push)

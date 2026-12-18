@@ -1,0 +1,126 @@
+# Rebuilds weapons.json and the weapon/perk image sheets when Bungie's game data changes.
+import sys,os,json,re,urllib.request,concurrent.futures as cf
+sys.path.insert(0,os.path.dirname(__file__))
+import manifest
+from manifest import L
+from PIL import Image
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/';O=ROOT+'img/'
+R=os.environ.get('D2RAW') or ROOT+'.cache/raw/'
+J=ROOT+'weapons.json';old=json.load(open(J)) if os.path.exists(J) else {}
+ver=os.environ.get('D2VER') or manifest.api('/Destiny2/Manifest/')['version']
+if old.get('v')==ver and not os.environ.get('D2FORCE'):print('weapons up to date',ver);sys.exit(0)
+I=L('DestinyInventoryItemDefinition');P=L('DestinyPlugSetDefinition');DT=L('DestinyDamageTypeDefinition')
+S=L('DestinyStatDefinition');G=L('DestinyStatGroupDefinition')
+SN=['Rounds Per Minute','Draw Time','Charge Time','Impact','Blast Radius','Velocity','Range','Shield Duration','Guard Resistance','Charge Rate','Guard Endurance','Swing Speed','Accuracy','Stability','Handling','Reload Speed','Aim Assistance','Zoom','Airborne Effectiveness','Ammo Generation','Recoil Direction','Magazine','Ammo Capacity']
+def si(h):
+  n=S.get(str(h),{}).get('displayProperties',{}).get('name','')
+  return SN.index(n) if n in SN else -1
+PERKS=4241085061; INTR=3956125808
+def nm(h): return I.get(str(h),{}).get('displayProperties',{}).get('name','')
+best={}
+for d in I.values():
+  if d.get('itemType')!=3 or d.get('redacted'): continue
+  n=d.get('displayProperties',{}).get('name')
+  t=d.get('inventory',{}).get('tierTypeName')
+  if not n or t not in('Legendary','Exotic'): continue
+  if 3109687656 in d.get('itemCategoryHashes',[]): continue  # dummies
+  if not d.get('collectibleHash'): continue
+  s=d.get('sockets')
+  if not s: continue
+  k=n
+  if k not in best or d.get('index',0)>best[k].get('index',0): best[k]=d
+perks={}
+def addp(h):
+  p=I.get(str(h))
+  if not p: return None
+  dn=p['displayProperties']
+  if str(h) not in perks:
+    desc=dn.get('description','')
+    m=[[si(x['statTypeHash']),x['value']] for x in p.get('investmentStats',[]) if not x.get('isConditionallyActive') and si(x['statTypeHash'])>=0 and x['value']]
+    perks[str(h)]=[dn['name'],re.sub(r'\s+',' ',desc)[:400],p.get('itemTypeDisplayName',''),m]
+  return str(h)
+out=[]
+def stats(d):
+  st=d.get('stats',{});g=G.get(str(st.get('statGroupHash')),{})
+  r=[]
+  for x in g.get('scaledStats',[]):
+    i=si(x['statHash']);v=st.get('stats',{}).get(str(x['statHash']),{}).get('value')
+    if i>=0 and v is not None: r.append([i,v])
+  return r
+for d in best.values():
+  s=d['sockets']; E=s['socketEntries']
+  cats={c['socketCategoryHash']:c['socketIndexes'] for c in s.get('socketCategories',[])}
+  frame=''
+  for i in cats.get(INTR,[]):
+    frame=nm(E[i].get('singleInitialItemHash'))
+  cols=[]
+  for i in cats.get(PERKS,[]):
+    e=E[i]
+    ps=e.get('randomizedPlugSetHash') or e.get('reusablePlugSetHash')
+    hs=[]
+    if ps and str(ps) in P:
+      hs=[x['plugItemHash'] for x in P[str(ps)]['reusablePlugItems'] if x.get('currentlyCanRoll',True)]
+    elif e.get('singleInitialItemHash'):
+      hs=[e['singleInitialItemHash']]
+    seen={};col=[]
+    for h in hs:
+      p=I.get(str(h))
+      if not p or not p['displayProperties'].get('name'): continue
+      pc=p.get('plug',{}).get('plugCategoryIdentifier','')
+      if 'tracker' in pc or 'shader' in pc or 'masterwork' in pc: continue
+      tn=p.get('itemTypeDisplayName','')
+      name=p['displayProperties']['name']
+      if name in seen or name.startswith('Empty '): continue
+      if tn.startswith('Enhanced'): continue
+      seen[name]=1; col.append(addp(h))
+    if col: cols.append(col)
+  out.append({'h':d['hash'],'n':d['displayProperties']['name'],'t':d.get('itemTypeDisplayName',''),
+   'r':1 if d['inventory']['tierTypeName']=='Exotic' else 0,
+   'e':DT.get(str(d.get('defaultDamageTypeHash')),{}).get('displayProperties',{}).get('name',''),
+   'a':d.get('equippingBlock',{}).get('ammoType',0),'f':frame,'p':cols,
+   's':stats(d),
+   'x':re.sub(r'\s+',' ',d.get('flavorText',''))[:240]})
+out.sort(key=lambda w:w['n'])
+# images
+for s in('icon','shot','perk'):os.makedirs(R+s,exist_ok=True)
+jobs=[]
+for w in out:
+  d=I[str(w['h'])]
+  if d['displayProperties'].get('icon'):jobs.append((d['displayProperties']['icon'],R+'icon/%d.jpg'%w['h']))
+  if d.get('screenshot'):jobs.append((d['screenshot'],R+'shot/%d.jpg'%w['h']))
+for h in perks:
+  ic=I[h]['displayProperties'].get('icon')
+  if ic:jobs.append((ic,R+'perk/%s.png'%h))
+def get(j):
+  u,f=j
+  if os.path.exists(f) and os.path.getsize(f)>0:return 0
+  for a in range(4):
+    try:urllib.request.urlretrieve('https://www.bungie.net'+u,f);return 0
+    except Exception:pass
+  return 1
+with cf.ThreadPoolExecutor(16) as ex:fails=sum(ex.map(get,jobs))
+print(len(jobs),'images',fails,'failed')
+for k in range(0,len(out),100):
+  sh=Image.new('RGB',(960,960),(20,20,24))
+  for j,w in enumerate(out[k:k+100]):
+    f=R+'icon/%d.jpg'%w['h']
+    if os.path.exists(f):sh.paste(Image.open(f).convert('RGB').resize((96,96)),((j%10)*96,(j//10)*96))
+  sh.save(O+'i%d.webp'%(k//100),quality=80)
+for i,w in enumerate(out):w['i']=i
+os.makedirs(O+'g',exist_ok=True)
+for f in os.listdir(O+'g'):os.remove(O+'g/'+f)
+withshot=[w for w in out if os.path.exists(R+'shot/%d.jpg'%w['h'])]
+for k in range(0,len(withshot),4):
+  sh=Image.new('RGB',(1600,900),(20,20,24))
+  for j,w in enumerate(withshot[k:k+4]):
+    sh.paste(Image.open(R+'shot/%d.jpg'%w['h']).convert('RGB').resize((800,450)),((j%2)*800,(j//2)*450));w['g']=[k//4,j]
+  sh.save(O+'g/%d.jpg'%(k//4),quality=70,optimize=True)
+ks=list(perks);C=30;rows=(len(ks)+C-1)//C
+sh=Image.new('RGBA',(C*48,rows*48),(0,0,0,0))
+for i,h in enumerate(ks):
+  f=R+'perk/%s.png'%h
+  if os.path.exists(f):sh.paste(Image.open(f).convert('RGBA').resize((48,48)),((i%C)*48,(i//C)*48))
+  perks[h].append(i)
+sh.save(O+'p.webp',quality=85)
+json.dump({'w':out,'p':perks,'sn':SN,'pc':[C,rows],'v':ver},open(J,'w'),separators=(',',':'))
+print(len(out),'weapons',len(perks),'perks')
