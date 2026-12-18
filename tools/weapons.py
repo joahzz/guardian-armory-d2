@@ -10,13 +10,22 @@ J=ROOT+'weapons.json';old=json.load(open(J)) if os.path.exists(J) else {}
 ver=os.environ.get('D2VER') or manifest.api('/Destiny2/Manifest/')['version']
 if old.get('v')==ver and not os.environ.get('D2FORCE'):print('weapons up to date',ver);sys.exit(0)
 I=L('DestinyInventoryItemDefinition');P=L('DestinyPlugSetDefinition');DT=L('DestinyDamageTypeDefinition')
-S=L('DestinyStatDefinition');G=L('DestinyStatGroupDefinition')
+S=L('DestinyStatDefinition');G=L('DestinyStatGroupDefinition');CO=L('DestinyCollectibleDefinition')
 SN=['Rounds Per Minute','Draw Time','Charge Time','Impact','Blast Radius','Velocity','Range','Shield Duration','Guard Resistance','Charge Rate','Guard Endurance','Swing Speed','Accuracy','Stability','Handling','Reload Speed','Aim Assistance','Zoom','Airborne Effectiveness','Ammo Generation','Recoil Direction','Magazine','Ammo Capacity']
 def si(h):
   n=S.get(str(h),{}).get('displayProperties',{}).get('name','')
   return SN.index(n) if n in SN else -1
 PERKS=4241085061; INTR=3956125808
 def nm(h): return I.get(str(h),{}).get('displayProperties',{}).get('name','')
+clean=lambda x:re.sub(r'^Source:\s*','',re.sub(r'\s+',' ',x or '').strip())
+bad=lambda x:not x or x.startswith('Random Perks')
+SRCN={}
+for c in CO.values():
+  x=clean(c.get('sourceString'))
+  if not bad(x):SRCN.setdefault(c['displayProperties'].get('name'),x)
+def src(d):
+  x=clean(CO.get(str(d.get('collectibleHash')),{}).get('sourceString'))
+  return SRCN.get(d['displayProperties']['name'],'') if bad(x) else x
 best={}
 for d in I.values():
   if d.get('itemType')!=3 or d.get('redacted'): continue
@@ -62,6 +71,10 @@ for d in best.values():
       hs=[x['plugItemHash'] for x in P[str(ps)]['reusablePlugItems'] if x.get('currentlyCanRoll',True)]
     elif e.get('singleInitialItemHash'):
       hs=[e['singleInitialItemHash']]
+    # origin traits often sit in the socket's own list, not in a plug set
+    extra=[e.get('singleInitialItemHash')]+[x['plugItemHash'] for x in e.get('reusablePlugItems',[])]
+    if any('Origin' in I.get(str(h),{}).get('itemTypeDisplayName','') for h in hs+extra):
+      hs=hs+[h for h in extra if h and h not in hs]
     seen={};col=[]
     for h in hs:
       p=I.get(str(h))
@@ -79,7 +92,8 @@ for d in best.values():
    'e':DT.get(str(d.get('defaultDamageTypeHash')),{}).get('displayProperties',{}).get('name',''),
    'a':d.get('equippingBlock',{}).get('ammoType',0),'f':frame,'p':cols,
    's':stats(d),
-   'x':re.sub(r'\s+',' ',d.get('flavorText',''))[:240]})
+   'x':re.sub(r'\s+',' ',d.get('flavorText',''))[:240],
+   'o':src(d)})
 out.sort(key=lambda w:w['n'])
 # images
 for s in('icon','shot','perk'):os.makedirs(R+s,exist_ok=True)

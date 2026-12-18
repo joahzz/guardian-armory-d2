@@ -171,7 +171,7 @@ select{min-height:50px;padding:8px 12px;border:1px solid var(--line);border-radi
 .mod small{display:block;color:#c9c3b6;font-size:13px;line-height:1.35;margin-top:2px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#080808;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 #toast.on{opacity:1}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(#ind){transition:none!important}}
 @media(max-width:600px){.grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px 8px}.t h3{font-size:13px}.sr{grid-template-columns:8.4em minmax(0,1fr) 2.4em}.pk{width:44px;height:44px}.pk .pi{width:36px;height:36px}}
 
 
@@ -425,7 +425,7 @@ nav a[aria-current]::after{content:"";position:absolute;left:8px;right:8px;botto
 .ch,.seal,.ci,.xi,.cs,.mod{transition:box-shadow .2s,transform .2s}
 .seal:hover,.ci:hover,.xi:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px #ffffff55}
 .empty{border:1px dashed var(--fr2);background:#0e0e0e99}
-@media(prefers-reduced-motion:reduce){body::before,.hero,.crest,.crest .shine,main section:not([hidden]),nav a[aria-current]::after{animation:none!important}.t .sh::before{display:none}}
+@media(prefers-reduced-motion:reduce){body::before,.hero,.crest,.crest .shine,nav a[aria-current]::after{animation:none!important}.t .sh::before{display:none}}
 /* compact filters */
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 .srch{grid-column:1/-1}
@@ -494,7 +494,7 @@ main section.go-r{animation:secR .26s cubic-bezier(.2,.8,.2,1)}
 main section.go-l{animation:secL .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes secR{from{opacity:0;transform:translate3d(18px,0,0)}}
 @keyframes secL{from{opacity:0;transform:translate3d(-18px,0,0)}}
-@media(prefers-reduced-motion:reduce){main section.go-r,main section.go-l,nav a[aria-current]{animation:none}main section.go-r::before,main section.go-l::before{display:none}#ind{transition:none}}
+
 /* pve/pvp: compact on phone */
 .others{display:grid;gap:6px}
 .others .rc{min-height:86px;align-items:center}
@@ -611,7 +611,7 @@ main.wrap{padding-top:18px;padding-bottom:40px}
 #sweep.sl{animation:swL .5s cubic-bezier(.3,.6,.3,1)}
 @keyframes swR{0%{opacity:1;transform:translate3d(-45vw,0,0)}100%{opacity:0;transform:translate3d(100vw,0,0)}}
 @keyframes swL{0%{opacity:1;transform:translate3d(100vw,0,0)}100%{opacity:0;transform:translate3d(-45vw,0,0)}}
-@media(prefers-reduced-motion:reduce){#sweep{display:none}}
+
 /* custom dropdowns */
 .dd{min-height:42px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border:1px solid #e2bf3a3d;background:#0e0e0e;font:600 14px Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f4efe4;text-align:left}
 .dd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -789,6 +789,18 @@ main section.go-r,main section.go-l{will-change:transform,opacity}
 .chars .ch{display:none}
 .chars .ch.on{display:block;animation:rise .25s ease-out}
 }
+.wsrc{margin:14px 18px 4px;padding:10px 14px;border:1px solid #e2bf3a33;border-left:2px solid var(--exo);background:#0c0c0c;display:flex;flex-direction:column;gap:2px}
+.wsrc span{font:600 11px Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.wsrc b{font-weight:500;color:#f4efe4;font-size:15px}
+@media(min-width:900px){@keyframes secR{from{opacity:0;transform:translate3d(36px,0,0)}}@keyframes secL{from{opacity:0;transform:translate3d(-36px,0,0)}}
+main section.go-r,main section.go-l{animation-duration:.34s!important}#sweep{width:30vw;background:linear-gradient(90deg,transparent,#e8c23c2e 40%,#fff3c455 50%,#e8c23c2e 60%,transparent)}
+#sweep.sr,#sweep.sl{animation-duration:.6s}}
+.pk::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #ffe9a8;opacity:0;pointer-events:none}
+.pk.pop{animation:pkPop .42s cubic-bezier(.3,1.6,.5,1)!important}
+.pk.pop::before{animation:pkRing .55s ease-out}
+.pk.unpop{animation:pkOut .25s ease-out}
+@keyframes pkPop{0%{transform:scale(.82)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes pkRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes pkOut{0%{transform:scale(1)}40%{transform:scale(.86)}100%{transform:scale(1)}}
 /* vault */
 a.vbtn{display:inline-flex;align-items:center;text-decoration:none}
 .vcard{max-width:520px;margin:10px auto;padding:22px 20px;border:1px solid #e2bf3a3d;background:linear-gradient(180deg,#141108,#0a0a0a 60%)}
@@ -831,7 +843,7 @@ a.vbtn{display:inline-flex;align-items:center;text-decoration:none}
 <section id="v-weapons">
 <div class="bar">
 <div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-<input id="q" type="search" placeholder="Search weapons or perks" aria-label="Search weapons or perks" autocomplete="off"></div>
+<input id="q" type="search" placeholder="Search weapons, perks or where to get them" aria-label="Search weapons, perks or sources" autocomplete="off"></div>
 <select id="type" aria-label="Weapon type" hidden><option value="">All types</option></select><button type="button" class="dd" data-for="type" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 <select id="sort" aria-label="Sort" hidden><option value="n">A to Z</option><option value="t">By type</option></select><button type="button" class="dd" data-for="sort" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div>
@@ -965,6 +977,7 @@ function drawSheet(){
   <div class="hchips"><span>${eli(w.e)}${esc(w.e)}</span><span>${ammoI(w.a)}${AMMO[w.a]||''}</span>${w.f?`<span class="fr">${esc(w.f)}</span>`:''}</div></div>
   <span class="ic big" style="${icn(w)}"></span></div>
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
+  ${w.o?`<div class="wsrc"><span>How to get it</span><b>${esc(w.o)}</b></div>`:''}
   ${statsHtml(w,1)}
   <div class="sec"><h4>Perks</h4>
   <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}" title="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')}</div>
@@ -988,6 +1001,7 @@ $('pn').addEventListener('click',e=>{
     const c=+b.dataset.c,p=b.dataset.p;
     if(pick[c]===p){delete pick[c];focusP=p}else{pick[c]=p;focusP=p}
     b.parentNode.querySelectorAll('.pk').forEach(x=>x.setAttribute('aria-pressed',pick[c]===x.dataset.p));
+    b.classList.remove('pop','unpop');void b.offsetWidth;b.classList.add(pick[c]===p?'pop':'unpop');clearTimeout(b._pt);b._pt=setTimeout(()=>b.classList.remove('pop','unpop'),600);
     $('stats')&&($('stats').outerHTML=statsHtml(cur));
     $('info').outerHTML=infoHtml();$('picked').outerHTML=pickedHtml();
     upd();
@@ -1306,7 +1320,7 @@ async function load(){
     for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent=`Loading weapons… ${(got/1024|0)} KB`}
     const d=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
     P=d.p;W=d.w;SN=d.sn;PC=d.pc;
-    W.forEach(w=>{byHash[w.h]=w;w.q=(w.n+' '+w.t+' '+w.f+' '+w.p.flat().map(p=>(P[p]||[])[0]).join(' ')).toLowerCase()});
+    W.forEach(w=>{byHash[w.h]=w;w.q=(w.n+' '+w.t+' '+w.f+' '+(w.o||'')+' '+w.p.flat().map(p=>(P[p]||[])[0]).join(' ')).toLowerCase()});
     [...new Set(W.map(w=>w.t))].sort().forEach(t=>{const o=document.createElement('option');o.value=o.textContent=t;$('type').append(o)});
     $('load').remove();
     if(hold.st){Object.assign(st,hold.st);$('q').value=st.q;$('type').value=st.type;$('sort').value=st.sort}ddSync();
