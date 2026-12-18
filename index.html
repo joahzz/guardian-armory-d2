@@ -821,6 +821,17 @@ main section.go-r,main section.go-l{animation-duration:.34s!important}#sweep{wid
 #ptip p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#dcd6c9}
 #ptip .tm{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font:600 12px Rajdhani,sans-serif;letter-spacing:.06em}
 #ptip .up{color:var(--up)}#ptip .dn{color:var(--dn)}
+/* popular rolls */
+.rr .rrm{margin:0 0 10px}.rrone{font:600 12px Rajdhani,sans-serif;letter-spacing:.14em;color:var(--mute);margin:-4px 0 8px}
+.rrow{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) 92px;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border:1px solid #ffffff14;background:#0c0c0c;text-align:left;transition:border-color .15s,background .15s}
+.rrow:hover{border-color:#e2bf3a66}.rrow.on{border-color:var(--exo);background:linear-gradient(90deg,#e2bf3a1f,#0c0c0c 70%)}
+.rrow .rk{font:700 16px Rajdhani,sans-serif;color:#ffe9a8;text-align:center}
+.rp{display:flex;flex-wrap:wrap;gap:4px 10px}.rpk{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.1 Rajdhani,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#dcd6c9}
+.rpk .pi{width:26px;height:26px;border-radius:50%;background-color:#1c1c1c;flex:none}.rpk em{font-style:normal}
+.rn{position:relative;font:600 12px Rajdhani,sans-serif;letter-spacing:.06em;color:var(--mute);text-align:right;padding-bottom:5px}.rn b{color:#f4efe4;font-size:14px}
+.rn i{position:absolute;right:0;bottom:0;height:2px;background:var(--exo);opacity:.8}
+.rrnote{font-size:12px;color:var(--mute);margin:6px 0 0}
+@media(max-width:600px){.rrow{grid-template-columns:18px minmax(0,1fr) 54px;gap:8px;padding:7px 8px}.rpk em{display:none}.rpk .pi{width:30px;height:30px}.rn{font-size:11px}}
 /* craftable */
 .t.cr .ic::after{background:#d9463b!important}
 .hchips .crf{border-color:#d9463b!important;color:#ffb3ab!important}
@@ -994,8 +1005,21 @@ function tipShow(b){const q=P[b.dataset.p];if(!q)return;
   let y=r.top-hh-10;if(y<8)y=r.bottom+10;
   tip.style.left=x+'px';tip.style.top=y+'px';void tip.offsetWidth;tip.classList.add('on')}
 function tipHide(){tip.classList.remove('on');tip.style.display='none'}
-document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.pk');if(b&&b!==tipShow.cur){tipShow.cur=b;tipShow(b)}else if(!b&&tipShow.cur){tipShow.cur=null;tipHide()}});
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.pk,.rpk');if(b&&b!==tipShow.cur){tipShow.cur=b;tipShow(b)}else if(!b&&tipShow.cur){tipShow.cur=null;tipHide()}});
 addEventListener('scroll',tipHide,true);document.addEventListener('pointerdown',()=>{tipShow.cur=null;tipHide()});
+/* community recommended rolls (DIM wish list) */
+let RR=null,rrP=null,rrM='pve';
+const loadRR=()=>rrP=rrP||fetch('rolls.json').then(r=>r.json()).then(d=>{RR=d;if(cur)drawSheet()}).catch(()=>{rrP=null});
+function rollsHtml(w){
+  if(!RR){loadRR();return ''}
+  const all=RR[w.h]||[];if(!all.length)return '';
+  const ms=['pve','pvp'].filter(m=>all.some(r=>r[0]===m));if(!ms.includes(rrM))rrM=ms[0];
+  const rs=all.filter(r=>r[0]===rrM),top=rs[0]?.[2]||1;
+  return `<div class="sec rr" id="rr"><h4>Popular rolls</h4>
+  ${ms.length>1?`<div class="seg rrm">${ms.map(m=>`<button class="chip" data-rm="${m}" aria-pressed="${rrM===m}">${m==='pve'?'PvE':'PvP'}</button>`).join('')}</div>`:`<div class="rrone">${rrM==='pve'?'PvE':'PvP'}</div>`}
+  ${rs.map((r,k)=>{const on=r[1].every((p,i)=>!p||pick[i]===p);return `<button class="rrow${on?' on':''}" data-rr="${k}"><span class="rk">${k+1}</span><span class="rp">${r[1].map(p=>p?`<span class="rpk" data-p="${p}">${pic(p)}<em>${esc((P[p]||[])[0])}</em></span>`:'').join('')}</span><span class="rn"><i style="width:${Math.round(r[2]/top*100)}%"></i><b>${r[2]}</b> pick${r[2]===1?'':'s'}</span></button>`}).join('')}
+  <p class="rrnote">From the community god-roll list DIM uses. Tap a roll to select its perks.</p></div>`;
+}
 function infoHtml(){
   const p=focusP;
   if(!p)return `<div class="info" id="info"><small>Tap a perk to add it to your roll. On PC, hover a perk to see what it does.</small></div>`;
@@ -1018,6 +1042,7 @@ function drawSheet(){
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
   ${w.o?`<div class="wsrc"><span>How to get it</span><b>${esc(w.o)}</b></div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
   ${statsHtml(w,1)}
+  ${rollsHtml(w)}
   <div class="sec"><h4>Perks</h4>
   <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')}</div>
   ${infoHtml()}${pickedHtml()}
@@ -1036,6 +1061,9 @@ $('pn').addEventListener('click',e=>{
     addRoll({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:w.h,n:w.n,p:ps,note:$('rn').value.slice(0,200),t:Date.now()});
     pick={};focusP=null;$('rn').value='';toast('Roll saved');drawSheet();return;
   }
+  if(b.dataset.rm){rrM=b.dataset.rm;$('rr').outerHTML=rollsHtml(cur);return}
+  if(b.dataset.rr!=null){const r=(RR[cur.h]||[]).filter(x=>x[0]===rrM)[+b.dataset.rr];if(!r)return;pick={};r[1].forEach((p,i)=>{if(p)pick[i]=p});focusP=r[1].filter(Boolean).pop()||null;drawSheet();
+    document.querySelectorAll('#pn .pk[aria-pressed=true]').forEach((x,i)=>{x.classList.add('pop');setTimeout(()=>x.classList.remove('pop'),600+i*40)});toast('Roll selected');return}
   if(b.classList.contains('pk')){
     const c=+b.dataset.c,p=b.dataset.p;
     if(pick[c]===p){delete pick[c];focusP=p}else{pick[c]=p;focusP=p}
