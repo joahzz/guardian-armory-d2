@@ -974,7 +974,7 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 const LS='d2v-saved';
 const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}};
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(saved))}catch(e){}};
-function local(){db=null;saved=lsLoad();where='this browser only';drawSaved()}
+function local(){db=null;try{navigator.storage?.persist?.()}catch(e){}saved=lsLoad();where='this browser only';drawSaved()}
 async function initDb(){
   try{
     const c=window.claude;if(!c?.use)return local();
