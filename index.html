@@ -973,8 +973,9 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 /* ---- storage: private per-person db, else this browser ---- */
 const LS='d2v-saved';
 const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}};
-const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(saved))}catch(e){}};
-function local(){db=null;try{navigator.storage?.persist?.()}catch(e){}saved=lsLoad();where='this browser only';drawSaved()}
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(saved));localStorage.setItem(LS+'-del',JSON.stringify(DEL))}catch(e){}};
+let DEL={};try{DEL=JSON.parse(localStorage.getItem('d2v-saved-del')||'{}')}catch(e){}
+function local(){db=null;try{navigator.storage?.persist?.()}catch(e){}saved=lsLoad();where=window.D2_SYNC_URL?'this browser until you sign in with Bungie, then they show on every device you sign in on':'this browser only';drawSaved()}
 async function initDb(){
   try{
     const c=window.claude;if(!c?.use)return local();
@@ -988,11 +989,11 @@ async function initDb(){
 }
 async function addRoll(r){
   if(db){try{await db.collection('data/users/'+uid).doc(r.id).set(r);return}catch(e){toast('Could not save to your account, saved in this browser');db=null}}
-  saved.unshift(r);lsSave();drawSaved();
+  saved.unshift(r);lsSave();drawSaved();pushRolls();
 }
 async function delRoll(id){
   if(db){try{await db.collection('data/users/'+uid).doc(id).delete();return}catch(e){}}
-  saved=saved.filter(r=>r.id!==id);lsSave();drawSaved();
+  saved=saved.filter(r=>r.id!==id);DEL[id]=Date.now();lsSave();drawSaved();pushRolls();
 }
 
 /* ---- list ---- */
@@ -1287,7 +1288,7 @@ async function fresh(force){
 const signed=()=>!!(LV.key&&LV.tok);
 const chr=id=>LV.chars.find(c=>c.id===id);
 const locN=l=>l==='v'?'Vault':chr(l)?.c||'';
-function signOut(quiet){LV.tok=null;LV.items=[];LV.chars=[];LV.mid='';LV.raw=null;PRO=null;gSel=-1;setTimeout(()=>{drawProf();hsub()});try{localStorage.removeItem(TK)}catch(e){}if(!quiet)toast('Signed out');drawVault()}
+function signOut(quiet){if(window.D2_SYNC_URL)where='this browser until you sign in with Bungie, then they show on every device you sign in on';LV.tok=null;LV.items=[];LV.chars=[];LV.mid='';LV.raw=null;PRO=null;gSel=-1;setTimeout(()=>{drawProf();hsub()});try{localStorage.removeItem(TK)}catch(e){}if(!quiet)toast('Signed out');drawVault()}
 const ERR={1671:'Go to orbit or a social space to equip.',1641:'You can only equip one exotic weapon and one exotic armor piece.',1623:'No room on that character for this slot.',1642:'No room in the vault.',1634:'That item can\'t be moved.',36:'Bungie is busy. Wait a few seconds and try again.',51:'Bungie is busy. Wait a few seconds and try again.'};
 async function bapi(path,body,again){
   if(LV.tok)await fresh();
@@ -1366,6 +1367,23 @@ function applyLive(){
     chars:LV.chars.map(c=>({...c,title:ttl(c.th),gear:LV.items.filter(x=>x.loc===c.id&&x.eq).map(x=>({s:SLOT[x.b],n:x.n,t:x.t,r:x.x?'Exotic':'Legendary',mw:x.mw,wm:x.wm?BN+x.wm:null,h:x.h,img:x.ic?BN+x.ic:null}))}))};
   if(gSel>=PRO.chars.length)gSel=-1;drawProf();hsub();
 }
+/* ---- saved rolls sync: kept on the player's Bungie account via the sync server ---- */
+let syncT=null,syncing=null;
+async function syncReq(method,body){
+  await fresh();const r=await fetch(window.D2_SYNC_URL+'/rolls',{method,headers:{Authorization:'Bearer '+LV.tok.at,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  if(!r.ok)throw new Error('sync '+r.status);return r.json()}
+async function syncRolls(){
+  if(!window.D2_SYNC_URL||!signed()||syncing)return syncing;
+  syncing=(async()=>{try{
+    const rm=await syncReq('GET');const del={...(rm.del||{})};for(const[k,t]of Object.entries(DEL))if(!del[k]||del[k]<t)del[k]=t;
+    const by={};for(const r of [...(rm.rolls||[]),...saved])if(r&&r.id&&!del[r.id])by[r.id]=r;
+    const m=Object.values(by).sort((a,b)=>(b.t||0)-(a.t||0));
+    const changed=JSON.stringify(m)!==JSON.stringify(rm.rolls||[])||Object.keys(del).length!==Object.keys(rm.del||{}).length;
+    saved=m;DEL=del;where='your Bungie account, so they show on every device you sign in on';lsSave();drawSaved();if(cur)drawSheet();
+    if(changed)await syncReq('PUT',{rolls:saved,del:DEL});
+  }catch(e){}finally{syncing=null}})();return syncing}
+function pushRolls(){if(!window.D2_SYNC_URL||!signed())return;clearTimeout(syncT);syncT=setTimeout(()=>{syncReq('PUT',{rolls:saved,del:DEL}).catch(()=>toast('Saved here, but could not sync. It will try again.'))},500)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncRolls()});
 /* ---- moving gear ---- */
 const tx=(x,toVault,cid)=>bapi('/Destiny2/Actions/Items/TransferItem/',{itemReferenceHash:x.h,stackSize:1,transferToVault:toVault,itemId:x.id,characterId:cid,membershipType:LV.mt});
 async function equip(x){await bapi('/Destiny2/Actions/Items/EquipItem/',{itemId:x.id,characterId:x.loc,membershipType:LV.mt});LV.items.forEach(y=>{if(y.loc===x.loc&&y.b===x.b)y.eq=false});x.eq=true}
@@ -1457,7 +1475,7 @@ async function load(){
     if(hold.cur)open(hold.cur);
   }catch(e){$('load').textContent='Could not load the weapon list. Reload the page to try again.'}
 }
-const start=async d=>{hold=d||{};load();initDb();loadRot();loadProf();await finishAuth();route();if(signed())loadLive()};
+const start=async d=>{hold=d||{};load();initDb();loadRot();loadProf();await finishAuth();route();if(signed()){loadLive();syncRolls()}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
