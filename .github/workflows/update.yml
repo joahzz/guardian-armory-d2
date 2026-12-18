@@ -1,0 +1,32 @@
+name: Update data
+on:
+  schedule:
+    - cron: "20 17 * * *"   # daily, just after reset
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update-data
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      D2KEY: ${{ secrets.D2KEY }}
+      D2MID: "4611686018493644142"
+      D2MTYPE: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for API key
+        run: |
+          if [ -z "$D2KEY" ]; then echo "Add a repository secret named D2KEY with your Bungie API key."; exit 1; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python tools/rotation.py
+      - run: python tools/profile.py
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rotation.json profile.json img
+          git diff --cached --quiet || (git commit -m "Update rotation and profile data" && git push)
