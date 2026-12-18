@@ -1054,12 +1054,12 @@ function drawSheet(){
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
   ${w.o?`<div class="wsrc"><span>How to get it</span><b>${esc(w.o)}</b></div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
   ${statsHtml(w,1)}
-  ${rollsHtml(w)}
   <div class="sec"><h4>Perks</h4>
   <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')}</div>
   ${infoHtml()}${pickedHtml()}
   ${mine.length?`<p class="note">You have ${mine.length} saved roll${mine.length>1?'s':''} for this weapon. Their perks have a gold dot.</p>`:''}
-  <p><a class="lk" href="https://www.light.gg/db/items/${w.h}/" target="_blank" rel="noopener">Open on light.gg ↗</a></p></div></div>
+  <p><a class="lk" href="https://www.light.gg/db/items/${w.h}/" target="_blank" rel="noopener">Open on light.gg ↗</a></p></div>
+  ${rollsHtml(w)}</div>
   <div class="act"><input id="rn" placeholder="Note, e.g. PvE add clear roll" aria-label="Note for this roll" value="${esc(note)}"><button class="ghost" id="clr">Clear</button><button class="go" id="sv">Save roll</button></div>`;
   upd();
 }
