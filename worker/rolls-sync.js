@@ -4,7 +4,7 @@
 // It also does the Bungie sign-in token exchange with the app's client secret (BUNGIE_SECRET,
 // set as a Secret in the Cloudflare dashboard), so sign-in lasts ~90 days and the secret stays private.
 const ORIGINS = ['https://joahzz.github.io'];
-const MAX = 256 * 1024;
+const MAX = 512 * 1024;
 
 const cors = (o) => ({
   'Access-Control-Allow-Origin': ORIGINS.includes(o) ? o : ORIGINS[0],
@@ -61,15 +61,17 @@ export default {
     const key = 'u:' + id;
     if (req.method === 'GET') {
       const v = await env.KV.get(key);
-      return json(o, v ? JSON.parse(v) : { rolls: [], del: {} });
+      return json(o, v ? JSON.parse(v) : { rolls: [], del: {}, x: {} });
     }
     if (req.method === 'PUT') {
       const t = await req.text();
       if (t.length > MAX) return json(o, { error: 'too big' }, 413);
       let d;
       try { d = JSON.parse(t); } catch { return json(o, { error: 'bad json' }, 400); }
-      if (!Array.isArray(d.rolls) || typeof d.del !== 'object') return json(o, { error: 'bad data' }, 400);
-      await env.KV.put(key, JSON.stringify({ rolls: d.rolls.slice(0, 2000), del: d.del }));
+      if (!Array.isArray(d.rolls) || !d.del || typeof d.del !== 'object') return json(o, { error: 'bad data' }, 400);
+      // x: loadouts, item tags and weekly checklist ticks
+      const x = d.x && typeof d.x === 'object' && !Array.isArray(d.x) ? d.x : {};
+      await env.KV.put(key, JSON.stringify({ rolls: d.rolls.slice(0, 2000), del: d.del, x }));
       return json(o, { ok: true });
     }
     return json(o, { error: 'method' }, 405);

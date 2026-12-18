@@ -902,6 +902,44 @@ a.vbtn{display:inline-flex;align-items:center;text-decoration:none}
 .vt h3{font:600 12px/1.1 Rajdhani,sans-serif;letter-spacing:.03em;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#dcd6c9}
 .vt.busy{opacity:.45;animation:vb 1s ease-in-out infinite alternate}@keyframes vb{to{opacity:.85}}
 .vsub{padding:0 16px 6px;color:var(--mute);font-size:13px}
+/* vault extras */
+.vscr{grid-auto-columns:minmax(max-content,1fr);overflow-x:auto;scrollbar-width:none}.vscr::-webkit-scrollbar{display:none}
+.vscr .chip{padding:4px 12px}
+.vsd{width:100%;margin:0 0 10px}
+.vt .ic .bdg{position:absolute;left:0;top:0;z-index:2;display:flex;flex-direction:column;gap:1px}
+.vt .ic .bdg i{font-style:normal;font:700 11px/1 Rajdhani,sans-serif;width:16px;height:16px;display:grid;place-items:center;background:#000d;color:#f4efe4}
+.vt .ic .bdg .gr{color:#ffd75e;text-shadow:0 0 6px #e2bf3a}
+.vt .ic .bdg .fav{color:#ff6b8a}.vt .ic .bdg .keep{color:#7ee08a}.vt .ic .bdg .junk{color:#ff7a5c}
+.vt .ts{font:600 11px Rajdhani,sans-serif;letter-spacing:.06em;color:#e8c23c;text-transform:uppercase}
+.vgood{margin:0 16px 10px;padding:8px 10px;border:1px solid #e2bf3a55;background:#e8c23c14;color:#ffe9a8;font-size:13px}
+.vst{padding:0 16px 8px}.vst .sr{display:grid;grid-template-columns:70px 1fr 32px;gap:8px;align-items:center;font-size:13px;padding:2px 0}
+.vst .sr .b{height:6px;background:#ffffff14;position:relative}.vst .sr .b i{position:absolute;inset:0 auto 0 0;background:#e8c23c}
+.vst .sr .v{text-align:right;font-weight:700}.vst .tt{border-top:1px solid #ffffff1a;margin-top:4px;padding-top:6px}
+.vtags{display:flex;gap:6px;padding:0 16px 10px}.vtags button{flex:1;padding:8px 4px;border:1px solid #ffffff26;background:#111;color:#cfc9bc;font:600 13px Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.vtags button[aria-pressed=true]{border-color:var(--exo);background:#e8c23c22;color:#ffe9a8}
+/* loadouts */
+.lchar{border:1px solid #e2bf3a33;background:#0c0c0c;margin:0 0 14px;padding:12px}
+.lch{display:flex;align-items:center;gap:10px;margin-bottom:8px}.lch b{font:700 18px Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase}.lch span{color:#e8c23c;font-weight:700}.lch .ghost{margin-left:auto}
+.lo{border-top:1px solid #ffffff14;padding:10px 0}.loh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.loh b{font-size:15px}.loh small{color:var(--mute)}
+.loi{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.loi span{width:38px;height:38px;border:1px solid #ffffff26;background:#111}.loi span.x{border-color:var(--exo)}.loi span.mw{box-shadow:inset 0 0 0 1px #ffd75e}.loi span.gone{opacity:.3;border-style:dashed}.loi img{width:100%;height:100%;display:block}
+.lob{display:flex;gap:8px}.lob .go{flex:1}
+/* weekly checklist */
+.chk{border:1px solid #e2bf3a33;background:#0c0c0c;padding:12px;margin:0 0 18px}
+.chh{display:flex;justify-content:space-between;align-items:baseline}.chh .rsec{margin:0}.chh span{color:#e8c23c;font:700 16px Rajdhani,sans-serif}
+.cht{margin:8px 0}.chr{display:grid;grid-template-columns:1fr repeat(var(--n),56px);align-items:center;gap:4px;padding:6px 0;border-top:1px solid #ffffff10}
+.chr.hd{border:0;padding:0}.chr.hd b{font:700 11px Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:center}
+.chr>span b{display:block;font-size:14px}.chr>span small{color:var(--mute);font-size:12px}
+.tick{justify-self:center;width:28px;height:28px;border:1px solid #e2bf3a66;background:#111;position:relative;cursor:pointer}
+.tick[aria-pressed=true]{background:linear-gradient(180deg,#ffe27a,#c99a1c);border-color:#ffe9a8}
+.tick[aria-pressed=true]::after{content:"";position:absolute;left:9px;top:4px;width:7px;height:13px;border:solid #111;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.tick.pop{animation:tk .35s ease}@keyframes tk{50%{transform:scale(1.25)}}
+.chadd{display:flex;gap:8px;margin:6px 0}.chadd input{flex:1;min-width:0;background:#111;border:1px solid #ffffff26;color:#f4efe4;padding:8px 10px;font:inherit}
+@media(max-width:600px){.chr{grid-template-columns:1fr repeat(var(--n),44px)}}
+/* compare */
+.cmp h4{display:flex;justify-content:space-between;gap:8px}.cmpt .cr{display:grid;grid-template-columns:1fr 70px 90px;gap:6px;padding:4px 0;border-top:1px solid #ffffff10;font-size:14px}
+.cmpt .cr.hd{border:0}.cmpt .cr.hd b{font:700 11px Rajdhani,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmpt .cr b{text-align:right}.cmpt .cr b.up{color:#7ee08a}.cmpt .cr b.dn{color:#ff7a7a}
+.lkb{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -927,7 +965,7 @@ a.vbtn{display:inline-flex;align-items:center;text-decoration:none}
 <div class="grid" id="list"></div>
 <button class="more" id="more" hidden>Show more</button>
 </section>
-<section id="v-rotation" hidden><div id="rot"><div class="empty">Loading this week's rotation…</div></div></section>
+<section id="v-rotation" hidden><div id="chk"></div><div id="rot"><div class="empty">Loading this week's rotation…</div></div></section>
 <section id="v-crucible" hidden><div id="cru"><div class="empty">Loading this week's Crucible…</div></div></section>
 <section id="v-guardian" hidden><div id="gdn"><div class="empty">Loading your Guardian…</div></div></section>
 <section id="v-vault" hidden><div id="vlt"></div></section>
@@ -966,7 +1004,7 @@ const ammoI=a=>{const c={1:'#f2f4f7',2:'#7be08a',3:'#c48cff'}[a]||'#fff',n=a||1;
 var WMS=[],BLD=0;const wmI=w=>w&&w.wm!=null&&WMS[w.wm]?`<img class="wm" src="img/wm/${WMS[w.wm]}" alt="" aria-hidden="true">`:'';
 const NUM=new Set([0,1,2,20,21,22]);
 
-let SN=[],PC=[30,1],W=[],P={},byHash={},saved=[],db=null,uid=null,shown=72,cur=null,pick={},focusP=null,hold={},where='';
+let cmp=null;let SN=[],PC=[30,1],W=[],P={},byHash={},saved=[],db=null,uid=null,shown=72,cur=null,pick={},focusP=null,hold={},where='';
 const st={q:'',type:'',sort:'n',el:'',ammo:'',rar:''};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
 
@@ -975,6 +1013,13 @@ const LS='d2v-saved';
 const lsLoad=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}};
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(saved));localStorage.setItem(LS+'-del',JSON.stringify(DEL))}catch(e){}};
 let DEL={};try{DEL=JSON.parse(localStorage.getItem('d2v-saved-del')||'{}')}catch(e){}
+/* synced extras: lo = loadouts, tg = item tags, wk = weekly ticks, ck = own checklist rows */
+let GX={lo:[],tg:{},wk:{},ck:[]};try{Object.assign(GX,JSON.parse(localStorage.getItem('ga-x')||'{}'))}catch(e){}
+const gxSave=()=>{try{localStorage.setItem('ga-x',JSON.stringify(GX))}catch(e){}};
+function gxMerge(a,b,del){const byId=(x,y)=>{const m={};for(const r of [...(x||[]),...(y||[])])if(r&&r.id&&!del[r.id]&&(!m[r.id]||(r.t||0)>(m[r.id].t||0)))m[r.id]=r;return Object.values(m).sort((p,q)=>(p.t0||p.t||0)-(q.t0||q.t||0))};
+  const map=(x,y)=>{const m={...(x||{})};for(const[k,v]of Object.entries(y||{}))if(!m[k]||(v.t||0)>(m[k].t||0))m[k]=v;return m};
+  return {lo:byId(a.lo,b.lo),tg:map(a.tg,b.tg),wk:map(a.wk,b.wk),ck:byId(a.ck,b.ck)}}
+function gxSet(){gxSave();pushRolls()}
 function local(){db=null;try{navigator.storage?.persist?.()}catch(e){}saved=lsLoad();where=window.D2_SYNC_URL?'this browser until you sign in with Bungie, then they show on every device you sign in on':'this browser only';drawSaved()}
 async function initDb(){
   try{
@@ -1081,20 +1126,28 @@ function drawSheet(){
   <span class="ic big" style="${icn(w)}">${wmI(w)}</span></div>
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
   ${w.o?`<div class="wsrc"><span>How to get it</span><b>${esc(w.o)}</b></div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
-  ${statsHtml(w,1)}
+  ${statsHtml(w,1)}${cmpHtml(w)}
   <div class="sec"><h4>Perks</h4>
   <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')}</div>
   ${infoHtml()}${pickedHtml()}
   ${mine.length?`<p class="note">You have ${mine.length} saved roll${mine.length>1?'s':''} for this weapon. Their perks have a gold dot.</p>`:''}</div>
   ${rollsHtml(w)}
-  <p class="lkb"><a class="lk" href="https://www.light.gg/db/items/${w.h}/" target="_blank" rel="noopener">Open on light.gg ↗</a></p></div>
+  <p class="lkb"><button class="ghost" id="cmpb">${cmp?(cmp.h===w.h?'Stop comparing':'Compare with a different weapon'):'Compare with another weapon'}</button><a class="lk" href="https://www.light.gg/db/items/${w.h}/" target="_blank" rel="noopener">Open on light.gg ↗</a></p></div>
   <div class="act"><input id="rn" placeholder="Note, e.g. PvE add clear roll" aria-label="Note for this roll" value="${esc(note)}"><button class="ghost" id="clr">Clear</button><button class="go" id="sv">Save roll</button></div>`;
   upd();
 }
+function cmpHtml(w){if(!cmp)return'';
+  if(cmp.h===w.h)return `<div class="sec cmp"><h4>Compare</h4><p class="note">Now open another weapon to compare it with this one.</p></div>`;
+  const a=Object.fromEntries(w.s||[]),b=Object.fromEntries(cmp.s||[]),ks=[...new Set([...(w.s||[]),...(cmp.s||[])].map(s=>s[0]))];
+  return `<div class="sec cmp"><h4>Compared with ${esc(cmp.n)}<button class="lnk" id="cmpx">✕ Stop</button></h4><div class="cmpt"><div class="cr hd"><span></span><b>This</b><b>${esc(cmp.n)}</b></div>
+  ${ks.map(i=>{const x=a[i],y=b[i],lowBetter=i===1||i===2,bt=(p,q)=>i!==0&&p!=null&&q!=null&&p!==q&&(lowBetter?p<q:p>q);
+    return `<div class="cr"><span>${esc(SHORT[SN[i]]||SN[i])}</span><b class="${bt(x,y)?'up':bt(y,x)?'dn':''}">${x??'–'}</b><b class="${bt(y,x)?'up':bt(x,y)?'dn':''}">${y??'–'}</b></div>`}).join('')}</div>
+  <p class="note">${esc(w.t)} vs ${esc(cmp.t)}. Base stats; green is better.</p></div>`}
 function upd(){const n=Object.keys(pick).length;const b=$('sv');if(b){b.disabled=!n;b.textContent=n?`Save roll (${n})`:'Pick perks'}}
 $('pn').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='cls')return close();
+  if(b.id==='cmpb'||b.id==='cmpx'){if(b.id==='cmpx'||cmp?.h===cur.h)cmp=null;else{cmp=cur;toast('Now open another weapon to compare')}drawSheet();return}
   if(b.id==='clr'){pick={};focusP=null;drawSheet();return}
   if(b.id==='sv'){
     const w=cur,ps=Object.keys(pick).sort().map(k=>pick[k]);if(!ps.length)return;
@@ -1148,7 +1201,7 @@ $('q').addEventListener('input',e=>{st.q=e.target.value;shown=72;drawList()});
 $('type').addEventListener('change',e=>{st.type=e.target.value;shown=72;drawList()});
 $('sort').addEventListener('change',e=>{st.sort=e.target.value;drawList()});
 /* custom dropdowns */
-function ddSync(){document.querySelectorAll('.dd').forEach(b=>{const s=$(b.dataset.for);b.firstChild.textContent=s.selectedOptions[0]?.textContent||''})}
+function ddSync(){document.querySelectorAll('.dd').forEach(b=>{const s=$(b.dataset.for);if(s)b.firstChild.textContent=(b.classList.contains('vsd')?'Sort: ':'')+(s.selectedOptions[0]?.textContent||'')})}
 function ddOpen(b){const sel=$(b.dataset.for),cnt={};if(sel.id==='type')W.forEach(w=>cnt[w.t]=(cnt[w.t]||0)+1);
   const pk=$('picker');pk.innerHTML=`<div class="pbk"></div><div class="psh" role="dialog" aria-label="${esc(sel.getAttribute('aria-label'))}"><div class="phd"><b>${esc(sel.getAttribute('aria-label'))}</b><button class="px" aria-label="Close">×</button></div><div class="pls">${[...sel.options].map(o=>`<button data-v="${esc(o.value)}" aria-pressed="${o.selected}"><span>${esc(o.textContent)}</span>${sel.id==='type'?`<em>${o.value?cnt[o.value]||0:W.length}</em>`:''}</button>`).join('')}</div></div>`;
   pk.dataset.for=sel.id;pk.classList.add('on');pk.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'center'});}
@@ -1168,7 +1221,7 @@ var ROT=null,rotP=null;
 const fmtD=d=>new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const left=d=>{let s=Math.max(0,(new Date(d)-Date.now())/1000|0);const dd=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return dd?`${dd}d ${h}h`:`${h}h ${m}m`};
 function loadRot(){
-  rotP=rotP||fetch('rotation.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ROT=d;JSON.stringify(d).replace(/"img":"([^"]+)"/g,(_,u)=>{new Image().src=u});drawRot();drawCru();$('rst').innerHTML=`Reset <b>${left(d.end)}</b>`;hsub()}).catch(()=>{rotP=null;$('rot').innerHTML=$('cru').innerHTML='<div class="empty">Could not load the rotation. Reload the page to try again.</div>'});
+  rotP=rotP||fetch('rotation.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ROT=d;drawCheck();JSON.stringify(d).replace(/"img":"([^"]+)"/g,(_,u)=>{new Image().src=u});drawRot();drawCru();$('rst').innerHTML=`Reset <b>${left(d.end)}</b>`;hsub()}).catch(()=>{rotP=null;$('rot').innerHTML=$('cru').innerHTML='<div class="empty">Could not load the rotation. Reload the page to try again.</div>'});
 }
 let nfT=0;
 function nfBody(){const t=ROT?.nightfall?.tiers?.[nfT];if(!t)return'';return `<div class="pl">Recommended power <b>${esc(t.pl)}</b></div><div class="mods">${t.mods.map(m=>`<div class="mod">${m.img?`<img src="${encodeURI(m.img)}" alt="">`:''}<span><b>${esc(m.n)}</b><small>${esc(m.d)}</small></span></div>`).join('')}</div>`}
@@ -1197,6 +1250,27 @@ function drawCru(){
   <h3 class="rsec">Playlists</h3><div class="others">${cn.map(g=>rcard({n:g.n,img:g.img,d:g.d,f:0,m:g.x})).join('')||'<div class="empty">No Crucible playlists listed this week.</div>'}</div>
   <p class="note">The Crucible playlists Bungie lists as available this week, last updated ${new Date(d.updated).toLocaleString()}.</p>`;
 }
+/* ---- weekly checklist: ticks reset each weekly reset ---- */
+function chkRows(){const d=ROT;if(!d)return[];const r=[];
+  for(const x of d.raids.filter(x=>x.f))r.push(['raid:'+x.n,x.n,'Featured raid']);
+  for(const x of (d.dungeons||[]).filter(x=>x.f))r.push(['dgn:'+x.n,x.n,'Featured dungeon']);
+  if(d.nightfall)r.push(['nf',d.nightfall.n,'Nightfall']);
+  for(const g of (d.crucible||[]).filter(g=>g.ev))r.push(['ev:'+g.n,g.n,'PvP event']);
+  if(d.trials?.live)r.push(['trials','Trials of Osiris','PvP']);
+  for(const c of GX.ck)r.push(['ck:'+c.id,c.n,'Your own',c.id]);return r}
+function drawCheck(){const el=$('chk');if(!el||!ROT)return;const wk=ROT.start,rows=chkRows();
+  const cols=LV.chars.length?LV.chars.map(c=>[c.id,c.c]):[['me','Done']];
+  const on=(k,c)=>GX.wk[wk+'|'+k+'|'+c]?.v===1;
+  const done=rows.reduce((a,[k])=>a+cols.filter(([c])=>on(k,c)).length,0),all=rows.length*cols.length;
+  el.innerHTML=`<div class="chk"><div class="chh"><h3 class="rsec">This week's checklist</h3><span>${done}/${all}</span></div>
+  <div class="cht" style="--n:${cols.length}"><div class="chr hd"><span></span>${cols.map(([,n])=>`<b>${esc(n)}</b>`).join('')}</div>
+  ${rows.map(([k,n,s,id])=>`<div class="chr"><span><b>${esc(n)}</b><small>${esc(s)}${id?` · <button class="lnk" data-ckdel="${id}">remove</button>`:''}</small></span>${cols.map(([c,cn])=>`<button class="tick" data-k="${esc(k)}" data-c="${c}" aria-pressed="${on(k,c)}" aria-label="${esc(n)} done on ${esc(cn)}"></button>`).join('')}</div>`).join('')}</div>
+  <form class="chadd" id="chadd"><input id="ckn" maxlength="40" placeholder="Add your own, e.g. Weekly bounties" aria-label="Add a checklist item" autocomplete="off"><button class="ghost">Add</button></form>
+  <small class="note">Ticks clear at the weekly reset.${LV.chars.length?'':' Sign in to tick per character.'}</small></div>`}
+$('chk').addEventListener('click',e=>{const b=e.target.closest('.tick');
+  if(b){const wk=ROT.start,k=wk+'|'+b.dataset.k+'|'+b.dataset.c,v=GX.wk[k]?.v===1?0:1;for(const x in GX.wk)if(!x.startsWith(wk+'|'))delete GX.wk[x];GX.wk[k]={v,t:Date.now()};gxSet();b.setAttribute('aria-pressed',v===1);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');drawCheck.t=setTimeout(drawCheck,350);return}
+  const d=e.target.closest('[data-ckdel]');if(d){GX.ck=GX.ck.filter(c=>c.id!==d.dataset.ckdel);DEL[d.dataset.ckdel]=Date.now();lsSave();gxSet();drawCheck()}});
+$('chk').addEventListener('submit',e=>{e.preventDefault();const n=$('ckn').value.trim().slice(0,40);if(!n)return;const now=Date.now();GX.ck.push({id:'C'+now.toString(36),n,t:now,t0:now});gxSet();drawCheck();$('ckn').focus()});
 $('rot').addEventListener('click',e=>{const t=e.target.closest('#nft button');if(t){nfT=+t.dataset.i;$('nft').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===t));$('nfb').innerHTML=nfBody();return}const b=e.target.closest('.xi[data-h]');if(b)open(+b.dataset.h)});
 setInterval(()=>{if(!ROT)return;if($('cd'))$('cd').firstChild.textContent='Reset in '+left(ROT.end);$('rst').innerHTML='Reset <b>'+left(ROT.end)+'</b>'},30000);
 
@@ -1266,7 +1340,17 @@ const SLOT={1498876634:'Kinetic Weapons',2465295065:'Energy Weapons',953998645:'
 const VAULT=138197802,WB=[1498876634,2465295065,953998645],AB2=[3448274439,3551918588,14239492,20886954,1585787867];
 const CLS={0:'Titan',1:'Hunter',2:'Warlock'},RACE={0:'Human',1:'Awoken',2:'Exo'};
 const LV={key:'',tok:null,mt:0,mid:'',chars:[],items:[],busy:false,err:'',at:0,op:null};
-let DEF=null,vF={loc:'',kind:'w',q:''};
+let DEF=null,vF={loc:'',kind:'w',q:'',f:'',sort:'pl'};
+/* armor stats (Armor 3.0 names) */
+const AST=[[2996146975,'Weapons'],[392767087,'Health'],[1943323491,'Class'],[1735777505,'Grenade'],[144602215,'Super'],[4244567218,'Melee']];
+const TAGS=[['fav','♥','Favourite'],['keep','✓','Keep'],['junk','✕','Junk']];
+const tagOf=x=>GX.tg[x.id]?.v||'';
+const tot=x=>x.st?Object.values(x.st).reduce((a,b)=>a+b,0):0;
+/* does an owned weapon have the traits of a popular roll? best rank per mode */
+function rmatch(x){if(!x.pk||!RR)return null;const rs=RR[x.h];if(!rs)return null;const out={};const rank={pve:0,pvp:0};
+  for(const r of rs){const m=r[0];rank[m]++;if(out[m])continue;let need=r[1].filter(p=>p&&/trait/i.test(P[p]?.[2]||'')&&!/origin/i.test(P[p]?.[2]||''));if(!need.length)need=r[1].filter(Boolean);
+    if(need.length&&need.every(p=>x.pk.has(p)))out[m]=rank[m]}
+  return out.pve||out.pvp?out:null}
 try{LV.key=window.D2_API_KEY||localStorage.getItem(KK)||'';LV.tok=JSON.parse(localStorage.getItem(TK)||'null')}catch(e){}
 if(LV.tok&&LV.tok.exp<Date.now()+60e3&&!(LV.tok.rt&&LV.tok.rexp>Date.now()+60e3))LV.tok=null;
 /* tokens: with a client secret (Confidential app) Bungie also gives a refresh token, so sign-in lasts ~90 days */
@@ -1336,15 +1420,17 @@ async function loadLive(force){
     if(!LV.mid){const m=await bapi('/User/GetMembershipsForCurrentUser/');const ms=m.destinyMemberships||[];
       const p=ms.find(x=>x.membershipId===m.primaryMembershipId)||ms.find(x=>!x.crossSaveOverride||x.crossSaveOverride===x.membershipType)||ms[0];
       if(!p)throw new Error('No Destiny 2 account on this Bungie login.');LV.mt=p.membershipType;LV.mid=p.membershipId}
-    const [D,R]=await Promise.all([defs(),bapi(`/Destiny2/${LV.mt}/Profile/${LV.mid}/?components=100,102,200,201,205,300,800,900`)]);
+    const [D,R]=await Promise.all([defs(),bapi(`/Destiny2/${LV.mt}/Profile/${LV.mid}/?components=100,102,200,201,205,300,304,305,310,800,900`)]);
     await build(R,D);
   }catch(e){LV.err=e.message}
   LV.busy=false;LV.msg='';drawVault();drawProf();
 }
 async function build(R,D){
-  const inst=R.itemComponents?.instances?.data||{};
+  const ic=R.itemComponents||{},inst=ic.instances?.data||{},sts=ic.stats?.data||{},sks=ic.sockets?.data||{},rps=ic.reusablePlugs?.data||{};
+  const perks=id=>{const s=new Set();for(const k of sks[id]?.sockets||[])if(k.plugHash)s.add(String(k.plugHash));for(const a of Object.values(rps[id]?.plugs||{}))for(const q of a)s.add(String(q.plugItemHash));return s};
+  const astat=id=>{const o=sts[id]?.stats;if(!o)return null;const r={};for(const[hh]of AST)r[hh]=o[hh]?.value||0;return r};
   const mk=(it,loc,eq)=>{const d=D[it.itemHash];if(!d||!it.itemInstanceId)return null;const i=inst[it.itemInstanceId]||{};
-    return {id:it.itemInstanceId,h:it.itemHash,n:d[0],ic:d[1],t:d[2],x:d[3]===6,b:d[4],cl:d[5],e:d[6],wm:(d[8]||[])[it.versionNumber]||d[7]||'',pl:i.primaryStat?.value||0,loc,eq,mw:!!(it.state&4)}};
+    return {id:it.itemInstanceId,h:it.itemHash,n:d[0],ic:d[1],t:d[2],x:d[3]===6,b:d[4],cl:d[5],e:d[6],wm:(d[8]||[])[it.versionNumber]||d[7]||'',pl:i.primaryStat?.value||0,loc,eq,mw:!!(it.state&4),pk:WB.includes(d[4])?perks(it.itemInstanceId):null,st:AB2.includes(d[4])?astat(it.itemInstanceId):null}};
   LV.chars=Object.values(R.characters?.data||{}).sort((a,b)=>new Date(b.dateLastPlayed)-new Date(a.dateLastPlayed)).map(c=>({id:c.characterId,c:CLS[c.classType],cls:c.classType,pl:c.light,race:RACE[c.raceType],min:+c.minutesPlayedTotal,last:c.dateLastPlayed,em:c.emblemBackgroundPath?BN+c.emblemBackgroundPath:null,th:c.titleRecordHash}));
   const items=[];const add=x=>x&&items.push(x);
   for(const it of R.profileInventory?.data?.items||[])if(it.bucketHash===VAULT)add(mk(it,'v',false));
@@ -1366,7 +1452,7 @@ function applyLive(){
   PRO={name:(u.bungieGlobalDisplayName||u.displayName||'Guardian')+(u.bungieGlobalDisplayNameCode?'#'+String(u.bungieGlobalDisplayNameCode).padStart(4,'0'):''),
     rank:p.currentGuardianRank,score:pr.activeScore,lscore:pr.lifetimeScore,seals,col,live:1,updated:new Date(LV.at).toISOString(),
     chars:LV.chars.map(c=>({...c,title:ttl(c.th),gear:LV.items.filter(x=>x.loc===c.id&&x.eq).map(x=>({s:SLOT[x.b],n:x.n,t:x.t,r:x.x?'Exotic':'Legendary',mw:x.mw,wm:x.wm?BN+x.wm:null,h:x.h,img:x.ic?BN+x.ic:null}))}))};
-  if(gSel>=PRO.chars.length)gSel=-1;drawProf();hsub();
+  if(gSel>=PRO.chars.length)gSel=-1;drawProf();hsub();drawCheck();
 }
 /* ---- saved rolls sync: kept on the player's Bungie account via the sync server ---- */
 let syncT=null,syncing=null;
@@ -1378,12 +1464,12 @@ async function syncRolls(){
   syncing=(async()=>{try{
     const rm=await syncReq('GET');const del={...(rm.del||{})};for(const[k,t]of Object.entries(DEL))if(!del[k]||del[k]<t)del[k]=t;
     const by={};for(const r of [...(rm.rolls||[]),...saved])if(r&&r.id&&!del[r.id])by[r.id]=r;
-    const m=Object.values(by).sort((a,b)=>(b.t||0)-(a.t||0));
-    const changed=JSON.stringify(m)!==JSON.stringify(rm.rolls||[])||Object.keys(del).length!==Object.keys(rm.del||{}).length;
-    saved=m;DEL=del;where='your Bungie account, so they show on every device you sign in on';lsSave();drawSaved();if(cur)drawSheet();
-    if(changed)await syncReq('PUT',{rolls:saved,del:DEL});
+    const m=Object.values(by).sort((a,b)=>(b.t||0)-(a.t||0)),gx=gxMerge(rm.x||{},GX,del),rx=rm.x||{};
+    const changed=JSON.stringify(m)!==JSON.stringify(rm.rolls||[])||Object.keys(del).length!==Object.keys(rm.del||{}).length||JSON.stringify(gx)!==JSON.stringify({lo:rx.lo||[],tg:rx.tg||{},wk:rx.wk||{},ck:rx.ck||[]});
+    saved=m;DEL=del;GX=gx;gxSave();drawVault();drawCheck();where='your Bungie account, so they show on every device you sign in on';lsSave();drawSaved();if(cur)drawSheet();
+    if(changed)await syncReq('PUT',{rolls:saved,del:DEL,x:GX});
   }catch(e){}finally{syncing=null}})();return syncing}
-function pushRolls(){if(!window.D2_SYNC_URL||!signed())return;clearTimeout(syncT);syncT=setTimeout(()=>{syncReq('PUT',{rolls:saved,del:DEL}).catch(()=>toast('Saved here, but could not sync. It will try again.'))},500)}
+function pushRolls(){if(!window.D2_SYNC_URL||!signed())return;clearTimeout(syncT);syncT=setTimeout(()=>{syncReq('PUT',{rolls:saved,del:DEL,x:GX}).catch(()=>toast('Saved here, but could not sync. It will try again.'))},500)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncRolls()});
 /* ---- moving gear ---- */
 const tx=(x,toVault,cid)=>bapi('/Destiny2/Actions/Items/TransferItem/',{itemReferenceHash:x.h,stackSize:1,transferToVault:toVault,itemId:x.id,characterId:cid,membershipType:LV.mt});
@@ -1417,19 +1503,31 @@ function drawVault(){
   if(!LV.tok){el.innerHTML=`<div class="vcard"><h2>Vault</h2><p>Sign in with your Bungie account to see your vault and move or equip gear.</p>
     ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}<button class="vbtn" id="vin">Sign in with Bungie</button><p class="note">${window.D2_API_KEY?'':'<button class="lnk" id="vkeyx">Change API key</button>'}</p></div>`;return}
   if(!LV.items.length){el.innerHTML=LV.err?`<div class="vcard"><h2>Vault</h2><p class="verr">${esc(LV.err)}</p><button class="vbtn" id="vre">Try again</button> <button class="lnk" id="vout">Sign out</button></div>`:`<div class="empty" id="vmsg">${esc(LV.msg||'Loading your vault…')}</div>`;return}
-  const q=vF.q.trim().toLowerCase(),bs=vF.kind==='w'?WB:AB2;
+  if(!RR&&!rrP)loadRR().then(()=>RR&&drawVault());
+  const q=vF.q.trim().toLowerCase(),bs=vF.kind==='w'?WB:AB2,isW=vF.kind==='w';
+  if(vF.f==='good'&&!isW)vF.f='';
   const all=LV.items.filter(x=>bs.includes(x.b));
-  const show=all.filter(x=>(!vF.loc||x.loc===vF.loc)&&(!q||(x.n+' '+x.t).toLowerCase().includes(q)));
+  const nc={};all.forEach(x=>nc[x.n]=(nc[x.n]||0)+1);
+  const fOk=x=>!vF.f||(vF.f==='dup'?nc[x.n]>1:vF.f==='good'?!!rmatch(x):tagOf(x)===vF.f);
+  const show=all.filter(x=>(!vF.loc||x.loc===vF.loc)&&fOk(x)&&(!q||(x.n+' '+x.t).toLowerCase().includes(q)));
+  const sk=vF.sort,sv=x=>sk==='tot'?tot(x):sk==='pl'||isW?x.pl:(x.st?.[sk]||0);
   const cnt=l=>all.filter(x=>x.loc===l).length;
   const vn=LV.items.filter(x=>x.loc==='v').length;
-  const tile=x=>`<button class="vt${x.x?' x':''}${x.eq?' eq':''}${x.mw?' mw':''}${LV.op===x.id?' busy':''}" data-id="${x.id}"><span class="ic">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy">`:''}${x.wm?`<img class="wm" src="${BN+x.wm}" alt="" loading="lazy">`:''}<em>${esc(x.loc==='v'?'V':locN(x.loc)[0])}</em>${x.pl?`<b>${x.pl}</b>`:''}</span><h3>${esc(x.n)}</h3></button>`;
+  const tile=x=>{const m=isW&&rmatch(x),tg=TAGS.find(t=>t[0]===tagOf(x));return `<button class="vt${x.x?' x':''}${x.eq?' eq':''}${x.mw?' mw':''}${LV.op===x.id?' busy':''}" data-id="${x.id}"><span class="ic">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy">`:''}${x.wm?`<img class="wm" src="${BN+x.wm}" alt="" loading="lazy">`:''}<span class="bdg">${m?`<i class="gr" title="Matches a popular roll">★</i>`:''}${tg?`<i class="tg ${tg[0]}" title="${tg[2]}">${tg[1]}</i>`:''}</span><em>${esc(x.loc==='v'?'V':locN(x.loc)[0])}</em>${x.pl?`<b>${x.pl}</b>`:''}</span><h3>${esc(x.n)}</h3>${!isW&&x.st?`<small class="ts">${sk==='pl'||sk==='tot'?'Total '+tot(x):esc(AST.find(a=>a[0]==sk)[1])+' '+(x.st[sk]||0)}</small>`:''}</button>`};
+  const kindSeg=`<div class="seg" id="vkind">${[['w','Weapons'],['a','Armor'],['l','Loadouts']].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${vF.kind===k}">${l}</button>`).join('')}</div>`;
+  if(vF.kind==='l'){el.innerHTML=`<div class="gh"><h2>Loadouts</h2></div><div class="bar vbar">${kindSeg}</div>${loHtml()}<p class="note">A loadout keeps a character's equipped weapons and armor. Equip moves each piece to that character and puts it on, so do it in orbit or a social space. <button class="lnk" id="vre">Refresh</button></p>`;return}
+  const flt=[['','All'],...(isW?[['good','★ Good rolls']]:[]),['dup','Duplicates'],...TAGS.map(t=>[t[0],t[1]+' '+t[2]])];
   el.innerHTML=`<div class="gh"><h2>Vault</h2><div class="kpis"><div class="kpi"><b>${vn}</b><span>In vault</span></div>${LV.chars.map(c=>`<div class="kpi"><b>✦${c.pl}</b><span>${esc(c.c)}</span></div>`).join('')}</div></div>
   <div class="bar vbar"><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="vq" type="search" placeholder="Search your gear" aria-label="Search your gear" autocomplete="off" value="${esc(vF.q)}"></div>
-  <div class="seg" id="vkind">${[['w','Weapons'],['a','Armor']].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${vF.kind===k}">${l}</button>`).join('')}</div></div>
+  ${kindSeg}</div>
+  <div class="seg full vscr" id="vflt">${flt.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${vF.f===k}">${esc(l)}</button>`).join('')}</div>
+  ${isW?'':`<select id="vsort" aria-label="Sort armor by" hidden>${[['pl','Power'],['tot','Total stats'],...AST.map(a=>[a[0],a[1]])].map(([k,l])=>`<option value="${k}"${String(vF.sort)===String(k)?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="dd vsd" data-for="vsort" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`}
+  ${vF.f==='dup'?'<p class="note">Copies of the same item, side by side. ★ marks a copy with a popular roll. Dismantle the ones you don\'t want in game.</p>':''}${vF.f==='good'?'<p class="note">Weapons that have the main perks of a popular PvE or PvP roll for that exact version.</p>':''}
   <div class="seg full" id="vloc">${[['','All'],...LV.chars.map(c=>[c.id,c.c]),['v','Vault']].map(([k,l])=>`<button class="chip" data-l="${k}" aria-pressed="${vF.loc===k}">${esc(l)}<em>${k?cnt(k):all.length}</em></button>`).join('')}</div>
   ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}
-  ${bs.map(b=>{const a=show.filter(x=>x.b===b).sort((p,q)=>(q.eq-p.eq)||(p.loc==='v')-(q.loc==='v')||q.pl-p.pl);return a.length?`<div class="vs"><h3>${SLOT[b]}<span>${a.length}</span></h3><div class="vg">${a.map(tile).join('')}</div></div>`:''}).join('')||'<div class="empty">Nothing matches.</div>'}
+  ${bs.map(b=>{const a=show.filter(x=>x.b===b).sort(vF.f==='dup'?(p,q)=>p.n.localeCompare(q.n)||(!!rmatch(q))-(!!rmatch(p))||q.pl-p.pl:(p,q)=>(q.eq-p.eq)||(p.loc==='v')-(q.loc==='v')||sv(q)-sv(p)||q.pl-p.pl);return a.length?`<div class="vs"><h3>${SLOT[b]}<span>${a.length}</span></h3><div class="vg">${a.map(tile).join('')}</div></div>`:''}).join('')||'<div class="empty">Nothing matches.</div>'}
   <p class="note">Tap an item to move or equip it. Equipping only works in orbit, the Tower or another social space. Updated ${new Date(LV.at).toLocaleTimeString()}. <button class="lnk" id="vre">Refresh</button> · <button class="lnk" id="vout">Sign out</button></p>`;
+  ddSync();
   if(document.activeElement?.id!=='vq'&&drawVault.fq){drawVault.fq=0;const i=$('vq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}
 }
 function vSheet(x){
@@ -1440,13 +1538,19 @@ function vSheet(x){
   for(const c of LV.chars)if(x.loc!==c.id)opts.push(['mv',c.id,`Move to ${c.c}`]);
   if(x.loc!=='v')opts.push(['mv','v','Move to Vault']);
   if(w)opts.push(['open',w.h,'Open weapon page']);
+  const m=rmatch(x),tg=tagOf(x);
+  const extra=`${m?`<div class="vgood">★ Has the main perks of popular ${[m.pve?'PvE roll #'+m.pve:'',m.pvp?'PvP roll #'+m.pvp:''].filter(Boolean).join(' and ')}</div>`:''}
+   ${x.st?`<div class="vst">${AST.map(([hh,n])=>`<div class="sr"><span>${n}</span><span class="b"><i style="width:${Math.min(100,(x.st[hh]||0)/45*100)}%"></i></span><span class="v">${x.st[hh]||0}</span></div>`).join('')}<div class="sr tt"><span>Total</span><span></span><span class="v">${tot(x)}</span></div></div>`:''}
+   <div class="vtags">${TAGS.map(([k,i,l])=>`<button data-tag="${k}" aria-pressed="${tg===k}">${i} ${l}</button>`).join('')}</div>`;
   const pk=$('picker');pk.dataset.for='vault';pk.dataset.id=x.id;
   pk.innerHTML=`<div class="pbk"></div><div class="psh" role="dialog" aria-label="${esc(x.n)}"><div class="phd"><b>${esc(x.n)}</b><button class="px" aria-label="Close">×</button></div>
   <div class="vsub">${esc(x.t)}${x.pl?' · ✦'+x.pl:''}${x.mw?' · Masterworked':''} · ${x.eq?'Equipped on ':'On '}${esc(locN(x.loc))}</div>
-  <div class="pls">${opts.map(([k,v,l])=>`<button data-act="${k}" data-to="${v}"><span>${l}</span></button>`).join('')}</div></div>`;
+  ${extra}<div class="pls">${opts.map(([k,v,l])=>`<button data-act="${k}" data-to="${v}"><span>${l}</span></button>`).join('')}</div></div>`;
   pk.classList.add('on');
 }
-$('picker').addEventListener('click',e=>{const pk=$('picker');if(pk.dataset.for!=='vault')return;const o=e.target.closest('[data-act]');if(!o)return;
+$('picker').addEventListener('click',e=>{const pk=$('picker');if(pk.dataset.for!=='vault')return;
+  const tb=e.target.closest('[data-tag]');if(tb){const x=LV.items.find(y=>y.id===pk.dataset.id);if(!x)return;const v=tagOf(x)===tb.dataset.tag?'':tb.dataset.tag;GX.tg[x.id]={v,t:Date.now()};gxSet();vSheet(x);drawVault();return}
+  const o=e.target.closest('[data-act]');if(!o)return;
   const x=LV.items.find(y=>y.id===pk.dataset.id);ddClose();if(!x)return;
   if(o.dataset.act==='open')return open(+o.dataset.to);act(x,o.dataset.act,o.dataset.to)});
 $('vlt').addEventListener('click',e=>{const t=e.target;
@@ -1456,8 +1560,38 @@ $('vlt').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#vout'))return signOut();
   if(t.closest('#vre'))return loadLive(true);
   const k=t.closest('#vkind .chip');if(k){vF.kind=k.dataset.k;return drawVault()}
+  const f=t.closest('#vflt .chip');if(f){vF.f=f.dataset.f;return drawVault()}
+  const ls=t.closest('[data-losave]');if(ls)return loSave(ls.dataset.losave);
+  const le=t.closest('[data-loeq]');if(le)return loEquip(le.dataset.loeq);
+  const ld=t.closest('[data-lodel]');if(ld){const lo=GX.lo.find(l=>l.id===ld.dataset.lodel);if(lo&&confirm(`Delete the loadout "${lo.n}"?`)){GX.lo=GX.lo.filter(l=>l!==lo);DEL[lo.id]=Date.now();lsSave();gxSet();drawVault()}return}
   const l=t.closest('#vloc .chip');if(l){vF.loc=l.dataset.l;return drawVault()}
   const v=t.closest('.vt');if(v&&!LV.op){const x=LV.items.find(y=>y.id===v.dataset.id);if(x)vSheet(x)}});
+$('vlt').addEventListener('change',e=>{if(e.target.id==='vsort'){vF.sort=e.target.value;drawVault()}});
+/* ---- loadouts ---- */
+function loHtml(){
+  if(!LV.chars.length)return '<div class="empty">No characters found.</div>';
+  return LV.chars.map(c=>{const los=GX.lo.filter(l=>l.c===c.cls);
+    return `<div class="lchar"><div class="lch"><b>${esc(c.c)}</b><span>✦${c.pl}</span><button class="ghost" data-losave="${c.id}">Save current gear</button></div>
+    ${los.map(l=>{const its=l.items.map(id=>LV.items.find(y=>y.id===id));const miss=its.filter(y=>!y).length;
+      return `<div class="lo"><div class="loh"><b>${esc(l.n)}</b><small>${its.length-miss} item${its.length-miss===1?'':'s'}${miss?` · ${miss} missing`:''}</small></div><div class="loi">${its.map(y=>y?`<span class="${y.x?'x':''}${y.mw?' mw':''}" title="${esc(y.n)}">${y.ic?`<img src="${BN+y.ic}" alt="" loading="lazy">`:''}</span>`:'<span class="gone"></span>').join('')}</div>
+      <div class="lob"><button class="go" data-loeq="${l.id}"${LV.op?' disabled':''}>${LV.op===l.id?'Equipping…':'Equip on '+esc(c.c)}</button><button class="ghost" data-lodel="${l.id}">Delete</button></div></div>`}).join('')||'<p class="note">No loadouts yet. Put on the gear you want in game, refresh, then tap Save current gear.</p>'}</div>`}).join('')}
+function loSave(cid){const c=chr(cid);if(!c)return;const its=LV.items.filter(x=>x.loc===cid&&x.eq&&(WB.includes(x.b)||AB2.includes(x.b)));
+  if(!its.length)return toast('Nothing equipped on '+c.c);
+  const n=(prompt('Name this loadout',`${c.c} loadout ${GX.lo.filter(l=>l.c===c.cls).length+1}`)||'').trim().slice(0,40);if(!n)return;
+  const now=Date.now();GX.lo.push({id:'L'+now.toString(36)+Math.random().toString(36).slice(2,6),n,c:c.cls,items:its.map(x=>x.id),t:now,t0:now});gxSet();toast('Loadout saved');drawVault()}
+async function loEquip(id){
+  const l=GX.lo.find(x=>x.id===id);if(!l||LV.op)return;const c=LV.chars.find(x=>x.cls===l.c);if(!c)return;
+  const its=l.items.map(i=>LV.items.find(y=>y.id===i)).filter(Boolean);if(!its.length)return toast('None of these items were found');
+  LV.op=id;drawVault();let bad=0;
+  try{
+    for(const x of its){if(x.loc===c.id)continue;try{await move(x,c.id)}catch(e){bad++;toast(x.n+': '+e.message)}}
+    const ids=its.filter(x=>x.loc===c.id).map(x=>x.id);
+    const r=await bapi('/Destiny2/Actions/Items/EquipItems/',{itemIds:ids,characterId:c.id,membershipType:LV.mt});
+    const fail=(r?.equipResults||[]).filter(q=>q.equipStatus!==1).length;bad+=fail;
+    toast(bad?`Equipped, but ${bad} item${bad>1?'s':''} didn't work`:`Loadout equipped on ${c.c}`);
+  }catch(e){toast(e.message)}
+  LV.op=null;await loadLive(true);
+}
 $('vlt').addEventListener('input',e=>{if(e.target.id==='vq'){vF.q=e.target.value;drawVault.fq=1;drawVault()}});
 
 /* ---- load ---- */
