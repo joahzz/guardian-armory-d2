@@ -136,5 +136,23 @@ for i,h in enumerate(ks):
   if os.path.exists(f):sh.paste(Image.open(f).convert('RGBA').resize((48,48)),((i%C)*48,(i//C)*48))
   perks[h].append(i)
 sh.save(O+'p.webp',quality=85)
-json.dump({'w':out,'p':perks,'sn':SN,'pc':[C,rows],'v':ver},open(J,'w'),separators=(',',':'))
+# craftable: 1 = this version, 2 = an older version of it
+outs=set(v['crafting']['outputItemHash'] for v in I.values() if v.get('crafting',{}).get('outputItemHash'))
+cnames={I.get(str(h),{}).get('displayProperties',{}).get('name') for h in outs}
+for w in out:
+  if w['h'] in outs:w['c']=1
+  elif w['n'] in cnames:w['c']=2
+# season watermarks (the little emblem in the icon's corner)
+os.makedirs(O+'wm',exist_ok=True);WM=[]
+for w in out:
+  u=I[str(w['h'])].get('iconWatermark')
+  if not u:continue
+  f=u.rsplit('/',1)[-1]
+  if f not in WM:
+    WM.append(f)
+    if not os.path.exists(O+'wm/'+f):
+      try:urllib.request.urlretrieve('https://www.bungie.net'+u,O+'wm/'+f)
+      except Exception:pass
+  w['wm']=WM.index(f)
+json.dump({'w':out,'p':perks,'sn':SN,'pc':[C,rows],'wm':WM,'v':ver},open(J,'w'),separators=(',',':'))
 print(len(out),'weapons',len(perks),'perks')
