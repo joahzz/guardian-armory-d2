@@ -832,6 +832,9 @@ main section.go-r,main section.go-l{animation-duration:.34s!important}#sweep{wid
 .rn i{position:absolute;right:0;bottom:0;height:2px;background:var(--exo);opacity:.8}
 .rrnote{font-size:12px;color:var(--mute);margin:6px 0 0}
 @media(max-width:600px){.rrow{grid-template-columns:18px minmax(0,1fr) 54px;gap:8px;padding:7px 8px}.rpk em{display:none}.rpk .pi{width:30px;height:30px}.rn{font-size:11px}}
+@media(min-width:601px){.rp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px 12px}.rpk{min-width:0}.rpk em{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.1}.rrow,.rrhd{grid-template-columns:22px minmax(0,1fr) 70px!important}
+.rrhd{display:grid;grid-template-columns:22px minmax(0,1fr) 92px;gap:10px;padding:0 10px 6px}.rrhd .rp span{font:600 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}}
+@media(max-width:600px){.rrhd{display:none}}
 /* craftable */
 .t.cr .ic::after{background:#d9463b!important}
 .hchips .crf{border-color:#d9463b!important;color:#ffb3ab!important}
@@ -1014,10 +1017,11 @@ function rollsHtml(w){
   if(!RR){loadRR();return ''}
   const all=RR[w.h]||[];if(!all.length)return '';
   const ms=['pve','pvp'].filter(m=>all.some(r=>r[0]===m));if(!ms.includes(rrM))rrM=ms[0];
-  const rs=all.filter(r=>r[0]===rrM),top=rs[0]?.[2]||1;
+  const rs=all.filter(r=>r[0]===rrM),top=rs[0]?.[2]||1,uc=[...new Set(rs.flatMap(r=>r[1].map((p,i)=>p?i:-1)))].filter(i=>i>=0).sort((a,b)=>a-b);
   return `<div class="sec rr" id="rr"><h4>Popular rolls</h4>
   ${ms.length>1?`<div class="seg rrm">${ms.map(m=>`<button class="chip" data-rm="${m}" aria-pressed="${rrM===m}">${m==='pve'?'PvE':'PvP'}</button>`).join('')}</div>`:`<div class="rrone">${rrM==='pve'?'PvE':'PvP'}</div>`}
-  ${rs.map((r,k)=>{const on=r[1].every((p,i)=>!p||pick[i]===p);return `<button class="rrow${on?' on':''}" data-rr="${k}"><span class="rk">${k+1}</span><span class="rp">${r[1].map(p=>p?`<span class="rpk" data-p="${p}">${pic(p)}<em>${esc((P[p]||[])[0])}</em></span>`:'').join('')}</span><span class="rn"><i style="width:${Math.round(r[2]/top*100)}%"></i><b>${r[2]}</b> pick${r[2]===1?'':'s'}</span></button>`}).join('')}
+  <div class="rrhd"><span></span><span class="rp" style="--n:${uc.length}">${uc.map(i=>`<span>${esc(COLN(w,i))}</span>`).join('')}</span><span></span></div>
+  ${rs.map((r,k)=>{const on=r[1].every((p,i)=>!p||pick[i]===p);return `<button class="rrow${on?' on':''}" data-rr="${k}"><span class="rk">${k+1}</span><span class="rp" style="--n:${uc.length}">${uc.map(i=>{const p=r[1][i];return p?`<span class="rpk" data-p="${p}">${pic(p)}<em>${esc((P[p]||[])[0])}</em></span>`:'<span class="rpk"></span>'}).join('')}</span><span class="rn"><i style="width:${Math.round(r[2]/top*100)}%"></i><b>${r[2]}</b> pick${r[2]===1?'':'s'}</span></button>`}).join('')}
   <p class="rrnote">From the community god-roll list DIM uses. Tap a roll to select its perks.</p></div>`;
 }
 function infoHtml(){
