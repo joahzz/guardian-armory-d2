@@ -194,5 +194,11 @@ for w in out:
       try:urllib.request.urlretrieve('https://www.bungie.net'+u,O+'wm/'+f)
       except Exception:pass
   w['wm']=WM.index(f)
-json.dump({'w':out,'p':perks,'sn':SN,'pc':[C,rows],'wm':WM,'v':ver},open(J,'w'),separators=(',',':'))
+# older copies of the same weapon point to the copy shown (keeps saved rolls working after a reprise)
+AL={}
+for w in out:
+  for d in copies.get(w['n'],[]):
+    if d['hash']!=w['h']:AL[str(d['hash'])]=w['h']
+import time
+json.dump({'w':out,'p':perks,'sn':SN,'pc':[C,rows],'wm':WM,'al':AL,'b':int(time.time()),'v':ver},open(J,'w'),separators=(',',':'))
 print(len(out),'weapons',len(perks),'perks')

@@ -935,11 +935,11 @@ const ty=p=>(P[p]||[])[2]||'';
 const COLN=(w,i)=>{const t=ty(w.p[i]?.[0]);if(/origin/i.test(t))return 'Origin';if(/trait/i.test(t)){let k=0;for(let j=0;j<=i;j++){const u=ty(w.p[j]?.[0]);if(/trait/i.test(u)&&!/origin/i.test(u))k++}return 'Perk '+k}return t||'Perk'};
 
 /* sprites: weapon icons 96px in 10x10 sheets, perk icons 48px in one sheet */
-const icn=w=>`background-image:url(img/i${w.i/100|0}.webp);background-size:1000% 1000%;background-position:${(w.i%100)%10/9*100}% ${((w.i%100)/10|0)/9*100}%`;
-const pic=p=>{const q=P[p];if(!q||q[4]==null)return'';const[C,R]=PC;return `<span class="pi" style="background-image:url(img/p.webp);background-size:${C*100}% ${R*100}%;background-position:${C>1?q[4]%C/(C-1)*100:0}% ${R>1?(q[4]/C|0)/(R-1)*100:0}%"></span>`};
-const shot=w=>w.g?`background-image:url(img/g/${w.g[0]}.jpg);background-size:200% 200%;background-position:${w.g[1]%2*100}% ${(w.g[1]/2|0)*100}%`:'';
+const icn=w=>`background-image:url(img/i${w.i/100|0}.webp?b=${BLD});background-size:1000% 1000%;background-position:${(w.i%100)%10/9*100}% ${((w.i%100)/10|0)/9*100}%`;
+const pic=p=>{const q=P[p];if(!q||q[4]==null)return'';const[C,R]=PC;return `<span class="pi" style="background-image:url(img/p.webp?b=${BLD});background-size:${C*100}% ${R*100}%;background-position:${C>1?q[4]%C/(C-1)*100:0}% ${R>1?(q[4]/C|0)/(R-1)*100:0}%"></span>`};
+const shot=w=>w.g?`background-image:url(img/g/${w.g[0]}.jpg?b=${BLD});background-size:200% 200%;background-position:${w.g[1]%2*100}% ${(w.g[1]/2|0)*100}%`:'';
 const ammoI=a=>{const c={1:'#f2f4f7',2:'#7be08a',3:'#c48cff'}[a]||'#fff',n=a||1;return `<svg class="am" viewBox="0 0 18 16" aria-hidden="true">${Array.from({length:n},(_,k)=>`<path d="M${2+k*5} 15V6l2-4 2 4v9Z" fill="${c}"/>`).join('')}</svg>`};
-var WMS=[];const wmI=w=>w&&w.wm!=null&&WMS[w.wm]?`<img class="wm" src="img/wm/${WMS[w.wm]}" alt="" aria-hidden="true">`:'';
+var WMS=[],BLD=0;const wmI=w=>w&&w.wm!=null&&WMS[w.wm]?`<img class="wm" src="img/wm/${WMS[w.wm]}" alt="" aria-hidden="true">`:'';
 const NUM=new Set([0,1,2,20,21,22]);
 
 let SN=[],PC=[30,1],W=[],P={},byHash={},saved=[],db=null,uid=null,shown=72,cur=null,pick={},focusP=null,hold={},where='';
@@ -1023,7 +1023,7 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;co
 addEventListener('scroll',tipHide,true);document.addEventListener('pointerdown',()=>{tipShow.cur=null;tipHide()});
 /* community recommended rolls (DIM wish list) */
 let RR=null,rrP=null,rrM='pve';
-const loadRR=()=>rrP=rrP||fetch('rolls.json').then(r=>r.json()).then(d=>{RR=d;if(cur)drawSheet()}).catch(()=>{rrP=null});
+const loadRR=()=>rrP=rrP||fetch('rolls.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{RR=d;if(cur)drawSheet()}).catch(()=>{rrP=null});
 function rollsHtml(w){
   if(!RR){loadRR();return ''}
   const all=RR[w.h]||[];if(!all.length)return '';
@@ -1143,7 +1143,7 @@ var ROT=null,rotP=null;
 const fmtD=d=>new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const left=d=>{let s=Math.max(0,(new Date(d)-Date.now())/1000|0);const dd=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return dd?`${dd}d ${h}h`:`${h}h ${m}m`};
 function loadRot(){
-  rotP=rotP||fetch('rotation.json').then(r=>r.json()).then(d=>{ROT=d;JSON.stringify(d).replace(/"img":"([^"]+)"/g,(_,u)=>{new Image().src=u});drawRot();drawCru();$('rst').innerHTML=`Reset <b>${left(d.end)}</b>`;hsub()}).catch(()=>{rotP=null;$('rot').innerHTML=$('cru').innerHTML='<div class="empty">Could not load the rotation. Reload the page to try again.</div>'});
+  rotP=rotP||fetch('rotation.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ROT=d;JSON.stringify(d).replace(/"img":"([^"]+)"/g,(_,u)=>{new Image().src=u});drawRot();drawCru();$('rst').innerHTML=`Reset <b>${left(d.end)}</b>`;hsub()}).catch(()=>{rotP=null;$('rot').innerHTML=$('cru').innerHTML='<div class="empty">Could not load the rotation. Reload the page to try again.</div>'});
 }
 let nfT=0;
 function nfBody(){const t=ROT?.nightfall?.tiers?.[nfT];if(!t)return'';return `<div class="pl">Recommended power <b>${esc(t.pl)}</b></div><div class="mods">${t.mods.map(m=>`<div class="mod">${m.img?`<img src="${encodeURI(m.img)}" alt="">`:''}<span><b>${esc(m.n)}</b><small>${esc(m.d)}</small></span></div>`).join('')}</div>`}
@@ -1184,7 +1184,7 @@ function hsub(){const p=PRO,r=ROT,c=p?.chars?.slice().sort((a,b)=>b.pl-a.pl)[0];
   $('hsub').innerHTML=parts.join('<em>◆</em>')}
 var DF=null;
 function loadProf(){
-  proP=proP||fetch('defs.json').then(r=>r.json()).then(d=>{DF=d}).catch(()=>{proP=null});
+  proP=proP||fetch('defs.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{DF=d}).catch(()=>{proP=null});
   drawProf();return proP;
 }
 function signCard(id,t,txt){const busy=signed()&&(LV.busy||!LV.err);
@@ -1414,11 +1414,12 @@ $('vlt').addEventListener('input',e=>{if(e.target.id==='vq'){vF.q=e.target.value
 /* ---- load ---- */
 async function load(){
   try{
-    const res=await fetch('weapons.json');const rd=res.body.getReader();const parts=[];let got=0;
+    const res=await fetch('weapons.json',{cache:'no-cache'});const rd=res.body.getReader();const parts=[];let got=0;
     for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('load').textContent=`Loading weapons… ${(got/1024|0)} KB`}
     const d=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
-    P=d.p;W=d.w;SN=d.sn;PC=d.pc;WMS=d.wm||[];
+    P=d.p;W=d.w;SN=d.sn;PC=d.pc;WMS=d.wm||[];BLD=d.b||0;
     W.forEach(w=>{byHash[w.h]=w;w.q=(w.n+' '+w.t+' '+w.f+' '+(w.o||'')+' '+w.p.flat().map(p=>(P[p]||[])[0]).join(' ')).toLowerCase()});
+    for(const [o,n] of Object.entries(d.al||{}))if(byHash[n]&&!byHash[o])byHash[o]=byHash[n];
     [...new Set(W.map(w=>w.t))].sort().forEach(t=>{const o=document.createElement('option');o.value=o.textContent=t;$('type').append(o)});
     $('load').remove();
     if(hold.st){Object.assign(st,hold.st);$('q').value=st.q;$('type').value=st.type;$('sort').value=st.sort}ddSync();
