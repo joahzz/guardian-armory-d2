@@ -10,7 +10,7 @@ src=os.environ.get('D2WISH')
 txt=open(src,encoding='utf-8').read() if src else urllib.request.urlopen(URL).read().decode('utf-8')
 I=L('DestinyInventoryItemDefinition')
 D=json.load(open(ROOT+'weapons.json'));W=D['w'];P=D['p']
-byname={w['n']:w for w in W}
+byhash={w['h']:w for w in W}  # only recommendations for the exact copy the site shows
 nm=lambda h:I.get(str(h),{}).get('displayProperties',{}).get('name','')
 def kind(w,i):
   t=' '.join(P[p][2] for p in w['p'][i])
@@ -32,7 +32,7 @@ for line in txt.splitlines():
   if not line.startswith('dimwishlist:item='):continue
   m=re.match(r'dimwishlist:item=(\d+)&perks=([\d,]+)(?:#notes:(.*))?',line)
   if not m:continue
-  w=byname.get(nm(m.group(1)))
+  w=byhash.get(int(m.group(1)))
   if not w:continue
   ms=mode(m.group(3) or note)
   if m.group(3) and m.group(3)!=note:note=m.group(3);bid+=1

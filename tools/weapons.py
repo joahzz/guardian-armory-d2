@@ -1,5 +1,5 @@
 # Rebuilds weapons.json and the weapon/perk image sheets when Bungie's game data changes.
-import sys,os,json,re,urllib.request,concurrent.futures as cf
+import sys,os,json,re,urllib.request,urllib.error,concurrent.futures as cf
 sys.path.insert(0,os.path.dirname(__file__))
 import manifest
 from manifest import L
@@ -26,18 +26,20 @@ for c in CO.values():
 def src(d):
   x=clean(CO.get(str(d.get('collectibleHash')),{}).get('sourceString'))
   return SRCN.get(d['displayProperties']['name'],'') if bad(x) else x
-best={}
+best={};hascol=set()
 for d in I.values():
   if d.get('itemType')!=3 or d.get('redacted'): continue
   n=d.get('displayProperties',{}).get('name')
   t=d.get('inventory',{}).get('tierTypeName')
   if not n or t not in('Legendary','Exotic'): continue
   if 3109687656 in d.get('itemCategoryHashes',[]): continue  # dummies
-  if not d.get('collectibleHash'): continue
   s=d.get('sockets')
   if not s: continue
+  if d.get('collectibleHash'):hascol.add(n)
   k=n
   if k not in best or d.get('index',0)>best[k].get('index',0): best[k]=d
+# newest copy of each weapon, even if only an older copy is in Collections (reprised raid weapons etc.)
+best={k:v for k,v in best.items() if k in hascol}
 perks={}
 def addp(h):
   p=I.get(str(h))
@@ -121,19 +123,34 @@ for w in out:
 # images
 for s in('icon','shot','perk'):os.makedirs(R+s,exist_ok=True)
 jobs=[]
+# art: newest copy first, then older copies if the newest has none
+copies={}
+for d in I.values():
+  if d.get('itemType')==3:copies.setdefault(d.get('displayProperties',{}).get('name'),[]).append(d)
+for n in copies:copies[n].sort(key=lambda d:-d.get('index',0))
+def art(w,k):
+  out_=[]
+  for d in [I[str(w['h'])]]+copies.get(w['n'],[]):
+    v=d['displayProperties'].get('icon') if k=='icon' else d.get('screenshot')
+    if v and 'missing_icon' not in v and v not in out_:out_.append(v)
+  return out_
 for w in out:
-  d=I[str(w['h'])]
-  if d['displayProperties'].get('icon'):jobs.append((d['displayProperties']['icon'],R+'icon/%d.jpg'%w['h']))
-  if d.get('screenshot'):jobs.append((d['screenshot'],R+'shot/%d.jpg'%w['h']))
+  ic=art(w,'icon');sh=art(w,'shot')
+  if ic:jobs.append((ic,R+'icon/%d.jpg'%w['h']))
+  if sh:jobs.append((sh,R+'shot/%d.jpg'%w['h']))
 for h in perks:
   ic=I[h]['displayProperties'].get('icon')
   if ic:jobs.append((ic,R+'perk/%s.png'%h))
 def get(j):
-  u,f=j
+  us,f=j
+  if isinstance(us,str):us=[us]
   if os.path.exists(f) and os.path.getsize(f)>0:return 0
-  for a in range(4):
-    try:urllib.request.urlretrieve('https://www.bungie.net'+u,f);return 0
-    except Exception:pass
+  for u in us:
+    for a in range(3):
+      try:urllib.request.urlretrieve('https://www.bungie.net'+u,f);return 0
+      except urllib.error.HTTPError as e:
+        if e.code==404:break
+      except Exception:pass
   return 1
 with cf.ThreadPoolExecutor(16) as ex:fails=sum(ex.map(get,jobs))
 print(len(jobs),'images',fails,'failed')
