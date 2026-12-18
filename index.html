@@ -1173,16 +1173,34 @@ const CLS={0:'Titan',1:'Hunter',2:'Warlock'},RACE={0:'Human',1:'Awoken',2:'Exo'}
 const LV={key:'',tok:null,mt:0,mid:'',chars:[],items:[],busy:false,err:'',at:0,op:null};
 let DEF=null,vF={loc:'',kind:'w',q:''};
 try{LV.key=window.D2_API_KEY||localStorage.getItem(KK)||'';LV.tok=JSON.parse(localStorage.getItem(TK)||'null')}catch(e){}
-if(LV.tok&&LV.tok.exp<Date.now()+60e3)LV.tok=null;
+if(LV.tok&&LV.tok.exp<Date.now()+60e3&&!(LV.tok.rt&&LV.tok.rexp>Date.now()+60e3))LV.tok=null;
+/* tokens: with a client secret (Confidential app) Bungie also gives a refresh token, so sign-in lasts ~90 days */
+async function tokReq(params){
+  const sec=window.D2_CLIENT_SECRET,hd={'Content-Type':'application/x-www-form-urlencoded','X-API-Key':LV.key};
+  if(sec)hd.Authorization='Basic '+btoa(CID+':'+sec);else params.client_id=CID;
+  const r=await fetch(BN+'/Platform/App/OAuth/Token/',{method:'POST',headers:hd,body:new URLSearchParams(params)});
+  const j=await r.json();if(!j.access_token)throw new Error(j.error_description||'no token');
+  LV.tok={at:j.access_token,exp:Date.now()+(j.expires_in||3600)*1000,rt:j.refresh_token||null,rexp:j.refresh_token?Date.now()+(j.refresh_expires_in||7776000)*1000:0};
+  try{localStorage.setItem(TK,JSON.stringify(LV.tok))}catch(e){}
+}
+let refP=null;
+async function fresh(force){
+  const t=LV.tok;if(!t||(!force&&t.exp>Date.now()+60e3))return;
+  if(!t.rt||t.rexp<Date.now()){signOut(true);throw new Error('Your sign-in ran out. Sign in again.')}
+  refP=refP||tokReq({grant_type:'refresh_token',refresh_token:t.rt}).finally(()=>{refP=null});
+  try{await refP}catch(e){signOut(true);throw new Error('Your sign-in ran out. Sign in again.')}
+}
 const signed=()=>!!(LV.key&&LV.tok);
 const chr=id=>LV.chars.find(c=>c.id===id);
 const locN=l=>l==='v'?'Vault':chr(l)?.c||'';
 function signOut(quiet){LV.tok=null;LV.items=[];LV.chars=[];LV.mid='';LV.raw=null;PRO=null;gSel=-1;setTimeout(()=>{drawProf();hsub()});try{localStorage.removeItem(TK)}catch(e){}if(!quiet)toast('Signed out');drawVault()}
 const ERR={1671:'Go to orbit or a social space to equip.',1641:'You can only equip one exotic weapon and one exotic armor piece.',1623:'No room on that character for this slot.',1642:'No room in the vault.',1634:'That item can\'t be moved.',36:'Bungie is busy. Wait a few seconds and try again.',51:'Bungie is busy. Wait a few seconds and try again.'};
-async function bapi(path,body){
+async function bapi(path,body,again){
+  if(LV.tok)await fresh();
   const h={'X-API-Key':LV.key};if(LV.tok)h.Authorization='Bearer '+LV.tok.at;if(body)h['Content-Type']='application/json';
   let r;try{r=await fetch(BN+'/Platform'+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw new Error('Could not reach Bungie. Check the API key and the app\'s Origin Header.')}
   let j;try{j=await r.json()}catch(e){throw new Error('Bungie did not answer ('+r.status+').')}
+  if((r.status===401||j.ErrorCode===99||j.ErrorCode===2111)&&LV.tok?.rt&&!again){await fresh(true);return bapi(path,body,1)}
   if(r.status===401||j.ErrorCode===99||j.ErrorCode===2111){signOut(true);throw new Error('Your sign-in ran out. Sign in again.')}
   if(j.ErrorCode!==1){const e=new Error(ERR[j.ErrorCode]||j.Message||'Bungie error');e.code=j.ErrorCode;throw e}
   return j.Response;
@@ -1194,10 +1212,8 @@ async function finishAuth(){
   if(!s||s!==sessionStorage.getItem('ga-st')){toast('Sign-in failed. Try again.');return}
   sessionStorage.removeItem('ga-st');
   try{
-    const r=await fetch(BN+'/Platform/App/OAuth/Token/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-API-Key':LV.key},body:new URLSearchParams({grant_type:'authorization_code',code,client_id:CID})});
-    const j=await r.json();if(!j.access_token)throw 0;
-    LV.tok={at:j.access_token,exp:Date.now()+(j.expires_in||3600)*1000};localStorage.setItem(TK,JSON.stringify(LV.tok));toast('Signed in');
-  }catch(e){LV.err='Sign-in failed. Check that the app\'s OAuth client type is Public and the redirect URL is this page.'}
+    await tokReq({grant_type:'authorization_code',code});toast('Signed in');
+  }catch(e){LV.err='Sign-in failed. Check the app\'s OAuth client type, client secret and redirect URL on bungie.net.'}
 }
 /* item names + icons: Bungie's item list, kept on this device after the first download */
 const idb=(mode,f)=>new Promise((res,rej)=>{const o=indexedDB.open('ga',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>rej(o.error);
@@ -1286,7 +1302,7 @@ function drawVault(){
     <label class="vk"><span>Bungie API key</span><input id="vkey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"></label>
     <button class="vbtn" id="vsave">Save key</button><p class="note">Get it on bungie.net → Settings → Developer → your app. It's kept on this device only, never sent anywhere but Bungie.</p></div>`;return}
   if(!LV.tok){el.innerHTML=`<div class="vcard"><h2>Vault</h2><p>Sign in with your Bungie account to see your vault and move or equip gear.</p>
-    ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}<button class="vbtn" id="vin">Sign in with Bungie</button><p class="note">Sign-in lasts about an hour, then Bungie asks again. ${window.D2_API_KEY?'':'<button class="lnk" id="vkeyx">Change API key</button>'}</p></div>`;return}
+    ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}<button class="vbtn" id="vin">Sign in with Bungie</button><p class="note">${window.D2_CLIENT_SECRET?'You stay signed in for about 90 days.':'Sign-in lasts about an hour, then Bungie asks again.'} ${window.D2_API_KEY?'':'<button class="lnk" id="vkeyx">Change API key</button>'}</p></div>`;return}
   if(!LV.items.length){el.innerHTML=LV.err?`<div class="vcard"><h2>Vault</h2><p class="verr">${esc(LV.err)}</p><button class="vbtn" id="vre">Try again</button> <button class="lnk" id="vout">Sign out</button></div>`:`<div class="empty" id="vmsg">${esc(LV.msg||'Loading your vault…')}</div>`;return}
   const q=vF.q.trim().toLowerCase(),bs=vF.kind==='w'?WB:AB2;
   const all=LV.items.filter(x=>bs.includes(x.b));
