@@ -852,6 +852,24 @@ main section.go-r,main section.go-l{animation-duration:.34s!important}#sweep{wid
 .hsub .nm small{font-size:.85em;color:var(--mute);letter-spacing:.06em}
 .hsub em{flex:none}
 @media(max-width:600px){.hsub{letter-spacing:.08em;gap:6px}.hsub .nm small{display:none}}
+/* triumphs: clean list on phone */
+.sgh{display:flex;justify-content:space-between;font:700 13px Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#cfc9bc;border-bottom:1px solid #e2bf3a29;padding-bottom:6px;margin:18px 0 10px}.sgh span{color:var(--mute)}
+.seal .gd{color:var(--exo)}
+@media(max-width:759px){
+#tri .seals{gap:0;border:1px solid #ffffff12;background:#0a0a0a}
+#tri .seal{border:0!important;border-bottom:1px solid #ffffff0f!important;background:none!important;box-shadow:none!important;padding:10px 12px 10px 10px;transform:none!important}
+#tri .seal:last-child{border-bottom:0!important}
+#tri .seal.done{box-shadow:inset 2px 0 0 var(--exo)!important;background:linear-gradient(90deg,#e2bf3a14,transparent 50%)!important}
+#tri .seal img{width:42px;height:42px}
+#tri .seal b{font-size:15px}
+#tri .seal .n{font-size:13px}
+#tri .seal small{font-size:12px;color:#8a8478}
+#tri .seal .pb{height:3px;margin-top:7px}
+#tri .seal.done .pb{display:none}
+#tri .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #e2bf3a33;width:100%}
+#tri .kpi{padding:8px 10px}#tri .kpi+.kpi{border-left:1px solid #e2bf3a24}
+#tri .kpi b{font-size:22px!important}#tri .kpi span{font-size:10px;letter-spacing:.12em}
+}
 /* craftable */
 .t.cr .ic::after{background:#d9463b!important}
 .hchips .crf{border-color:#d9463b!important;color:#ffb3ab!important}
@@ -1214,7 +1232,13 @@ function drawTri(){
   const show=ss.filter(x=>triF==='all'||(triF==='done'?x.done:!x.done));
   $('tri').innerHTML=`<div class="gh"><h2>Triumphs</h2><div class="kpis"><div class="kpi"><b>${done}<small style="font-size:16px;color:var(--mute)"> / ${ss.length}</small></b><span>Seals earned</span></div><div class="kpi"><b>${Number(d.score||0).toLocaleString()}</b><span>Active score</span></div><div class="kpi"><b>${Number(d.lscore||0).toLocaleString()}</b><span>Lifetime score</span></div></div></div>
   <div class="seg full" id="trif">${[['all','All seals'],['prog','In progress'],['done','Earned']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${triF===k}">${l}</button>`).join('')}</div>
-  <div class="seals">${show.map(x=>{const pc=x.tot?Math.round(x.p/x.tot*100):0;return `<div class="seal${x.done?' done':''}">${x.img?`<img src="${encodeURI(x.img)}" alt="">`:''}<div class="tx"><div class="tl"><b>${esc(x.t||x.n)}</b><span class="n">${x.done?'✓ Earned':`${x.p}/${x.tot}`}</span></div>${(()=>{const sub=[x.n&&x.n!==(x.t||x.n)?x.n:'',x.gild?`Gilded ×${x.gild}`:''].filter(Boolean).join(' · ');return `<small>${esc(sub||(x.done?'Complete':pc+'% complete'))}</small>`})()}<div class="pb"><i style="width:${x.done?100:pc}%"></i></div></div></div>`}).join('')||'<div class="empty">Nothing here yet.</div>'}</div>
+  ${(()=>{const row=x=>{const pc=x.tot?Math.round(x.p/x.tot*100):0;const where=x.n&&x.n!==(x.t||x.n)?x.n:'';
+    const sub=x.done?[where,x.gild?`<span class="gd">Gilded ×${x.gild}</span>`:''].filter(Boolean).join(' · '):[where,`${pc}%`].filter(Boolean).join(' · ');
+    return `<div class="seal${x.done?' done':''}">${x.img?`<img src="${encodeURI(x.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<div class="tx"><div class="tl"><b>${esc(x.t||x.n)}</b><span class="n">${x.done?'✓ Earned':`${x.p}/${x.tot}`}</span></div><small>${sub.replace(/<(?!\/?span)/g,'&lt;')||(x.done?'Complete':'')}</small><div class="pb"><i style="width:${x.done?100:pc}%"></i></div></div></div>`};
+    if(!show.length)return '<div class="empty">Nothing here yet.</div>';
+    if(triF!=='all')return `<div class="seals">${show.map(row).join('')}</div>`;
+    const e=show.filter(x=>x.done),g=show.filter(x=>!x.done);
+    return (e.length?`<h3 class="sgh">Earned<span>${e.length}</span></h3><div class="seals">${e.map(row).join('')}</div>`:'')+(g.length?`<h3 class="sgh">In progress<span>${g.length}</span></h3><div class="seals">${g.map(row).join('')}</div>`:'')})()}'}</div>
   <p class="note">Sorted by how close each seal is to done. Updated ${new Date(d.updated).toLocaleTimeString()}.</p>`;
 }
 function drawCol(){
