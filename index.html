@@ -1271,10 +1271,11 @@ try{LV.key=window.D2_API_KEY||localStorage.getItem(KK)||'';LV.tok=JSON.parse(loc
 if(LV.tok&&LV.tok.exp<Date.now()+60e3&&!(LV.tok.rt&&LV.tok.rexp>Date.now()+60e3))LV.tok=null;
 /* tokens: with a client secret (Confidential app) Bungie also gives a refresh token, so sign-in lasts ~90 days */
 async function tokReq(params){
-  const sec=window.D2_CLIENT_SECRET,hd={'Content-Type':'application/x-www-form-urlencoded','X-API-Key':LV.key};
-  if(sec)hd.Authorization='Basic '+btoa(CID+':'+sec);else params.client_id=CID;
-  const r=await fetch(BN+'/Platform/App/OAuth/Token/',{method:'POST',headers:hd,body:new URLSearchParams(params)});
-  const j=await r.json();if(!j.access_token)throw new Error(j.error_description||'no token');
+  let j=null;
+  // The sync server holds the app's client secret, which gives ~90-day sign-ins. Without it, fall back to a 1-hour sign-in.
+  if(window.D2_SYNC_URL){try{const r=await fetch(window.D2_SYNC_URL+'/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params.code?{code:params.code}:{refresh_token:params.refresh_token})});
+    const x=await r.json().catch(()=>null);if(x?.access_token)j=x}catch(e){}}
+  if(!j){params.client_id=CID;const r=await fetch(BN+'/Platform/App/OAuth/Token/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-API-Key':LV.key},body:new URLSearchParams(params)});j=await r.json()}if(!j.access_token)throw new Error(j.error_description||'no token');
   LV.tok={at:j.access_token,exp:Date.now()+(j.expires_in||3600)*1000,rt:j.refresh_token||null,rexp:j.refresh_token?Date.now()+(j.refresh_expires_in||7776000)*1000:0};
   try{localStorage.setItem(TK,JSON.stringify(LV.tok))}catch(e){}
 }
@@ -1414,7 +1415,7 @@ function drawVault(){
     <label class="vk"><span>Bungie API key</span><input id="vkey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your API key"></label>
     <button class="vbtn" id="vsave">Save key</button><p class="note">Get it on bungie.net → Settings → Developer → your app. It's kept on this device only, never sent anywhere but Bungie.</p></div>`;return}
   if(!LV.tok){el.innerHTML=`<div class="vcard"><h2>Vault</h2><p>Sign in with your Bungie account to see your vault and move or equip gear.</p>
-    ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}<button class="vbtn" id="vin">Sign in with Bungie</button><p class="note">${window.D2_CLIENT_SECRET?'You stay signed in for about 90 days.':'Sign-in lasts about an hour, then Bungie asks again.'} ${window.D2_API_KEY?'':'<button class="lnk" id="vkeyx">Change API key</button>'}</p></div>`;return}
+    ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}<button class="vbtn" id="vin">Sign in with Bungie</button><p class="note">${window.D2_API_KEY?'':'<button class="lnk" id="vkeyx">Change API key</button>'}</p></div>`;return}
   if(!LV.items.length){el.innerHTML=LV.err?`<div class="vcard"><h2>Vault</h2><p class="verr">${esc(LV.err)}</p><button class="vbtn" id="vre">Try again</button> <button class="lnk" id="vout">Sign out</button></div>`:`<div class="empty" id="vmsg">${esc(LV.msg||'Loading your vault…')}</div>`;return}
   const q=vF.q.trim().toLowerCase(),bs=vF.kind==='w'?WB:AB2;
   const all=LV.items.filter(x=>bs.includes(x.b));
