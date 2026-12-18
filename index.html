@@ -813,6 +813,14 @@ main section.go-r,main section.go-l{animation-duration:.34s!important}#sweep{wid
 .more[hidden],[hidden]{display:none!important}
 .gim{position:relative;flex:none;display:block;line-height:0}
 .gi .gim img.wm{position:absolute;left:0;top:0;border-color:transparent!important;background:none;box-shadow:none!important}
+#ptip{position:fixed;z-index:60;display:none;width:300px;max-width:calc(100vw - 16px);padding:12px 14px;background:linear-gradient(180deg,#17130a,#0a0a0a 70%);border:1px solid #e2bf3a66;box-shadow:0 12px 30px #000c,0 0 18px #e2bf3a22;pointer-events:none;opacity:0;transform:translateY(4px) scale(.97);transition:opacity .14s,transform .14s}
+#ptip.on{opacity:1;transform:none}
+#ptip .th{display:flex;gap:10px;align-items:center;margin-bottom:6px}#ptip .th .pi{width:36px;height:36px;flex:none;border-radius:50%;background-color:#1c1c1c}
+#ptip b{display:block;font:700 16px/1.1 Rajdhani,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#ffe9a8}
+#ptip small{font:600 11px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#ptip p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#dcd6c9}
+#ptip .tm{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font:600 12px Rajdhani,sans-serif;letter-spacing:.06em}
+#ptip .up{color:var(--up)}#ptip .dn{color:var(--dn)}
 /* craftable */
 .t.cr .ic::after{background:#d9463b!important}
 .hchips .crf{border-color:#d9463b!important;color:#ffb3ab!important}
@@ -975,9 +983,22 @@ function statsHtml(w,fresh){
     const d=add[i]||0,t=Math.max(0,Math.min(100,v+d)),lo=Math.min(v,t);
     return `<div class="sr"><span>${esc(n)}</span><span class="b"><i style="width:${lo}%"></i>${d>0?`<i class="up" style="width:${t-v}%"></i>`:d<0?`<i class="dn" style="width:${v-t}%"></i>`:''}</span><span class="v${d>0?' up':d<0?' dn':''}">${t}</span></div>`}).join('')}
   <small>Base stats. Green and red show the change from the perks you've picked; masterwork and mods aren't included.</small></div>`}
+/* perk hover card (mouse only) */
+const tip=document.createElement('div');tip.id='ptip';tip.setAttribute('role','tooltip');document.body.append(tip);
+function tipShow(b){const q=P[b.dataset.p];if(!q)return;
+  const mods=(q[3]||[]).map(([i,v])=>`<span class="${v>0?'up':'dn'}">${v>0?'+':''}${v} ${esc(SHORT[SN[i]]||SN[i])}</span>`).join('');
+  tip.innerHTML=`<div class="th">${pic(b.dataset.p)}<span><b>${esc(q[0])}</b><small>${esc(q[2])}</small></span></div>${q[1]?`<p>${esc(q[1])}</p>`:''}${mods?`<div class="tm">${mods}</div>`:''}`;
+  tip.classList.remove('on');tip.style.left='0px';tip.style.top='0px';tip.style.display='block';
+  const r=b.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+  let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(x,innerWidth-w-8));
+  let y=r.top-hh-10;if(y<8)y=r.bottom+10;
+  tip.style.left=x+'px';tip.style.top=y+'px';void tip.offsetWidth;tip.classList.add('on')}
+function tipHide(){tip.classList.remove('on');tip.style.display='none'}
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.pk');if(b&&b!==tipShow.cur){tipShow.cur=b;tipShow(b)}else if(!b&&tipShow.cur){tipShow.cur=null;tipHide()}});
+addEventListener('scroll',tipHide,true);document.addEventListener('pointerdown',()=>{tipShow.cur=null;tipHide()});
 function infoHtml(){
   const p=focusP;
-  if(!p)return `<div class="info" id="info"><small>Tap a perk to see what it does and add it to your roll.</small></div>`;
+  if(!p)return `<div class="info" id="info"><small>Tap a perk to add it to your roll. On PC, hover a perk to see what it does.</small></div>`;
   const q=P[p]||[];
   return `<div class="info" id="info"><span class="ib">${pic(p)}</span><span><b>${esc(q[0])}</b><small>${esc(q[2])}</small><p>${esc(q[1])}</p></span></div>`;
 }
@@ -998,7 +1019,7 @@ function drawSheet(){
   ${w.o?`<div class="wsrc"><span>How to get it</span><b>${esc(w.o)}</b></div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
   ${statsHtml(w,1)}
   <div class="sec"><h4>Perks</h4>
-  <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}" title="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')}</div>
+  <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')}</div>
   ${infoHtml()}${pickedHtml()}
   ${mine.length?`<p class="note">You have ${mine.length} saved roll${mine.length>1?'s':''} for this weapon. Their perks have a gold dot.</p>`:''}
   <p><a class="lk" href="https://www.light.gg/db/items/${w.h}/" target="_blank" rel="noopener">Open on light.gg ↗</a></p></div></div>
