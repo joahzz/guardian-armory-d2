@@ -843,6 +843,7 @@ main section.go-r,main section.go-l{animation-duration:.34s!important}#sweep{wid
 .rn{font-size:10px;line-height:1.1;text-align:center}.rn b{display:block;font-size:16px}
 .rrow.on .rpk .pi{box-shadow:0 0 0 1px var(--exo)}
 }
+.lkb{margin:14px 18px 0}
 /* craftable */
 .t.cr .ic::after{background:#d9463b!important}
 .hchips .crf{border-color:#d9463b!important;color:#ffb3ab!important}
@@ -1057,9 +1058,9 @@ function drawSheet(){
   <div class="sec"><h4>Perks</h4>
   <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')}</div>
   ${infoHtml()}${pickedHtml()}
-  ${mine.length?`<p class="note">You have ${mine.length} saved roll${mine.length>1?'s':''} for this weapon. Their perks have a gold dot.</p>`:''}
-  <p><a class="lk" href="https://www.light.gg/db/items/${w.h}/" target="_blank" rel="noopener">Open on light.gg ↗</a></p></div>
-  ${rollsHtml(w)}</div>
+  ${mine.length?`<p class="note">You have ${mine.length} saved roll${mine.length>1?'s':''} for this weapon. Their perks have a gold dot.</p>`:''}</div>
+  ${rollsHtml(w)}
+  <p class="lkb"><a class="lk" href="https://www.light.gg/db/items/${w.h}/" target="_blank" rel="noopener">Open on light.gg ↗</a></p></div>
   <div class="act"><input id="rn" placeholder="Note, e.g. PvE add clear roll" aria-label="Note for this roll" value="${esc(note)}"><button class="ghost" id="clr">Clear</button><button class="go" id="sv">Save roll</button></div>`;
   upd();
 }
