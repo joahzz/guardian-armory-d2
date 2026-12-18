@@ -95,6 +95,29 @@ for d in best.values():
    'x':re.sub(r'\s+',' ',d.get('flavorText',''))[:240],
    'o':src(d)})
 out.sort(key=lambda w:w['n'])
+# origin traits: gather them from the current copy of a weapon and any newer one (newer copies can roll extra ones, e.g. Accelerated Assault)
+isO=lambda h:'Origin' in I.get(str(h),{}).get('itemTypeDisplayName','') and 'Enhanced' not in I.get(str(h),{}).get('itemTypeDisplayName','')
+ORG={}
+for d in I.values():
+  if d.get('itemType')!=3 or not d.get('sockets'):continue
+  n=d.get('displayProperties',{}).get('name')
+  if n not in best or d.get('index',0)<best[n].get('index',0):continue  # only this copy or newer ones
+  for e in d['sockets']['socketEntries']:
+    ps=e.get('randomizedPlugSetHash') or e.get('reusablePlugSetHash')
+    hs=[e.get('singleInitialItemHash')]+[x['plugItemHash'] for x in e.get('reusablePlugItems',[])]+[x['plugItemHash'] for x in P.get(str(ps),{}).get('reusablePlugItems',[])]
+    for h in hs:
+      if h and isO(h):
+        l=ORG.setdefault(n,[])
+        if h not in l:l.append(h)
+for w in out:
+  extra=ORG.get(w['n'],[])
+  if not extra:continue
+  oc=next((c for c in w['p'] if any('Origin' in perks[p][2] for p in c)),None)
+  if oc is None:oc=[];w['p'].append(oc)
+  have={perks[p][0] for p in oc}
+  for h in extra:
+    nm_=nm(h)
+    if nm_ and nm_ not in have:oc.append(addp(h));have.add(nm_)
 # images
 for s in('icon','shot','perk'):os.makedirs(R+s,exist_ok=True)
 jobs=[]
