@@ -846,6 +846,12 @@ main section.go-r,main section.go-l{animation-duration:.34s!important}#sweep{wid
 .lkb{margin:14px 18px 0}
 .pc h5{white-space:normal;overflow-wrap:anywhere;line-height:1.15;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center;padding:0 2px}
 @media(max-width:600px){.pc h5{letter-spacing:.06em;font-size:10px}}
+/* header subline: long names shorten instead of overlapping */
+.hsub>span{flex:none}
+.hsub>span.nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hsub .nm small{font-size:.85em;color:var(--mute);letter-spacing:.06em}
+.hsub em{flex:none}
+@media(max-width:600px){.hsub{letter-spacing:.08em;gap:6px}.hsub .nm small{display:none}}
 /* craftable */
 .t.cr .ic::after{background:#d9463b!important}
 .hchips .crf{border-color:#d9463b!important;color:#ffb3ab!important}
@@ -1178,7 +1184,7 @@ setInterval(()=>{if(!ROT)return;if($('cd'))$('cd').firstChild.textContent='Reset
 /* ---- guardian, triumphs, collections ---- */
 var PRO=null,proP=null,gSel=-1,triF='all',colF={k:'',miss:true};
 function hsub(){const p=PRO,r=ROT,c=p?.chars?.slice().sort((a,b)=>b.pl-a.pl)[0];const parts=[];
-  if(p)parts.push(`<span class="nm">${esc(p.name)}</span>`);
+  if(p){const[n,cd]=String(p.name).split('#');parts.push(`<span class="nm">${esc(n)}${cd?`<small>#${esc(cd)}</small>`:''}</span>`)}
   if(c)parts.push(`<span><b>✦${esc(c.pl)}</b> ${esc(c.c)}</span>`);
   if(r)parts.push(`<span class="live"><i></i>Reset <b>${left(r.end)}</b></span>`);
   $('hsub').innerHTML=parts.join('<em>◆</em>')}
