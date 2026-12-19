@@ -88,6 +88,10 @@ for d in best.values():
       if name in seen or name.startswith('Empty '): continue
       if tn.startswith('Enhanced'): continue
       seen[name]=1; col.append(addp(h))
+    # Bungie's shared barrel/magazine sets also list shotgun-only perks (Full Choke, Rifled Barrel,
+    # Assault Mag...) on every weapon; they can't roll on anything but shotguns, so drop them there.
+    if d.get('itemTypeDisplayName')!='Shotgun':
+      col=[q for q in col if not (perks[q][2] in('Barrel','Magazine') and re.search(r'shotgun|pellet|spread',perks[q][1],re.I))]
     if col: cols.append(col)
   out.append({'h':d['hash'],'n':d['displayProperties']['name'],'t':d.get('itemTypeDisplayName',''),
    'r':1 if d['inventory']['tierTypeName']=='Exotic' else 0,
