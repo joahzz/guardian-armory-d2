@@ -70,7 +70,7 @@ select{min-height:50px;padding:8px 12px;border:1px solid var(--line);border-radi
 /* inspect */
 #sheet{position:fixed;inset:0;display:none;z-index:6}
 #sheet.on{display:block}
-#sheet .bk{position:absolute;inset:0;background:#000b}
+#sheet .bk{position:absolute;inset:0;background:#000b;touch-action:none}
 #sheet .pn{position:absolute;right:0;top:0;bottom:0;width:min(620px,100%);background:#0b0b0b;overflow-y:auto;overscroll-behavior:contain;box-shadow:-20px 0 60px #000;display:flex;flex-direction:column}
 .shot{position:relative;aspect-ratio:16/9;background:#111 center/cover no-repeat;flex:none}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0b00 35%,#0b0b0b 100%)}
@@ -297,8 +297,10 @@ nav .wrap{overflow-x:auto;scrollbar-width:none}nav a{flex:none}
 .sr .b i{transition:width .25s}
 .sr .v{font:700 16px Rajdhani,sans-serif}
 .pk{border:1px solid #ffffff55;background:#1c1c1c}
-.pk[aria-pressed=true]{background:#c9a22c;border-color:#fff3c4;box-shadow:0 0 0 2px #050505,0 0 0 3px #ffe9a8,0 0 18px #e2bf3a;animation:pul 1.8s ease-in-out infinite}
-@keyframes pul{50%{box-shadow:0 0 0 2px #050505,0 0 0 3px #ffe9a8,0 0 28px #e2bf3a}}
+.pk[aria-pressed=true]{background:#c9a22c;border-color:#fff3c4;box-shadow:0 0 0 2px #050505,0 0 0 3px #ffe9a8,0 0 18px #e2bf3a}
+.pk[aria-pressed=true]::after{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 16px 4px #e2bf3a;opacity:0;pointer-events:none;animation:pul 1.8s ease-in-out infinite}
+.own .pk[aria-pressed=true]::after{animation:none}
+@keyframes pul{50%{opacity:.8}}
 .pc h5{text-transform:uppercase;letter-spacing:.12em;font:600 11px Rajdhani,sans-serif}
 .info,.picked span,.xi,.mod,.ghost,.go,.act input,.more{border-radius:0}
 .info{border-color:var(--fr2);border-left:3px solid #fff}
@@ -329,7 +331,8 @@ nav .wrap{overflow-x:auto;scrollbar-width:none}nav a{flex:none}
 @keyframes slin{from{transform:translateX(40px);opacity:0}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
-#sheet.on .pn{animation:slin .3s cubic-bezier(.2,.8,.2,1)}
+#sheet.on .pn{animation:slin .22s cubic-bezier(.2,.8,.2,1)}
+#pn .rr,#pn .lore2{content-visibility:auto;contain-intrinsic-size:auto 320px}
 #sheet .bk{background:radial-gradient(circle at 70% 30%,#0008,#000d)}
 .wp{position:relative;flex:1}
 .bgb{position:absolute;left:0;top:0;width:25%;height:225px;transform:scale(4);transform-origin:0 0;background-repeat:no-repeat;filter:blur(6px);opacity:.3;pointer-events:none;mask-image:linear-gradient(#000,transparent);-webkit-mask-image:linear-gradient(#000,transparent)}
@@ -947,6 +950,8 @@ a.vbtn{display:inline-flex;align-items:center;text-decoration:none}
 .vpc small{font-size:11px;line-height:1.1;text-align:center;color:#dcd6c9}
 .own .ownm{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;color:var(--mute);font-size:14px}.own .ownm .mwt{color:#ffd75e}
 .own .pk{cursor:pointer}.own .pk.off{opacity:.38;transform:scale(.86)}
+img.pi{object-fit:cover;border-radius:50%}
+.vtp{display:flex;justify-content:center;gap:3px;margin-top:-1px}.vtp .pi{width:20px;height:20px;border-radius:50%;background-color:#1c1c1c}
 </style>
 </head>
 <body>
@@ -1006,6 +1011,9 @@ const COLN=(w,i)=>{const t=ty(w.p[i]?.[0]);if(/origin/i.test(t))return 'Origin';
 /* sprites: weapon icons 96px in 10x10 sheets, perk icons 48px in one sheet */
 const icn=w=>`background-image:url(img/i${w.i/100|0}.webp?b=${BLD});background-size:1000% 1000%;background-position:${(w.i%100)%10/9*100}% ${((w.i%100)/10|0)/9*100}%`;
 const pic=p=>{const q=P[p];if(!q||q[4]==null)return'';const[C,R]=PC;return `<span class="pi" style="background-image:url(img/p.webp?b=${BLD});background-size:${C*100}% ${R*100}%;background-position:${C>1?q[4]%C/(C-1)*100:0}% ${R>1?(q[4]/C|0)/(R-1)*100:0}%"></span>`};
+var PL={};
+const pq=p=>P[p]||(PL[p]?[PL[p][0],PL[p][3]||'',PL[p][2],[]]:null);
+const pI=p=>pic(p)||(PL[p]?.[1]?`<img class="pi" src="https://www.bungie.net${PL[p][1]}" alt="" loading="lazy" decoding="async">`:'');
 const shot=w=>w.g?`background-image:url(img/g/${w.g[0]}.jpg?b=${BLD});background-size:200% 200%;background-position:${w.g[1]%2*100}% ${(w.g[1]/2|0)*100}%`:'';
 const ammoI=a=>{const c={1:'#f2f4f7',2:'#7be08a',3:'#c48cff'}[a]||'#fff',n=a||1;return `<svg class="am" viewBox="0 0 18 16" aria-hidden="true">${Array.from({length:n},(_,k)=>`<path d="M${2+k*5} 15V6l2-4 2 4v9Z" fill="${c}"/>`).join('')}</svg>`};
 var WMS=[],BLD=0;const wmI=w=>w&&w.wm!=null&&WMS[w.wm]?`<img class="wm" src="img/wm/${WMS[w.wm]}" alt="" aria-hidden="true">`:'';
@@ -1075,10 +1083,10 @@ function openOwn(x){
 function open(h){
   const w=byHash[h];if(!w)return;
   cur=w;OWN=null;pick=hold.pick&&hold.cur==h?hold.pick:{};focusP=null;hold={};
-  drawSheet();$('sheet').classList.add('on');document.body.style.overflow='hidden';$('pn').scrollTop=0;
+  drawSheet();$('sheet').classList.add('on');$('pn').scrollTop=0;
   setTimeout(()=>$('cls')?.focus(),0);
 }
-function close(){cur=null;OWN=null;$('sheet').classList.remove('on');document.body.style.overflow='';if(close.dirty){close.dirty=0;drawList()}}
+function close(){cur=null;OWN=null;$('sheet').classList.remove('on');if(close.dirty){close.dirty=0;drawList()}}
 const SHORT={'Rounds Per Minute':'RPM','Airborne Effectiveness':'Airborne','Ammo Generation':'Ammo Gen'};
 function statsHtml(w,fresh){
   if(!w.s?.length)return'';
@@ -1090,9 +1098,9 @@ function statsHtml(w,fresh){
   <small>${OWN?'Your perks are included (green and red); masterwork and mods aren\'t.':'Base stats. Green and red show the change from the perks you\'ve picked; masterwork and mods aren\'t included.'}</small></div>`}
 /* perk hover card (mouse only) */
 const tip=document.createElement('div');tip.id='ptip';tip.setAttribute('role','tooltip');document.body.append(tip);
-function tipShow(b){const q=P[b.dataset.p];if(!q)return;
+function tipShow(b){const q=pq(b.dataset.p);if(!q)return;
   const mods=(q[3]||[]).map(([i,v])=>`<span class="${v>0?'up':'dn'}">${v>0?'+':''}${v} ${esc(SHORT[SN[i]]||SN[i])}</span>`).join('');
-  tip.innerHTML=`<div class="th">${pic(b.dataset.p)}<span><b>${esc(q[0])}</b><small>${esc(q[2])}</small></span></div>${q[1]?`<p>${esc(q[1])}</p>`:''}${mods?`<div class="tm">${mods}</div>`:''}`;
+  tip.innerHTML=`<div class="th">${pI(b.dataset.p)}<span><b>${esc(q[0])}</b><small>${esc(q[2])}</small></span></div>${q[1]?`<p>${esc(q[1])}</p>`:''}${mods?`<div class="tm">${mods}</div>`:''}`;
   tip.classList.remove('on');tip.style.left='0px';tip.style.top='0px';tip.style.display='block';
   const r=b.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
   let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(x,innerWidth-w-8));
@@ -1118,8 +1126,8 @@ function rollsHtml(w){
 function infoHtml(){
   const p=focusP;
   if(!p)return `<div class="info" id="info"><small>${OWN?'Tap a perk to see what it does.':'Tap a perk to add it to your roll. On PC, hover a perk to see what it does.'}</small></div>`;
-  const q=P[p]||[];
-  return `<div class="info" id="info"><span class="ib">${pic(p)}</span><span><b>${esc(q[0])}</b><small>${esc(q[2])}</small><p>${esc(q[1])}</p></span></div>`;
+  const q=pq(p)||[];
+  return `<div class="info" id="info"><span class="ib">${pI(p)}</span><span><b>${esc(q[0])}</b><small>${esc(q[2])}</small><p>${esc(q[1])}</p></span></div>`;
 }
 function pickedHtml(){
   const ks=Object.keys(pick).sort();
@@ -1149,7 +1157,7 @@ function drawSheet(){
 function ownHtml(w){const x=OWN,m=rmatch(x),cols=x.sk||[];
   return `<div class="sec own"><h4>Your copy</h4><div class="ownm">${x.pl?`<span>✦ ${x.pl}</span>`:''}${x.mw?'<span class="mwt">Masterworked</span>':''}<span>${x.eq?'Equipped on ':'On '}${esc(locN(x.loc))}</span></div>
   ${m?`<div class="vgood">★ Has the main perks of popular ${[m.pve?'PvE roll #'+m.pve:'',m.pvp?'PvP roll #'+m.pvp:''].filter(Boolean).join(' and ')}</div>`:''}
-  <div class="pgrid">${cols.map(s=>`<div class="pc"><h5>${esc(P[s.e][2]||'')}</h5>${[s.e,...s.o.filter(o=>o!==s.e)].map(q=>`<button class="pk${q===s.e?'':' off'}" data-p="${q}" data-own="1" aria-pressed="${q===s.e}" aria-label="${esc(P[q][0])}">${pic(q)||`<span class="nm">${esc(P[q][0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')||'<p class="note">Bungie didn\'t send the perks for this one.</p>'}</div>
+  <div class="pgrid">${cols.map(s=>`<div class="pc"><h5>${esc((pq(s.e)[2]||'').replace(/^Enhanced /,''))}</h5>${[s.e,...s.o.filter(o=>o!==s.e)].map(q=>`<button class="pk${q===s.e?'':' off'}" data-p="${q}" data-own="1" aria-pressed="${q===s.e}" aria-label="${esc(pq(q)[0])}">${pI(q)||`<span class="nm">${esc(pq(q)[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')||'<p class="note">Bungie didn\'t send the perks for this one.</p>'}</div>
   ${infoHtml()}<p class="note">Gold perks are the ones active on your weapon; faded ones you can switch to in game. Tap a perk to see what it does.</p></div>`}
 function cmpHtml(w){if(!cmp)return'';
   if(cmp.h===w.h)return `<div class="sec cmp"><h4>Compare</h4><p class="note">Now open another weapon to compare it with this one.</p></div>`;
@@ -1184,7 +1192,7 @@ $('pn').addEventListener('click',e=>{
     upd();
   }
 });
-$('bk').addEventListener('click',close);
+$('bk').addEventListener('click',close);$('bk').addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
 
 /* ---- saved ---- */
@@ -1230,6 +1238,8 @@ ddSync();
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,v=b.dataset.v;st[k]=st[k]===v?'':v;shown=72;chips();drawList()});
 $('more').addEventListener('click',()=>{shown+=72;drawList()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('.t');if(b)open(+b.dataset.h)});
+const preShot=e=>{const b=e.target.closest?.('.t');const w=b&&byHash[b.dataset.h];if(!w?.g||preShot.s===w.g[0])return;preShot.s=w.g[0];const i=new Image();i.src=`img/g/${w.g[0]}.jpg?b=${BLD}`;i.decode?.().catch(()=>{})};
+$('list').addEventListener('pointerdown',preShot,{passive:true});$('list').addEventListener('pointerover',preShot,{passive:true});
 
 window.claude?.hot?.snapshot?.(()=>({st,cur:cur?.h||null,pick}));
 
@@ -1313,7 +1323,7 @@ function drawGdn(){
   ${gSel<0?(gSel=d.chars.reduce((m,c,i,a)=>c.pl>a[m].pl?i:m,0),''):''}<div class="csel" role="tablist">${d.chars.map((c,i)=>`<button role="tab" data-ci="${i}" aria-selected="${i===gSel}"><b>${esc(c.c)}</b><span>✦${esc(c.pl)}</span></button>`).join('')}</div>
   <div class="chars">${d.chars.map((c,i)=>`<div class="ch${i===gSel?' on top':''}"><div class="em" style="${c.em?`background-image:url(${encodeURI(c.em)})`:''}"><div class="who"><b>${esc(c.c)}</b>${c.title?`<span>${esc(c.title)}</span>`:''}</div><div class="pl">${esc(c.pl)}</div></div>
   <div class="meta"><span>${esc(c.race)}</span><i>·</i><span><b>${hrs(c.min)}</b> hour${hrs(c.min)==='1'?'':'s'}</span><i>·</i><span>${ago(c.last)}</span></div>
-  <div class="gear">${[['Kinetic Weapons','Energy Weapons','Power Weapons','Ghost','Subclass'],['Helmet','Gauntlets','Chest Armor','Leg Armor','Class Armor']].map(col=>`<div class="gcol">${col.map(sl=>{const g=c.gear.find(x=>x.s===sl);if(!g)return'<div class="gi"></div>';const w=byN[g.n];return `<${w?'button':'div'} class="gi${g.r==='Exotic'?' x':''}${g.mw?' mw':''}"${w?` data-h="${w.h}" data-id="${g.id||''}"`:''}>${g.img?`<span class="gim"><img src="${encodeURI(g.img)}" alt="">${g.wm?`<img class="wm" src="${encodeURI(g.wm)}" alt="">`:''}</span>`:''}<span><b>${esc(g.n)}</b><small>${esc(g.t||g.s)}</small>${g.sk?.length?`<span class="gpk">${g.sk.map(s=>`<i title="${esc(P[s.e][0])}">${pic(s.e)}</i>`).join('')}</span>`:''}</span></${w?'button':'div'}>`}).join('')}</div>`).join('')}</div></div>`).join('')}</div>
+  <div class="gear">${[['Kinetic Weapons','Energy Weapons','Power Weapons','Ghost','Subclass'],['Helmet','Gauntlets','Chest Armor','Leg Armor','Class Armor']].map(col=>`<div class="gcol">${col.map(sl=>{const g=c.gear.find(x=>x.s===sl);if(!g)return'<div class="gi"></div>';const w=byN[g.n];return `<${w?'button':'div'} class="gi${g.r==='Exotic'?' x':''}${g.mw?' mw':''}"${w?` data-h="${w.h}" data-id="${g.id||''}"`:''}>${g.img?`<span class="gim"><img src="${encodeURI(g.img)}" alt="">${g.wm?`<img class="wm" src="${encodeURI(g.wm)}" alt="">`:''}</span>`:''}<span><b>${esc(g.n)}</b><small>${esc(g.t||g.s)}</small>${g.sk?.length?`<span class="gpk">${g.sk.map(s=>`<i title="${esc(pq(s.e)[0])}">${pI(s.e)}</i>`).join('')}</span>`:''}</span></${w?'button':'div'}>`}).join('')}</div>`).join('')}</div></div>`).join('')}</div>
   <p class="note">Live from Bungie, updated ${new Date(d.updated).toLocaleTimeString()}. Tap a weapon to open it.</p>`;
 }
 function drawTri(){
@@ -1365,7 +1375,7 @@ const tot=x=>x.st?Object.values(x.st).reduce((a,b)=>a+b,0):0;
 function rmatch(x){if(!x.pk||!RR)return null;if(x._rr===RR)return x._rm;x._rr=RR;return x._rm=rmatch0(x)}
 function rmatch0(x){const rs=RR[x.h]||RR[(byHash[x.h]||W.find(w=>w.n===x.n))?.h];if(!rs)return null;const out={};const rank={pve:0,pvp:0};
   for(const r of rs){const m=r[0];rank[m]++;if(out[m])continue;let need=r[1].filter(p=>p&&/trait/i.test(P[p]?.[2]||'')&&!/origin/i.test(P[p]?.[2]||''));if(!need.length)need=r[1].filter(Boolean);
-    if(need.length&&need.every(p=>x.pk.has(p)))out[m]=rank[m]}
+    if(need.length&&need.every(p=>x.pk.has(P[p]?.[0])))out[m]=rank[m]}
   return out.pve||out.pvp?out:null}
 try{LV.key=window.D2_API_KEY||localStorage.getItem(KK)||'';LV.tok=JSON.parse(localStorage.getItem(TK)||'null')}catch(e){}
 if(LV.tok&&LV.tok.exp<Date.now()+60e3&&!(LV.tok.rt&&LV.tok.rexp>Date.now()+60e3))LV.tok=null;
@@ -1418,15 +1428,18 @@ async function defs(){
   if(DEF)return DEF;
   const m=await bapi('/Destiny2/Manifest/');const path=m.jsonWorldComponentContentPaths.en.DestinyInventoryItemLiteDefinition;
   let c=null;try{c=await idb('readonly',s=>s.get('items'))}catch(e){}
-  if(c&&c.v===path+'|3')return DEF=c.d;
+  if(c&&c.v===path+'|4'){PL=c.pl||{};return DEF=c.d}
   LV.msg='Downloading Bungie\'s item list (first time only)…';drawVault();
   const res=await fetch(BN+path);const rd=res.body.getReader();const parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;LV.msg=`Downloading Bungie's item list (first time only)… ${got/1048576|0} MB`;const p=$('vmsg');if(p)p.textContent=LV.msg}
   const raw=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));parts.length=0;
-  const d={};for(const h in raw){const x=raw[h],b=x.inventory?.bucketTypeHash;if(!SLOT[b])continue;
+  const d={},pl={},NOPL=new Set(['Weapon Ornament','Intrinsic','Tier 2 Engram','Weapon Mod']);
+  for(const h in raw){const x=raw[h],b=x.inventory?.bucketTypeHash;
+    if(x.itemCategoryHashes?.includes(610365472)&&!NOPL.has(x.itemTypeDisplayName)&&x.displayProperties?.name){pl[h]=[x.displayProperties.name,x.displayProperties.icon||'',x.itemTypeDisplayName||'',(x.displayProperties.description||'').slice(0,300)];continue}
+    if(!SLOT[b])continue;
     d[h]=[x.displayProperties?.name||'',x.displayProperties?.icon||'',x.itemTypeDisplayName||'',x.inventory.tierType,b,x.classType,x.defaultDamageType||0,x.iconWatermark||'',x.quality?.displayVersionWatermarkIcons||[]]}
-  try{await idb('readwrite',s=>s.put({v:path+'|3',d},'items'))}catch(e){}
-  LV.msg='';return DEF=d;
+  try{await idb('readwrite',s=>s.put({v:path+'|4',d,pl},'items'))}catch(e){}
+  LV.msg='';PL=pl;return DEF=d;
 }
 async function loadLive(force){
   if(!signed()||LV.busy)return drawVault();
@@ -1443,12 +1456,12 @@ async function loadLive(force){
 }
 async function build(R,D){
   const ic=R.itemComponents||{},inst=ic.instances?.data||{},sts=ic.stats?.data||{},sks=ic.sockets?.data||{},rps=ic.reusablePlugs?.data||{};
-  const socks=id=>{const out=[],rp=rps[id]?.plugs||{};(sks[id]?.sockets||[]).forEach((k,i)=>{const e=k.plugHash&&String(k.plugHash);if(!e||!P[e]||k.isVisible===false)return;
-    const o=[...new Set((rp[i]||[]).map(q=>String(q.plugItemHash)).filter(q=>P[q]))];out.push({e,o:o.length>1?o:[]})});return out};
+  const socks=id=>{const out=[],rp=rps[id]?.plugs||{};(sks[id]?.sockets||[]).forEach((k,i)=>{const e=k.plugHash&&String(k.plugHash);if(!e||!pq(e)||k.isVisible===false)return;
+    const o=[...new Set((rp[i]||[]).map(q=>String(q.plugItemHash)).filter(q=>pq(q)))];out.push({e,o:o.length>1?o:[]})});return out};
   const perks=id=>{const s=new Set();for(const k of sks[id]?.sockets||[])if(k.plugHash)s.add(String(k.plugHash));for(const a of Object.values(rps[id]?.plugs||{}))for(const q of a)s.add(String(q.plugItemHash));return s};
   const astat=id=>{const o=sts[id]?.stats;if(!o)return null;const r={};for(const[hh]of AST)r[hh]=o[hh]?.value||0;return r};
   const mk=(it,loc,eq)=>{const d=D[it.itemHash];if(!d||!it.itemInstanceId)return null;const i=inst[it.itemInstanceId]||{};
-    return {id:it.itemInstanceId,h:it.itemHash,n:d[0],ic:d[1],t:d[2],x:d[3]===6,b:d[4],cl:d[5],e:d[6],wm:(d[8]||[])[it.versionNumber]||d[7]||'',pl:i.primaryStat?.value||0,loc,eq,mw:!!(it.state&4),pk:WB.includes(d[4])?perks(it.itemInstanceId):null,sk:WB.includes(d[4])?socks(it.itemInstanceId):null,st:AB2.includes(d[4])?astat(it.itemInstanceId):null}};
+    return {id:it.itemInstanceId,h:it.itemHash,n:d[0],ic:d[1],t:d[2],x:d[3]===6,b:d[4],cl:d[5],e:d[6],wm:(d[8]||[])[it.versionNumber]||d[7]||'',pl:i.primaryStat?.value||0,loc,eq,mw:!!(it.state&4),pk:WB.includes(d[4])?new Set([...perks(it.itemInstanceId)].map(q=>pq(q)?.[0]).filter(Boolean)):null,sk:WB.includes(d[4])?socks(it.itemInstanceId):null,st:AB2.includes(d[4])?astat(it.itemInstanceId):null}};
   LV.chars=Object.values(R.characters?.data||{}).sort((a,b)=>new Date(b.dateLastPlayed)-new Date(a.dateLastPlayed)).map(c=>({id:c.characterId,c:CLS[c.classType],cls:c.classType,pl:c.light,race:RACE[c.raceType],min:+c.minutesPlayedTotal,last:c.dateLastPlayed,em:c.emblemBackgroundPath?BN+c.emblemBackgroundPath:null,th:c.titleRecordHash}));
   const items=[];const add=x=>x&&items.push(x);
   for(const it of R.profileInventory?.data?.items||[])if(it.bucketHash===VAULT)add(mk(it,'v',false));
@@ -1531,7 +1544,7 @@ function drawVault(){
   const sk=vF.sort,sv=x=>sk==='tot'?tot(x):sk==='pl'||isW?x.pl:(x.st?.[sk]||0);
   const cnt=l=>all.filter(x=>x.loc===l).length;
   const vn=LV.items.filter(x=>x.loc==='v').length;
-  const tile=x=>{const m=isW&&rmatch(x),tg=TAGS.find(t=>t[0]===tagOf(x));return `<button class="vt${x.x?' x':''}${x.eq?' eq':''}${x.mw?' mw':''}${drawVault.sh?'':' shn'}${LV.op===x.id?' busy':''}" data-id="${x.id}"><span class="ic">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy" decoding="async">`:''}${x.wm?`<img class="wm" src="${BN+x.wm}" alt="" loading="lazy" decoding="async">`:''}<span class="bdg">${m?`<i class="gr" title="Matches a popular roll">★</i>`:''}${tg?`<i class="tg ${tg[0]}" title="${tg[2]}">${tg[1]}</i>`:''}</span><em>${esc(x.loc==='v'?'V':locN(x.loc)[0])}</em>${x.pl?`<b>${x.pl}</b>`:''}</span><h3>${esc(x.n)}</h3>${!isW&&x.st?`<small class="ts">${sk==='pl'||sk==='tot'?'Total '+tot(x):esc(AST.find(a=>a[0]==sk)[1])+' '+(x.st[sk]||0)}</small>`:''}</button>`};
+  const tile=x=>{const m=isW&&rmatch(x),tg=TAGS.find(t=>t[0]===tagOf(x));return `<button class="vt${x.x?' x':''}${x.eq?' eq':''}${x.mw?' mw':''}${drawVault.sh?'':' shn'}${LV.op===x.id?' busy':''}" data-id="${x.id}"><span class="ic">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy" decoding="async">`:''}${x.wm?`<img class="wm" src="${BN+x.wm}" alt="" loading="lazy" decoding="async">`:''}<span class="bdg">${m?`<i class="gr" title="Matches a popular roll">★</i>`:''}${tg?`<i class="tg ${tg[0]}" title="${tg[2]}">${tg[1]}</i>`:''}</span><em>${esc(x.loc==='v'?'V':locN(x.loc)[0])}</em>${x.pl?`<b>${x.pl}</b>`:''}</span><h3>${esc(x.n)}</h3>${isW&&x.sk?`<span class="vtp">${x.sk.filter(s=>/trait/i.test(pq(s.e)[2])&&!/origin/i.test(pq(s.e)[2])).slice(-2).map(s=>pI(s.e)).join('')}</span>`:''}${!isW&&x.st?`<small class="ts">${sk==='pl'||sk==='tot'?'Total '+tot(x):esc(AST.find(a=>a[0]==sk)[1])+' '+(x.st[sk]||0)}</small>`:''}</button>`};
   drawVault.tile=tile;if(!drawVault.sh)setTimeout(()=>drawVault.sh=1,50);
   const kindSeg=`<div class="seg" id="vkind">${[['w','Weapons'],['a','Armor'],['l','Loadouts']].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${vF.kind===k}">${l}</button>`).join('')}</div>`;
   if(vF.kind==='l'){el.innerHTML=`<div class="gh"><h2>Loadouts</h2></div><div class="bar vbar">${kindSeg}</div>${loHtml()}<p class="note">A loadout keeps a character's equipped weapons and armor. Equip moves each piece to that character and puts it on, so do it in orbit or a social space. <button class="lnk" id="vre">Refresh</button></p>`;return}
@@ -1558,7 +1571,7 @@ function vSheet(x){
   if(x.loc!=='v')opts.push(['mv','v','Move to Vault']);
   if(w)opts.push(['open',w.h,'See perks & stats']);
   const m=rmatch(x),tg=tagOf(x);
-  const perkH=x.sk?.length?`<div class="vpk">${x.sk.map(s=>`<div class="vpc">${[s.e,...s.o.filter(o=>o!==s.e)].map((q,j)=>`<span class="${j?'alt':'on'}" title="${esc(P[q][0])}">${pic(q)||esc(P[q][0].slice(0,3))}</span>`).join('')}<small>${esc(P[s.e][0])}</small></div>`).join('')}</div>`:'';
+  const perkH=x.sk?.length?`<div class="vpk">${x.sk.map(s=>`<div class="vpc">${[s.e,...s.o.filter(o=>o!==s.e)].map((q,j)=>`<span class="${j?'alt':'on'}" title="${esc(pq(q)[0])}">${pI(q)||esc(pq(q)[0].slice(0,3))}</span>`).join('')}<small>${esc(pq(s.e)[0])}</small></div>`).join('')}</div>`:'';
   const extra=`${perkH}${m?`<div class="vgood">★ Has the main perks of popular ${[m.pve?'PvE roll #'+m.pve:'',m.pvp?'PvP roll #'+m.pvp:''].filter(Boolean).join(' and ')}</div>`:''}
    ${x.st?`<div class="vst">${AST.map(([hh,n])=>`<div class="sr"><span>${n}</span><span class="b"><i style="width:${Math.min(100,(x.st[hh]||0)/45*100)}%"></i></span><span class="v">${x.st[hh]||0}</span></div>`).join('')}<div class="sr tt"><span>Total</span><span></span><span class="v">${tot(x)}</span></div></div>`:''}
    <div class="vtags">${TAGS.map(([k,i,l])=>`<button data-tag="${k}" aria-pressed="${tg===k}">${i} ${l}</button>`).join('')}</div>`;
