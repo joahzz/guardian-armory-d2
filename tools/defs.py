@@ -27,5 +27,16 @@ for h,cd in CO.items():
   col.append({'h':int(h),'n':it['displayProperties'].get('name'),'k':'Weapon' if it['itemType']==3 else CLS.get(it.get('classType'),'Armor'),
     't':it.get('itemTypeDisplayName',''),'src':cd.get('sourceString',''),'ic':it['displayProperties'].get('icon')})
 col.sort(key=lambda x:(x['k'],x['n']))
-json.dump({'seals':seals,'col':col},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
-print('seals',len(seals),'col',len(col))
+# raids and dungeons: activity hash -> [name, 'r' raid / 'd' dungeon], for clear counts
+import re
+A=L('DestinyActivityDefinition');act={};kind={}
+for ah,a in A.items():
+  ms=set(a.get('activityModeTypes') or [])|{a.get('directActivityModeType')};t=a.get('activityTypeHash')
+  k='r' if (4 in ms or t==2043403989) else 'd' if (82 in ms or t==608898761) else None
+  n=re.sub(r'\s*\(Epic\)$','',re.split(r':',a['displayProperties'].get('name') or '')[0].strip())
+  if not k or not n or n.startswith('Featured '):continue
+  if n=='Pantheon':n='The Pantheon'
+  act[ah]=n;kind[n]='r' if 'r' in (k,kind.get(n)) else k
+act={ah:[n,kind[n]] for ah,n in act.items()}
+json.dump({'seals':seals,'col':col,'act':act},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
+print('seals',len(seals),'col',len(col),'activities',len(act))
