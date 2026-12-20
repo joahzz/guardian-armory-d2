@@ -38,5 +38,15 @@ for ah,a in A.items():
   if n=='Pantheon':n='The Pantheon'
   act[ah]=n;kind[n]='r' if 'r' in (k,kind.get(n)) else k
 act={ah:[n,kind[n]] for ah,n in act.items()}
-json.dump({'seals':seals,'col':col,'act':act},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
+# seasons: watermark icon -> season number (from DIM's open data), plus season names, for the vault's season filter
+wms={};sns={}
+try:
+  import urllib.request
+  wm=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/DestinyItemManager/d2-additional-info/master/output/watermark-to-season.json'))
+  wms={k.rsplit('/',1)[-1].split('.')[0]:v for k,v in wm.items()}
+  for sd in L('DestinySeasonDefinition').values():
+    n=sd.get('seasonNumber')
+    if n:sns[n]=sd['displayProperties'].get('name') or ('Red War' if n==1 else 'Season %d'%n)
+except Exception as e:print('seasons skipped',e)
+json.dump({'seals':seals,'col':col,'act':act,'wms':wms,'sns':sns},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
 print('seals',len(seals),'col',len(col),'activities',len(act))
