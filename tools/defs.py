@@ -48,5 +48,7 @@ try:
     n=sd.get('seasonNumber')
     if n:sns[n]=sd['displayProperties'].get('name') or ('Red War' if n==1 else 'Season %d'%n)
 except Exception as e:print('seasons skipped',e)
-json.dump({'seals':seals,'col':col,'act':act,'wms':wms,'sns':sns},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
+try:vmax=L('DestinyInventoryBucketDefinition')['138197802']['itemCount']
+except Exception:vmax=0
+json.dump({'seals':seals,'col':col,'act':act,'wms':wms,'sns':sns,'vmax':vmax},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
 print('seals',len(seals),'col',len(col),'activities',len(act))
