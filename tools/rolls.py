@@ -11,7 +11,11 @@ src=os.environ.get('D2WISH')
 txt=open(src,encoding='utf-8').read() if src else urllib.request.urlopen(URL).read().decode('utf-8')
 I=L('DestinyInventoryItemDefinition')
 D=json.load(open(ROOT+'weapons.json'));W=D['w'];P=D['p']
-byhash={w['h']:w for w in W}  # only recommendations for the exact copy the site shows
+byhash={w['h']:w for w in W}  # recommendations for the copy the site shows...
+byname={}
+for w in W:byname.setdefault(w['n'],w)
+def site(h):  # ...or, for older/reissued versions, the site's weapon with the same name (perks are matched by name)
+  return byhash.get(h) or byname.get(nm(h))
 nm=lambda h:I.get(str(h),{}).get('displayProperties',{}).get('name','')
 def kind(w,i):
   t=' '.join(P[p][2] for p in w['p'][i])
@@ -27,13 +31,25 @@ def cols(w):
   return look[w['h']]
 # blocks[(weapon hash, mode, block id)] = list of perk sets
 blocks=collections.defaultdict(list);note='';bid=0;bnote={}
-mode=lambda s:{m for m in('pve','pvp') if re.search(r'\b'+m+r'\b',s[:200],re.I)}
+def mode(s):
+  t=re.search(r'\|tags:([^\s|]*)',s)
+  if t:
+    tg=t.group(1).lower();ms={m for m in('pve','pvp') if m in tg}
+    if ms:return ms
+  pa=re.search(r'\(([^)]*)\)',s[:220])  # e.g. "Constructed by X (PvE PvE-Boss M+KB)"
+  if pa:
+    ms={m for m in('pve','pvp') if re.search(r'\b'+m,pa.group(1),re.I)}
+    if ms:return ms
+  ms={m for m in('pve','pvp') if re.search(r'\b'+m+r'\b',s[:200],re.I)}
+  if len(ms)==2 and re.search(r'\b(not|no|avoid|bad)\b[^.]{0,20}\bpv[ep]\b',s[:300],re.I):
+    ms={m for m in ms if not re.search(r'\b(not|no|avoid|bad)\b[^.]{0,20}\b'+m+r'\b',s[:300],re.I)}
+  return ms
 for line in txt.splitlines():
   if line.startswith('//notes:') or line.startswith('title:'):note=line;bid+=1;continue
   if not line.startswith('dimwishlist:item='):continue
   m=re.match(r'dimwishlist:item=(\d+)&perks=([\d,]+)(?:#notes:(.*))?',line)
   if not m:continue
-  w=byhash.get(int(m.group(1)))
+  w=site(int(m.group(1)))
   if not w:continue
   ms=mode(m.group(3) or note)
   if m.group(3) and m.group(3)!=note:note=m.group(3);bid+=1
@@ -50,16 +66,17 @@ for (wh,md,b),sets in blocks.items():
   w=wmap[wh];tc=[i for i in range(len(w['p'])) if kind(w,i)=='t']
   if len(tc)<2:continue
   a,c=tc[-2],tc[-1];order=[];per=collections.defaultdict(set)
-  bw=2 if 'god' in bnote.get(b,'').lower() else 1
+  nt=bnote.get(b,'').lower();bw=(2 if 'god' in nt else 1)*(1.5 if 'first-choice' in nt or 'first choice' in nt else .7 if re.search(r'second.choice|budget|alternative',nt) else 1)
   for s in sets:
     if a in s and c in s and (s[a],s[c]) not in order:order.append((s[a],s[c]))
-    for i,p in s.items():per[(i,p)].add(1)
   g=agg[(wh,md)]
+  for s in sets:  # barrels/mags: count only alongside the exact trait pair they were listed with
+    if a in s and c in s:
+      for i,p in s.items():
+        if i not in(a,c):g['per'][(s[a],s[c])][(i,p)]+=bw
   for rank,pr in enumerate(order):
     g['score'][pr]+=bw*(1.0 if rank==0 else 0.6 if rank<3 else 0.3);g['src'][pr]+=1
   for t in {pr[0] for pr in order}|{pr[1] for pr in order}:g['tp'][t]+=bw
-  for (i,p) in per:
-    for pr in order:g['per'][pr][(i,p)]+=1
 for (wh,md),g in agg.items():
   w=wmap[wh];tc=[i for i in range(len(w['p'])) if kind(w,i)=='t'];a,c=tc[-2],tc[-1]
   rolls=[]
