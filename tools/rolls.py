@@ -91,4 +91,14 @@ for (wh,md),g in agg.items():
     rolls.append([md,roll,n])
   out.setdefault(str(wh),[]).extend(rolls)
 json.dump(out,open(ROOT+'rolls.json','w'),separators=(',',':'))
+# perk popularity: share of curators' roll lists (any mode) that include each perk
+pp=collections.defaultdict(collections.Counter);nb=collections.Counter();seen=set()
+for (wh,md,b),sets in blocks.items():
+  if (wh,b) in seen:continue
+  seen.add((wh,b));nb[wh]+=1
+  for q in {q for st in sets for q in st.values()}:pp[wh][q]+=1
+pop={str(wh):{q:round(100*n/nb[wh]) for q,n in c.items() if nb[wh]>=3 and 100*n/nb[wh]>=5} for wh,c in pp.items()}
+pop={k:v for k,v in pop.items() if v}
+json.dump(pop,open(ROOT+'perkpop.json','w'),separators=(',',':'))
+print(len(pop),'weapons with perk popularity')
 print(len(out),'weapons with recommended rolls')
