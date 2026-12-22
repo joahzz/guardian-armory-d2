@@ -1082,6 +1082,8 @@ img.pi{object-fit:cover;border-radius:50%}
 .ast{margin-top:10px}.ast .ok{color:#7ee08a}.asp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;max-width:340px}.asp button,.asp .no{aspect-ratio:1;padding:0;border:1px solid #ffffff26;background:#0c0c0c;display:grid;place-items:center;cursor:pointer}.asp .mw{border-color:var(--exo)}.asp img{width:100%;height:100%;display:block}.asp .no{border-style:dashed;color:var(--mute);font-size:11px;text-align:center;cursor:default}.ast p{margin:6px 0 0;font-size:12px;color:var(--mute);line-height:1.4}.ast p.on b{color:var(--exo)}.ast small{font-size:12px}
 .mpb{display:block;margin:12px 0}.mbar{display:block;height:3px;background:#ffffff14;margin-top:6px}.mbar i{display:block;height:100%;background:var(--exo)}.hr>div:first-child:has(.mbar){flex:1}.hr.few{opacity:.55}
 .nrc b{color:var(--exo)}
+.bgo{grid-template-columns:repeat(3,1fr)}.bgo label{min-width:0}.bgo .set .dd{border-color:var(--exo);color:var(--exo)}.bgc{margin:0 0 10px}
+.bsh{gap:10px}.bsh em{font-style:normal;font-size:13px;color:#e8b86a;margin-left:auto}.bsh em.ok{color:#7ee08a}.bst b i{font-style:normal;font-size:11px;margin-left:4px}.bst .met b{color:#7ee08a}.bst .miss b{color:#e8b86a}
 </style>
 </head>
 <body>
@@ -1421,7 +1423,7 @@ function ddOpen(b){const sel=$(b.dataset.for),cnt={};if(sel.id==='type')W.forEac
   pk.dataset.for=sel.id;pk.classList.add('on');pk.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'center'});}
 function ddClose(){$('picker').classList.remove('on')}
 document.addEventListener('click',e=>{const b=e.target.closest('.dd');if(b)ddOpen(b)});
-$('picker').addEventListener('click',e=>{if(e.target.closest('.pbk,.px'))return ddClose();if($('picker').dataset.for==='vault')return;const o=e.target.closest('.pls button');if(!o)return;const sel=$($('picker').dataset.for);sel.value=o.dataset.v;sel.dispatchEvent(new Event('change'));ddSync();ddClose()});
+$('picker').addEventListener('click',e=>{if(e.target.closest('.pbk,.px'))return ddClose();if($('picker').dataset.for==='vault')return;const o=e.target.closest('.pls button');if(!o)return;const sel=$($('picker').dataset.for);sel.value=o.dataset.v;sel.dispatchEvent(new Event('change',{bubbles:true}));ddSync();ddClose()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('picker').classList.contains('on'))ddClose()});
 ddSync();
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,v=b.dataset.v;st[k]=st[k]===v?'':v;shown=72;chips();drawList()});
@@ -2093,6 +2095,8 @@ $('vlt').addEventListener('click',e=>{const t=e.target;
   const ga=t.closest('[data-ga]');if(ga){const x=LV.items.find(y=>y.id===ga.dataset.ga);if(x)openOwn(x);else{vF.kind='w';gT='pm';location.hash='#guardian'}return}
   const io=t.closest('[data-ifo]');if(io){const x=LV.items.find(y=>y.id===io.dataset.ifo);if(x)vSheet(x);return}
   const bc=t.closest('[data-bc]');if(bc){BF.c=bc.dataset.bc;return drawVault()}
+  const bd=t.closest('[data-bmd]');if(bd){BF.m=bd.dataset.bmd;goalSave();return drawVault()}
+  if(t.closest('[data-bgc]')){const c=chr(BF.c);if(c)delete BF.g[c.cls];goalSave();return drawVault()}
   const bx=t.closest('[data-bx]');if(bx){BF.ex=bx.dataset.bx;return drawVault()}
   const be=t.closest('[data-beq]');if(be)return eqIds(be.dataset.beq.split(','),chr(BF.c));
   const bv=t.closest('[data-bsv]');if(bv){const c=chr(BF.c);const n=(prompt('Name this loadout',c.c+' armor set')||'').trim().slice(0,40);if(!n)return;const now=Date.now();
@@ -2116,7 +2120,7 @@ $('vlt').addEventListener('click',e=>{const t=e.target;
   if(t.closest('#vcmp')){vF.cmp=!vF.cmp;try{localStorage.setItem('ga-cmp',vF.cmp?'1':'0')}catch(e){}el0().classList.toggle('cmp',vF.cmp);t.closest('#vcmp').setAttribute('aria-pressed',vF.cmp);return}
   const tp=t.closest('#vtap .chip');if(tp){vF.tap=tp.dataset.tp;if(vF.tap!=='sel')SEL.clear();return drawVault()}
   const v=t.closest('.vt');if(v&&!LV.op){const x=LV.items.find(y=>y.id===v.dataset.id);if(!x)return;if(vF.tap==='sel'){SEL.has(x.id)?SEL.delete(x.id):SEL.add(x.id);v.classList.toggle('sel',SEL.has(x.id));drawVault.last='';return drawSel()}if(vF.tap==='send'){const m=LV.chars[0];if(!m)return;const to=x.loc===m.id?'v':m.id;if(to!=='v'&&!(x.cl===3||x.cl===m.cls))return toast(`${m.c} can't use that`);return act(x,'mv',to)}vSheet(x)}});
-$('vlt').addEventListener('change',e=>{if(e.target.id==='vsn'){vF.sn=e.target.value;drawVault()}if(e.target.id==='vsort'){vF.sort=e.target.value;drawVault()}if(e.target.id==='bs1'){BF.s1=e.target.value;drawVault()}if(e.target.id==='bs2'){BF.s2=e.target.value;drawVault()}});
+$('vlt').addEventListener('change',e=>{if(e.target.dataset.bg){const c=chr(BF.c);if(!c)return;const g=BF.g[c.cls]=BF.g[c.cls]||{};if(e.target.value)g[e.target.dataset.bg]=+e.target.value;else delete g[e.target.dataset.bg];goalSave();return drawVault()}if(e.target.id==='vsn'){vF.sn=e.target.value;drawVault()}if(e.target.id==='vsort'){vF.sort=e.target.value;drawVault()}if(e.target.id==='bs1'){BF.s1=e.target.value;drawVault()}if(e.target.id==='bs2'){BF.s2=e.target.value;drawVault()}});
 var SEL=new Set();try{vF.cmp=localStorage.getItem('ga-cmp')==='1';vF.grp=localStorage.getItem('ga-grp')==='1'}catch(e){}
 function drawSel(){let b=$('selbar');const on=vF.tap==='sel'&&location.hash==='#vault'&&LV.items.length;
   if(!on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='selbar';b.className='selbar';document.body.append(b);
@@ -2151,8 +2155,26 @@ function infHtml(){const keep=x=>x.eq||x.x||['fav','keep'].includes(tagOf(x))||(
   return `${rows.slice(0,40).map(r=>`<button class="ifr" data-ifo="${r.t.id}">${it(r.t)}<span class="ifa">+${r.g}<i>←</i></span>${it(r.f)}</button>`).join('')||'<div class="empty">Nothing to infuse: your gear is already at its best power.</div>'}
   <p class="note">Left: gear you use (equipped, exotic, ♥/✓ tagged or a good roll). Right: a higher-power item in the same slot you could feed into it, picking junk-tagged and unlocked items first. Infusing destroys the item on the right and costs materials, so check before you do it in game.</p>`}
 /* ---- armor builder: best armor set for the stats you care about ---- */
-let BF={c:'',s1:'',s2:'',ex:'any'};
-function bldSets(){const c=LV.chars.find(x=>x.id===BF.c)||LV.chars[0];if(!c)return{c:null,sets:[]};BF.c=c.id;
+let BF={c:'',s1:'',s2:'',ex:'any',m:'top',g:{}};try{const g=JSON.parse(localStorage.getItem('ga-goal')||'null');if(g){BF.g=g.g||{};BF.m=g.m||'top'}}catch(e){}
+/* stat goals. per: items per slot [{x (exotic), v:[one number per goal], t: total stats}]; goals: targets; ex: any/none/only.
+   Goes slot by slot, keeping the most promising partial sets. Returns up to 3 sets, least missing first, then most total stats. */
+function goalPick(per,goals,ex,width){const n=goals.length,K=per.length;
+  const pr=per.map(l=>l.filter(a=>ex!=='none'||!a.x).filter((a,i,L)=>!L.some((b,j)=>j!==i&&b.x===a.x&&b.t>=a.t&&b.v.every((q,k)=>q>=a.v[k])&&(j<i||b.t>a.t||b.v.some((q,k)=>q>a.v[k])))));
+  if(pr.some(l=>!l.length))return [];
+  let beam=[{v:goals.map(()=>0),t:0,x:0,l:[]}];
+  for(let s=0;s<K;s++){const nx=[],f=(s+1)/K;for(const b of beam)for(const a of pr[s]){if(a.x&&b.x)continue;if(ex==='only'&&s===K-1&&!a.x&&!b.x)continue;let m=0;const v=new Array(n);for(let k=0;k<n;k++){v[k]=b.v[k]+a.v[k];const d=goals[k]*f-v[k];if(d>0)m+=d}nx.push({v,t:b.t+a.t,x:b.x||a.x?1:0,p:b,a,m})}
+    nx.sort((p,q)=>p.m-q.m||q.t-p.t);
+    // keep room for sets both with and without an exotic
+    let kp=nx;if(s<K-1&&nx.length>width){const e=nx.filter(o=>o.x).slice(0,width>>1),g=nx.filter(o=>!o.x).slice(0,width-e.length);kp=[...e,...g]}else if(s===K-1)kp=nx.slice(0,400);
+    beam=kp.map(o=>({v:o.v,t:o.t,x:o.x,m:o.m,l:[...o.p.l,o.a]}))}
+  const out=[];for(const min of[2,1])for(const b of beam){if(out.length===3)break;if(!out.includes(b)&&out.every(o=>o.l.filter((a,i)=>a!==b.l[i]).length>=min))out.push(b)}
+  return out.sort((p,q)=>p.m-q.m||q.t-p.t)}
+const goalsOf=c=>AST.filter(([hh])=>+BF.g[c.cls]?.[hh]).map(([hh])=>[hh,+BF.g[c.cls][hh]]);
+function goalSets(c){const gs=goalsOf(c),key=c.id+'|'+BF.ex+'|'+gs.join();if(goalSets.k===key&&goalSets.i===LV.items)return goalSets.v;goalSets.k=key;goalSets.i=LV.items;
+  const per=AB2.map(b=>LV.items.filter(x=>x.b===b&&x.st&&(x.cl===c.cls||x.cl===3)).map(x=>({x:!!x.x,v:gs.map(([hh])=>x.st[hh]||0),t:tot(x),it:x})));
+  return goalSets.v=gs.length?goalPick(per,gs.map(g=>g[1]),BF.ex,500).map(o=>o.l.map(a=>a.it)):[]}
+const goalSave=()=>{try{localStorage.setItem('ga-goal',JSON.stringify({g:BF.g,m:BF.m}))}catch(e){}};
+function bldSets(){const c=LV.chars.find(x=>x.id===BF.c)||LV.chars[0];if(!c)return{c:null,sets:[]};BF.c=c.id;if(BF.m==='goal')return{c,sets:goalSets(c)};
   const w={};AST.forEach(([hh])=>w[hh]=.15);if(BF.s1)w[BF.s1]=3;if(BF.s2)w[BF.s2]=Math.max(w[BF.s2],1.6);
   const sc=x=>AST.reduce((a,[hh])=>a+(x.st?.[hh]||0)*w[hh],0);
   const per=AB2.map(b=>LV.items.filter(x=>x.b===b&&x.st&&(x.cl===c.cls||x.cl===3)).sort((p,q)=>sc(q)-sc(p)));
@@ -2164,16 +2186,19 @@ function bldSets(){const c=LV.chars.find(x=>x.id===BF.c)||LV.chars[0];if(!c)retu
   // a second-best legendary set for variety
   if(BF.ex!=='only'&&sets.length<3){const alt=per.map(a=>a.filter(x=>!x.x)[1]||a.filter(x=>!x.x)[0]);if(alt.every(Boolean))sets.push(alt)}
   const seen=new Set();return{c,sets:sets.sort((a,b)=>tot(b)-tot(a)).filter(s=>{const k=s.map(x=>x.id).join();if(seen.has(k))return false;seen.add(k);return true}).slice(0,3)}}
-function bldHtml(){const {c,sets}=bldSets();if(!c)return '<div class="empty">No characters found.</div>';
+function bldHtml(){const {c,sets}=bldSets();if(!c)return '<div class="empty">No characters found.</div>';const gm=BF.m==='goal',G=gm?Object.fromEntries(goalsOf(c)):{},hasG=Object.keys(G).length>0;
+  const short=t=>Object.keys(G).reduce((a,k)=>a+Math.max(0,G[k]-t[k]),0),sum=s=>{const t={};AST.forEach(([hh])=>t[hh]=s.reduce((a,x)=>a+(x.st?.[hh]||0),0));return t};
   const opt=(id,v,lab)=>`<select id="${id}" aria-label="${lab}" hidden><option value="">${id==='bs1'?'Pick a stat':'None'}</option>${AST.map(([hh,n])=>`<option value="${hh}"${String(v)===String(hh)?' selected':''}>${n}</option>`).join('')}</select><button type="button" class="dd" data-for="${id}" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
   return `<div class="seg full" id="bch">${LV.chars.map(x=>`<button class="chip" data-bc="${x.id}" aria-pressed="${x.id===c.id}">${esc(x.c)}</button>`).join('')}</div>
-  <div class="bopts"><label><span>Most important</span>${opt('bs1',BF.s1,'Most important stat')}</label><label><span>Second</span>${opt('bs2',BF.s2,'Second stat')}</label></div>
+  <div class="seg full" id="bmd">${[['top','Best stats'],['goal','Stat goals']].map(([k,l])=>`<button class="chip" data-bmd="${k}" aria-pressed="${BF.m===k}">${l}</button>`).join('')}</div>
+  ${gm?`<div class="bopts bgo">${AST.map(([hh,n])=>`<label class="${G[hh]?'set':''}"><span>${n}</span><select id="bg${hh}" data-bg="${hh}" aria-label="${n} goal" hidden><option value="">Any</option>${Array.from({length:20},(_,i)=>(i+1)*10).map(v=>`<option value="${v}"${G[hh]===v?' selected':''}>${v}+</option>`).join('')}</select><button type="button" class="dd" data-for="bg${hh}" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></label>`).join('')}</div>`:`<div class="bopts"><label><span>Most important</span>${opt('bs1',BF.s1,'Most important stat')}</label><label><span>Second</span>${opt('bs2',BF.s2,'Second stat')}</label></div>`}
   <div class="seg full" id="bex">${[['any','Any exotic'],['none','No exotic'],['only','Must have exotic']].map(([k,l])=>`<button class="chip" data-bx="${k}" aria-pressed="${BF.ex===k}">${l}</button>`).join('')}</div>
-  ${sets.map((s,k)=>{const t={};AST.forEach(([hh])=>t[hh]=s.reduce((a,x)=>a+(x.st?.[hh]||0),0));return `<div class="bset"><div class="bsh"><b>Set ${k+1}</b><span>Total ${Object.values(t).reduce((a,b)=>a+b,0)}</span></div>
+  ${gm&&hasG?`${sets.length&&short(sum(sets[0]))?'<p class="note">No set reached all your goals. These are the closest ones found.</p>':''}<button class="lnk bgc" data-bgc>Clear goals</button>`:''}
+  ${sets.map((s,k)=>{const t=sum(s),sh=short(t);return `<div class="bset"><div class="bsh"><b>Set ${k+1}</b>${gm?`<em class="${sh?'':'ok'}">${sh?sh+' points short':'✓ All goals met'}</em>`:''}<span>Total ${Object.values(t).reduce((a,b)=>a+b,0)}</span></div>
     <div class="loi">${s.map(x=>`<span class="${x.x?'x':''}${x.mw?' mw':''}" title="${esc(x.n)}">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy">`:''}</span>`).join('')}</div>
-    <div class="bst">${AST.map(([hh,n])=>`<span class="${String(hh)===String(BF.s1)||String(hh)===String(BF.s2)?'hi':''}"><small>${n}</small><b>${t[hh]}</b></span>`).join('')}</div>
-    <div class="lob"><button class="go" data-beq="${s.map(x=>x.id).join(',')}"${LV.op?' disabled':''}>Equip on ${esc(c.c)}</button><button class="ghost" data-bsv="${s.map(x=>x.id).join(',')}">Save as loadout</button></div></div>`}).join('')||'<div class="empty">Not enough armor for this character.</div>'}
-  <p class="note">Uses your armor's current stats (masterwork and mods included). Pick the stat you care about most; the set with the highest of it wins, then the second stat.</p>`}
+    <div class="bst">${AST.map(([hh,n])=>`<span class="${gm?(G[hh]?(t[hh]>=G[hh]?'met':'miss'):''):String(hh)===String(BF.s1)||String(hh)===String(BF.s2)?'hi':''}"><small>${n}</small><b>${t[hh]}${G[hh]?`<i>${t[hh]>=G[hh]?'✓':'−'+(G[hh]-t[hh])}</i>`:''}</b></span>`).join('')}</div>
+    <div class="lob"><button class="go" data-beq="${s.map(x=>x.id).join(',')}"${LV.op?' disabled':''}>Equip on ${esc(c.c)}</button><button class="ghost" data-bsv="${s.map(x=>x.id).join(',')}">Save as loadout</button></div></div>`}).join('')||`<div class="empty">${gm&&!hasG?'Set a goal for at least one stat.':'Not enough armor for this character.'}</div>`}
+  <p class="note">Uses your armor's current stats (masterwork and mods included). ${gm?'Bonuses from your subclass, like fragments, are not counted. Goals are saved for each class.':'Pick the stat you care about most; the set with the highest of it wins, then the second stat.'}</p>`}
 async function eqIds(ids,c){if(LV.op)return;const its=ids.map(i=>LV.items.find(y=>y.id===i)).filter(Boolean);LV.op='b';drawVault();let bad=0;
   try{for(const x of its){if(x.loc===c.id)continue;try{await move(x,c.id)}catch(e){bad++;toast(x.n+': '+e.message)}}
     const r=await bapi('/Destiny2/Actions/Items/EquipItems/',{itemIds:its.filter(x=>x.loc===c.id).map(x=>x.id),characterId:c.id,membershipType:LV.mt});
