@@ -1297,6 +1297,9 @@ function simHtml(w){if(w.r||!w.f)return '';const own=new Set(LV.items.map(x=>bnm
   for(const y of W)if(!y.r&&y.t===w.t&&y.f===w.f&&y.e===w.e&&y.a===w.a&&!seen.has(bnm(y.n))){seen.add(bnm(y.n));l.push(y)}
   if(!l.length)return '';l.sort((a,b)=>own.has(bnm(b.n))-own.has(bnm(a.n))||a.n.localeCompare(b.n));
   return `<div class="sec sim"><h4>Similar weapons</h4><div class="simr">${l.slice(0,15).map(y=>`<button data-sim="${y.h}" class="${own.has(bnm(y.n))?'own':''}"><span class="ic" style="${icn(y)}"></span>${own.has(bnm(y.n))?'<i>✓</i>':''}<small>${esc(y.n)}</small></button>`).join('')}</div><p class="note">Same type, frame and element.${signed()&&LV.items.length?' ✓ = you own it.':''}</p></div>`}
+/* champion it stuns; for the few Bungie hasn't listed, use the value on your own copy if there is one */
+const CHN=[,'Barrier','Overload','Unstoppable'];
+function chI(w){const b=w.b||OWN?.bt||LV.items.find(x=>x.bt&&x.n===w.n)?.bt;return CHN[b]?`<span class="chb" title="Stuns ${CHN[b]} Champions"><img class="el" src="img/b/${b}.png" alt="">${CHN[b]}</span>`:''}
 function drawSheet(){
   const w=cur;if(!w)return;if(!PPOP)loadPop();
   const mine=saved.filter(s=>s.w===w.h),inSaved=new Set(mine.flatMap(s=>s.p)),note=$('rn')?.value||'';
@@ -1304,7 +1307,7 @@ function drawSheet(){
   $('pn').innerHTML=`<div class="wp${w.r?' x':''}" style="--ec:${EL[w.e]||'#b47cf0'}"><div class="bgb" style="${shot(w)}"></div>
   <div class="hero2"><i class="shotl" style="${shot(w)}"></i><button class="close" id="cls" aria-label="Close">×</button>
   <div class="hcap"><div class="rar">${w.r?'Exotic':'Legendary'} <i></i> ${esc(w.t)}</div><h2 id="dn">${esc(w.n)}</h2>
-  <div class="hchips"><span>${eli(w.e)}${esc(w.e)}</span><span>${ammoI(w.a)}${AMMO[w.a]||''}</span>${w.f?`<span class="fr">${esc(w.f)}</span>`:''}${w.c===1?`<span class="crf">Craftable</span>`:''}</div></div>
+  <div class="hchips"><span>${eli(w.e)}${esc(w.e)}</span><span>${ammoI(w.a)}${AMMO[w.a]||''}</span>${w.f?`<span class="fr">${esc(w.f)}</span>`:''}${chI(w)}${w.c===1?`<span class="crf">Craftable</span>`:''}</div></div>
   <span class="ic big" style="${icn(w)}">${wmI(w)}</span></div>
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
   ${w.o?`<div class="wsrc"><span>How to get it</span>${w.o.split('\n').map(x=>`<b>${esc(x)}</b>`).join('')}${/Classic Collector/.test(w.o)?'<small class="ccn">You need to own the season or expansion it came from.</small>':''}</div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
@@ -1916,7 +1919,7 @@ async function build(R,D){
     for(const[ph,os]of Object.entries(plo[id]?.objectivesPerPlug||{}))for(const o of os){if(o.objectiveHash===3077315735)lv=o.progress;else if(KILLO.has(o.objectiveHash)&&on.has(ph))kc=o.progress}return{kc,lv}};
   const astat=id=>{const o=sts[id]?.stats;if(!o)return null;const r={};for(const[hh]of AST)r[hh]=o[hh]?.value||0;return r};
   const mk=(it,loc,eq)=>{const d=D[it.itemHash];if(!d||!it.itemInstanceId)return null;const i=inst[it.itemInstanceId]||{},ob=WB.includes(d[4])?objs(it.itemInstanceId):{};
-    return {id:it.itemInstanceId,h:it.itemHash,n:d[0],ic:d[1],t:d[2],x:d[3]===6,b:d[4],cl:d[5],e:d[6],wm:(d[8]||[])[it.versionNumber]||d[7]||'',pl:i.primaryStat?.value||0,loc,eq,mw:!!(it.state&4),cr:!!(it.state&8),lk:!!(it.state&1),kc:ob.kc,lv:ob.lv,pk:WB.includes(d[4])?new Set([...perks(it.itemInstanceId)].map(q=>pq(q)?.[0]).filter(Boolean)):null,sk:WB.includes(d[4])?socks(it.itemInstanceId):null,st:AB2.includes(d[4])?astat(it.itemInstanceId):null}};
+    return {id:it.itemInstanceId,h:it.itemHash,n:d[0],ic:d[1],t:d[2],x:d[3]===6,b:d[4],cl:d[5],e:d[6],wm:(d[8]||[])[it.versionNumber]||d[7]||'',pl:i.primaryStat?.value||0,bt:i.breakerType||0,loc,eq,mw:!!(it.state&4),cr:!!(it.state&8),lk:!!(it.state&1),kc:ob.kc,lv:ob.lv,pk:WB.includes(d[4])?new Set([...perks(it.itemInstanceId)].map(q=>pq(q)?.[0]).filter(Boolean)):null,sk:WB.includes(d[4])?socks(it.itemInstanceId):null,st:AB2.includes(d[4])?astat(it.itemInstanceId):null}};
   LV.chars=Object.values(R.characters?.data||{}).sort((a,b)=>new Date(b.dateLastPlayed)-new Date(a.dateLastPlayed)).map(c=>({id:c.characterId,c:CLS[c.classType],cls:c.classType,pl:c.light,race:RACE[c.raceType],min:+c.minutesPlayedTotal,last:c.dateLastPlayed,em:c.emblemBackgroundPath?BN+c.emblemBackgroundPath:null,th:c.titleRecordHash}));
   const items=[];const add=x=>x&&items.push(x);
   for(const it of R.profileInventory?.data?.items||[])if(it.bucketHash===VAULT)add(mk(it,'v',false));

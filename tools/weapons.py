@@ -1,7 +1,7 @@
 # Rebuilds weapons.json and the weapon/perk image sheets when Bungie's game data changes.
 import sys,os,json,re,urllib.request,urllib.error,concurrent.futures as cf
 sys.path.insert(0,os.path.dirname(__file__))
-import manifest,sources
+import manifest,sources,champs
 from manifest import L
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/';O=ROOT+'img/'
@@ -10,7 +10,7 @@ J=ROOT+'weapons.json';old=json.load(open(J)) if os.path.exists(J) else {}
 ver=os.environ.get('D2VER') or manifest.api('/Destiny2/Manifest/')['version']
 if old.get('v')==ver and not os.environ.get('D2FORCE'):print('weapons up to date',ver);sys.exit(0)
 I=L('DestinyInventoryItemDefinition');P=L('DestinyPlugSetDefinition');DT=L('DestinyDamageTypeDefinition')
-S=L('DestinyStatDefinition');G=L('DestinyStatGroupDefinition');CO=L('DestinyCollectibleDefinition')
+SP=L('DestinySandboxPerkDefinition');S=L('DestinyStatDefinition');G=L('DestinyStatGroupDefinition');CO=L('DestinyCollectibleDefinition')
 SN=['Rounds Per Minute','Draw Time','Charge Time','Impact','Blast Radius','Velocity','Range','Shield Duration','Guard Resistance','Charge Rate','Guard Endurance','Swing Speed','Accuracy','Stability','Handling','Reload Speed','Aim Assistance','Zoom','Airborne Effectiveness','Ammo Generation','Recoil Direction','Magazine','Ammo Capacity']
 def si(h):
   n=S.get(str(h),{}).get('displayProperties',{}).get('name','')
@@ -105,6 +105,8 @@ out.sort(key=lambda w:w['n'])
 now=sources.build({w['n'] for w in out},L('DestinyVendorDefinition'),I,P)
 for w in out:
   w['o']=now(w['h'],w['n'],w['o'])
+  b=champs.champ(I[str(w['h'])],w['f'],I,SP)
+  if b:w['b']=b  # champion it stuns
 # origin traits: gather them from the current copy of a weapon and any newer one (newer copies can roll extra ones, e.g. Accelerated Assault)
 isO=lambda h:'Origin' in I.get(str(h),{}).get('itemTypeDisplayName','') and 'Enhanced' not in I.get(str(h),{}).get('itemTypeDisplayName','')
 ORG={}
