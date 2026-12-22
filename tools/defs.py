@@ -67,5 +67,29 @@ for h,x in I.items():
   if k:mods[h]=[n,dp.get('icon',''),k]
 json.dump(mods,open(OUT+'mods.json','w'),separators=(',',':'),ensure_ascii=False)
 print('mods',len(mods))
+# extra.json: loaded only when a page needs it. Single triumphs, armor sets and PvP map names
+tri={}
+try:troot=api('/Settings/')['destiny2CoreSettings']['activeTriumphsRootNodeHash']
+except Exception:troot=1163735237
+def twalk(h,seen=set()):
+  n=PN.get(str(h))
+  if not n or h in seen:return
+  seen.add(h)
+  for r in n['children']['records']:
+    x=RD.get(str(r['recordHash']));dp=(x or {}).get('displayProperties',{})
+    if x and dp.get('name') and not x.get('redacted') and 'Catalyst' not in (x.get('recordTypeName') or ''):tri[r['recordHash']]=[dp['name'],dp.get('description','')]
+  for c in n['children']['presentationNodes']:twalk(c['presentationNodeHash'])
+twalk(troot)
+sets=[]
+try:
+  SP=L('DestinySandboxPerkDefinition')
+  for x in L('DestinyEquipableItemSetDefinition').values():
+    if not x['displayProperties'].get('name'):continue
+    sp=[[q['requiredSetCount'],*(SP.get(str(q['sandboxPerkHash']),{}).get('displayProperties',{}).get(k,'') for k in('name','description'))] for q in x.get('setPerks',[])]
+    sets.append([x['displayProperties']['name'],x['setItems'],sp])
+except Exception as e:print('sets skipped',e)
+maps={h:a['displayProperties']['name'] for h,a in A.items() if a['displayProperties'].get('name') and (5 in (a.get('activityModeTypes') or []) or a.get('directActivityModeType')==5)}
+json.dump({'tri':tri,'sets':sets,'maps':maps},open(OUT+'extra.json','w'),separators=(',',':'),ensure_ascii=False)
+print('triumphs',len(tri),'sets',len(sets),'maps',len(maps))
 json.dump({'seals':seals,'col':col,'act':act,'wms':wms,'sns':sns,'vmax':vmax,'ld':ld},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
 print('seals',len(seals),'col',len(col),'activities',len(act))

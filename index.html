@@ -1073,6 +1073,15 @@ img.pi{object-fit:cover;border-radius:50%}
 .rhv{border-left:2px solid #ffffff30;padding:2px 0 2px 9px;margin:8px 0}.rhv b{display:block;font-size:13px;font-weight:600}.rhv small{color:var(--mute);font-size:12px}.rhv.ok{border-color:#4fbf6b}.rhv.ok b{color:#7ee08a}
 .simr{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding-bottom:6px}.simr button{position:relative;flex:none;width:72px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer}.simr .ic{display:block;width:72px;height:72px;border:1px solid #ffffff26}.simr .own .ic{border-color:#4fbf6b}.simr i{position:absolute;top:2px;right:2px;background:#000c;color:#7ee08a;font-style:normal;padding:0 4px;font-size:12px}.simr small{display:block;font-size:11px;margin-top:4px;line-height:1.2}
 .rct{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 16px;align-items:baseline}.rct>*{padding:7px 0;border-top:1px solid #ffffff10}.rct>:nth-child(-n+3){border-top:0;color:var(--mute);font-size:12px}.rct b{text-align:right}.rct .n{font-size:14px;font-variant-numeric:tabular-nums}
+.rgd{font:700 12px/17px Rajdhani,sans-serif;font-style:normal;min-width:17px;height:17px;text-align:center;display:inline-block;color:#111;flex:none}.gS{background:#ffd75e}.gA{background:#7ee08a}.gB{background:#79b8f7}.gC{background:#b0a99a}.gD{background:#6d675d;color:#f4efe4}
+.vtp{align-items:center}.grb{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.grb .rgd{font-size:20px;line-height:30px;width:30px;height:30px}.grb b{display:block;font-size:14px}.grb small{display:block;color:var(--mute);font-size:12px;line-height:1.45}.psh .grb{margin:10px 14px}
+.vt .ic .bdg .ld{color:#79b8f7}.vgood.ldn{color:#9fcbff}
+.vopt{display:flex;gap:8px;margin:0 0 10px}.vopt .chip{flex:1;margin:0;text-align:center;justify-content:center;border:1px solid #e2bf3a33}.vsm{margin:0 0 10px}.vsm b{color:#f4efe4;font-weight:600}
+.bwr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff10;padding:9px 2px;color:inherit;font:inherit;cursor:pointer}.bwr:hover{background:#ffffff08}.bwr img{width:48px;height:48px;border:1px solid #ffffff26;flex:none}.bwr>span{flex:1;min-width:0}.bwr b,.bwr small{display:block}.bwr small{color:var(--mute);font-size:12px}.bwr small.ok{color:#7ee08a}.bwr small.nr,.ast small.nr{color:#e8b86a}.bwr .rgd{font-size:16px;line-height:24px;width:24px;height:24px}
+.bwe{flex-wrap:wrap;margin:12px 0}.bwe .ghost{flex:1 1 140px}
+.ast{margin-top:10px}.ast .ok{color:#7ee08a}.asp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;max-width:340px}.asp button,.asp .no{aspect-ratio:1;padding:0;border:1px solid #ffffff26;background:#0c0c0c;display:grid;place-items:center;cursor:pointer}.asp .mw{border-color:var(--exo)}.asp img{width:100%;height:100%;display:block}.asp .no{border-style:dashed;color:var(--mute);font-size:11px;text-align:center;cursor:default}.ast p{margin:6px 0 0;font-size:12px;color:var(--mute);line-height:1.4}.ast p.on b{color:var(--exo)}.ast small{font-size:12px}
+.mpb{display:block;margin:12px 0}.mbar{display:block;height:3px;background:#ffffff14;margin-top:6px}.mbar i{display:block;height:100%;background:var(--exo)}.hr>div:first-child:has(.mbar){flex:1}.hr.few{opacity:.55}
+.nrc b{color:var(--exo)}
 </style>
 </head>
 <body>
@@ -1305,7 +1314,7 @@ function drawSheet(){
   upd();
 }
 function ownHtml(w){const x=OWN,m=rmatch(x),cols=x.sk||[];
-  return `<div class="sec own"><h4>Your copy</h4><div class="ownm">${x.pl?`<span>✦ ${x.pl}</span>`:''}${x.mw?'<span class="mwt">Masterworked</span>':''}${x.cr?`<span class="crt">Crafted${x.lv!=null?', level '+x.lv:''}</span>`:''}${x.kc!=null?`<span>${x.kc.toLocaleString()} kills</span>`:''}<span>${x.eq?'Equipped on ':'On '}${esc(locN(x.loc))}</span>${x.lk?'<span>🔒 Locked</span>':''}</div>${noteOf(x)?`<p class="ownnote">✎ ${esc(noteOf(x))}</p>`:''}
+  return `<div class="sec own"><h4>Your copy</h4><div class="ownm">${x.pl?`<span>✦ ${x.pl}</span>`:''}${x.mw?'<span class="mwt">Masterworked</span>':''}${x.cr?`<span class="crt">Crafted${x.lv!=null?', level '+x.lv:''}</span>`:''}${x.kc!=null?`<span>${x.kc.toLocaleString()} kills</span>`:''}<span>${x.eq?'Equipped on ':'On '}${esc(locN(x.loc))}</span>${x.lk?'<span>🔒 Locked</span>':''}</div>${grHtml(x)}${noteOf(x)?`<p class="ownnote">✎ ${esc(noteOf(x))}</p>`:''}
   ${m?`<div class="vgood">★ Has the main perks of popular ${[m.pve?'PvE roll #'+m.pve:'',m.pvp?'PvP roll #'+m.pvp:''].filter(Boolean).join(' and ')}</div>`:''}
   <div class="pgrid">${cols.map(s=>`<div class="pc"><h5>${esc((pq(s.e)[2]||'').replace(/^Enhanced /,''))}</h5>${[s.e,...s.o.filter(o=>o!==s.e)].map(q=>`<button class="pk${q===s.e?'':' off'}${favS().has(pq(q)[0])?' fv':''}" data-p="${q}" data-own="1" aria-pressed="${q===s.e}" aria-label="${esc(pq(q)[0])}">${pI(q)||`<span class="nm">${esc(pq(q)[0].slice(0,3))}</span>`}</button>`).join('')}</div>`).join('')||'<p class="note">Bungie didn\'t send the perks for this one.</p>'}</div>
   ${infoHtml()}<p class="note">Gold perks are the ones active on your weapon; faded ones you can switch to in game. Tap a perk to see what it does.</p></div>`}
@@ -1526,7 +1535,7 @@ async function loadClr(){if(clrP)return clrP;clrP=(async()=>{try{const by={};
     for(const a of r.activities||[]){const d=DF?.act?.[a.activityHash];if(!d)continue;const v=a.values||{},n=v.activityCompletions?.basic?.value||0,f=v.fastestCompletionMsForActivity?.basic?.value||0;
       const o=by[d[0]]=by[d[0]]||{n:d[0],k:d[1],c:0,f:0};o.c+=n;if(f&&(!o.f||f<o.f))o.f=f}}
   CLR=Object.values(by).filter(x=>x.c>0).sort((a,b)=>b.c-a.c)}catch(e){CLR={err:e.message}}drawProf()})();return clrP}
-function gTabs(){return `<div class="seg full gtabs vscr">${[['gear','Gear'],['top','Top weapons'],['rec','Records'],['hist','History'],['clr','Clears'],['drops','Recent drops'],['craft','Crafted'],['play','Play time'],['mat','Materials'],['pm','Postmaster'],['ars','Arsenal'],['clan','Clan']].map(([k,l])=>`<button class="chip" data-gt="${k}" aria-pressed="${gT===k}">${l}</button>`).join('')}</div>`}
+function gTabs(){return `<div class="seg full gtabs vscr">${[['gear','Gear'],['top','Top weapons'],['rec','Records'],['hist','History'],['ppl','Played with'],['clr','Clears'],['drops','Recent drops'],['craft','Crafted'],['play','Play time'],['mat','Materials'],['pm','Postmaster'],['ars','Arsenal'],['clan','Clan']].map(([k,l])=>`<button class="chip" data-gt="${k}" aria-pressed="${gT===k}">${l}</button>`).join('')}</div>`}
 function gBody(c,i){
   if(gT==='top'){if(!TOPW){if(!topP)setTimeout(loadTop,0);return '<div class="empty">Counting your weapon kills…</div>'}if(TOPW.err)return `<p class="verr">${esc(TOPW.err)}</p>`;
     const by={};for(const[hh,v]of Object.entries(TOPW.all)){const n=byHash[hh]?.n||DEF?.[hh]?.[0];if(!n)continue;by[n]={n,hh,k:v.k,p:v.p,x:1}}
@@ -1541,10 +1550,33 @@ function pvpHtml(){if(!PVPS){if(!pvpP&&/^#(pvp|crucible)$/.test(location.hash))s
     <div class="kdc" role="img" aria-label="K/D per match, oldest to newest">${m.slice().reverse().map(x=>`<i class="${x.win?'w':'l'}" style="height:${Math.max(3,x.kd/mx*100)}%" title="${esc(x.n)}: K/D ${x.kd.toFixed(2)}, ${x.win?'win':'loss'}"></i>`).join('')}<u style="bottom:${100/mx}%"></u></div>
     <p class="note kdl"><span><i class="w"></i>Win</span><span><i class="l"></i>Loss</span><span>Line = 1.0 K/D · oldest → newest</span></p>
     ${m.slice(0,8).map(x=>`<div class="hr tap" role="button" tabindex="0" data-pgcr="${x.id||''}" data-pn="${esc(x.n)}"><div><b>${esc(x.n)}</b><small>${ago(x.t)}</small></div><div class="hv">${x.win?'<b class="win">Victory</b>':'<b class="loss">Defeat</b>'}<small>${x.k} kills · ${x.d} deaths · K/D ${x.kd.toFixed(2)}</small></div></div>`).join('')}<p class="note">Your last ${m.length} PvP matches on all characters.</p></div>`}}
-function drawPvps(){const el=$('pvps');if(!el)return;if(!signed()||!LV.chars.length){el.innerHTML='';return}el.innerHTML=`<h3 class="sgh">Your PvP stats</h3><div class="pvpb">${pvpHtml()}</div>`}
+const PMN={10:'Control',12:'Clash',19:'Iron Banner',25:'Mayhem',31:'Supremacy',37:'Survival',38:'Countdown',48:'Rumble',49:'Doubles',59:'Showdown',60:'Lockdown',61:'Scorched',62:'Team Scorched',65:'Breakthrough',67:'Salvage',68:'Clash',71:'Clash',72:'Clash',73:'Control',74:'Control',80:'Elimination',81:'Momentum',84:'Trials of Osiris',88:'Rift',89:'Zone Control',90:'Iron Banner',91:'Iron Banner',92:'Relic'};
+let MAPS=null,mapP=null,mapV='map';
+async function loadMaps(){if(mapP)return mapP;drawPvps.w=1;mapP=(async()=>{try{const map={},mode={};let n=0;const add=(o,k,win,a)=>{const e=o[k]=o[k]||{n:0,w:0,k:0,d:0};e.n++;e.w+=win;e.k+=a.kills?.basic?.value||0;e.d+=a.deaths?.basic?.value||0};
+  const [,...rs]=await Promise.all([loadEx(),...LV.chars.map(c=>bapi(`/Destiny2/${LV.mt}/Account/${LV.mid}/Character/${c.id}/Stats/Activities/?count=250&mode=5`))]);
+  for(const r of rs)for(const a of r.activities||[]){const d=a.activityDetails,v=a.values||{},s=v.standing?.basic?.value;if(d.isPrivate||s==null)continue;n++;const win=s===0?1:0,ms=d.modes||[d.mode];
+    const mn=ms.map(q=>PMN[q]).filter(Boolean),mp=EX.maps[d.referenceId];if(mp)add(map,mp,win,v);add(mode,ms.includes(84)?PMN[84]:ms.some(q=>[19,90,91].includes(q))?'Iron Banner':mn[mn.length-1]||'Other',win,v)}
+  MAPS={map,mode,n}}catch(e){MAPS={err:e.message};mapP=null}drawPvps.w=0;drawPvps()})();return mapP}
+function mapHtml(){if(!MAPS)return drawPvps.w?'<div class="empty">Going through your matches…</div>':'<button class="ghost mpb" data-maps>Show my best maps</button>';if(MAPS.err)return `<p class="verr">${esc(MAPS.err)}</p><button class="ghost mpb" data-maps>Try again</button>`;
+  const l=Object.entries(MAPS[mapV]).map(([n,o])=>({n,m:o.n,w:o.w,k:o.k,d:o.d,r:o.w/o.n})).sort((a,b)=>(b.m>=3)-(a.m>=3)||b.r-a.r||b.m-a.m);
+  return `<h3 class="sgh">Best ${mapV==='map'?'maps':'modes'}</h3><div class="seg full" id="mpt">${[['map','Maps'],['mode','Modes']].map(([k,t])=>`<button class="chip" data-mpv="${k}" aria-pressed="${mapV===k}">${t}</button>`).join('')}</div><div class="hist">${l.map(x=>`<div class="hr${x.m<3?' few':''}"><div><b>${esc(x.n)}</b><span class="mbar"><i style="width:${Math.round(x.r*100)}%"></i></span></div><div class="hv"><b class="${x.r>=.5?'win':'loss'}">${Math.round(x.r*100)}% wins</b><small>${x.w} of ${x.m} · K/D ${(x.d?x.k/x.d:x.k).toFixed(2)}</small></div></div>`).join('')||'<div class="empty">No PvP matches found.</div>'}<p class="note">Your last ${MAPS.n.toLocaleString()} PvP matches, best win rate first. Anything played fewer than 3 times is at the end.</p></div>`}
+function drawPvps(){const el=$('pvps');if(!el)return;if(!signed()||!LV.chars.length){el.innerHTML='';return}el.innerHTML=`<h3 class="sgh">Your PvP stats</h3><div class="pvpb">${pvpHtml()}</div>${mapHtml()}`}
+let PPL=null,pplP=null;
+async function loadPpl(){if(pplP)return pplP;pplP=(async()=>{try{let ch={};try{ch=JSON.parse(localStorage.getItem('ga-ppl')||'{}')}catch(e){}
+  const rs=await Promise.all(LV.chars.map(c=>bapi(`/Destiny2/${LV.mt}/Account/${LV.mid}/Character/${c.id}/Stats/Activities/?count=50&mode=0`))),ids=new Set(LV.chars.map(c=>c.id));
+  const acts=rs.flatMap(r=>r.activities||[]).filter(a=>a.activityDetails?.instanceId&&!(a.activityDetails.modes||[]).includes(6)&&a.values?.playerCount?.basic?.value!==1).sort((a,b)=>new Date(b.period)-new Date(a.period)).slice(0,40),todo=acts.filter(a=>!ch[a.activityDetails.instanceId]);let done=0,bad=0;
+  await Promise.all(Array.from({length:4},async()=>{for(let a;a=todo.shift();){const id=a.activityDetails.instanceId;try{const r=await pgcr(id),me=(r.entries||[]).find(e=>ids.has(e.characterId)||e.player?.destinyUserInfo?.membershipId===LV.mid),tm=e=>e?.values?.team?.basic?.value,pvp=(r.teams||[]).length>1,seen=new Set();
+      if(me)ch[id]={t:a.period,p:pvp?1:0,w:(pvp?me.standing===0:me.values?.completed?.basic?.value===1&&me.values?.completionReason?.basic?.value===0)?1:0,l:(r.entries||[]).flatMap(e=>{const u=e.player?.destinyUserInfo;if(e===me||!u?.membershipId||u.membershipId===LV.mid||seen.has(u.membershipId))return [];seen.add(u.membershipId);return [[u.membershipId,u.bungieGlobalDisplayName||u.displayName||'Guardian',u.bungieGlobalDisplayName?u.bungieGlobalDisplayNameCode||0:0,!pvp||tm(e)===tm(me)?1:0]]})}}catch(e){bad++}
+      done++;const el=$('pplp');if(el)el.textContent=`Checking match ${done}…`}}));
+  if(bad&&bad===done&&!acts.some(a=>ch[a.activityDetails.instanceId]))throw new Error('Could not reach Bungie for your match reports. Try again later.');
+  const keep={},by={};let n=0;for(const a of acts){const id=a.activityDetails.instanceId,m=ch[id];if(!m)continue;keep[id]=m;n++;for(const[i,nm,cd,tg]of m.l){const o=by[i]=by[i]||{n:nm,c:cd,w:0,a:0,g:0,t:m.t};if(tg){o.g++;o.w+=m.w}else o.a++}}
+  try{localStorage.setItem('ga-ppl',JSON.stringify(keep))}catch(e){}PPL={n,l:Object.values(by).filter(o=>o.g+o.a>1).sort((a,b)=>b.g-a.g||b.a-a.a).slice(0,40)}}catch(e){PPL={err:e.message}}drawProf()})();return pplP}
+function pplHtml(){if(!PPL){if(!pplP)setTimeout(loadPpl,0);return '<div class="empty" id="pplp">Looking through your last matches…</div>'}if(PPL.err)return `<p class="verr">${esc(PPL.err)}</p>`;
+  return `<div class="hist">${PPL.l.map(o=>`<div class="hr${o.c?' tap" role="button" tabindex="0" data-pl="'+esc(o.n+'#'+String(o.c).padStart(4,'0')):''}"><div><b>${esc(o.n)}</b><small>Last played ${ago(o.t)}${o.a?` · against you ${o.a}×`:''}</small></div><div class="hv"><b>${o.g?o.g+'× together':o.a+'× against'}</b>${o.g?`<small>${Math.round(o.w/o.g*100)}% won or finished</small>`:''}</div></div>`).join('')||'<div class="empty">Nobody showed up more than once lately.</div>'}<p class="note">People you met more than once in your last ${PPL.n} activities. Tap someone to look them up.</p></div>`}
 let REC=null,recP=null;
 async function loadRec(){if(recP)return recP;recP=(async()=>{try{const r=await bapi(`/Destiny2/${LV.mt}/Account/${LV.mid}/Stats/?groups=General`);const m=r.mergedAllCharacters?.results||{};REC={e:m.allPvE?.allTime||{},p:m.allPvP?.allTime||{}}}catch(e){REC={err:e.message}}drawProf()})();return recP}
 function gBody2(c,i){
+  if(gT==='ppl')return i===gSel?pplHtml():'';
   if(gT==='rec'){if(!REC){if(!recP)setTimeout(loadRec,0);return '<div class="empty">Finding your records…</div>'}if(REC.err)return `<p class="verr">${esc(REC.err)}</p>`;
     const F=[['bestSingleGameKills','Most kills in one activity'],['longestKillSpree','Longest kill streak'],['mostPrecisionKills','Most precision kills in one activity'],['longestKillDistance','Longest kill (metres)'],['longestSingleLife','Longest life'],['bestWeaponType','Best weapon type'],['kills','Total kills'],['precisionKills','Total precision kills'],['killsDeathsRatio','K/D'],['activitiesCleared','Activities cleared'],['activitiesWon','Matches won'],['resurrectionsPerformed','Revives'],['orbsDropped','Orbs made']];
     const v=(o,k)=>{const b=o[k]?.basic;if(!b||(!b.value&&k!=='bestWeaponType'))return '–';return ['bestWeaponType','longestSingleLife','killsDeathsRatio'].includes(k)?String(b.displayValue||'–').replace(/([a-z])([A-Z])/g,'$1 $2'):Math.round(b.value).toLocaleString()};
@@ -1676,20 +1708,25 @@ function drawGdn(){
   if(G.offsetHeight)G.style.minHeight=G.offsetHeight+'px';G.innerHTML=gh;if(scrollY!==gy)scrollTo(0,gy);
   $('gdn').querySelectorAll('.gtabs').forEach((x,i)=>{if(gsl[i])x.scrollLeft=gsl[i];const on=x.querySelector('[aria-pressed=true]');if(on&&(on.offsetLeft<x.scrollLeft||on.offsetLeft+on.offsetWidth>x.scrollLeft+x.clientWidth))x.scrollLeft=on.offsetLeft-12});
 }
+function nearHtml(){if(!LV.raw)return '<div class="empty">Loading…</div>';if(!EX){loadEx().then(()=>{if(triF==='near')drawTri()}).catch(e=>toast(e.message));return '<div class="empty">Finding your closest triumphs…</div>'}
+  if(nearHtml.r!==LV.raw){nearHtml.r=LV.raw;const recs={...(LV.raw.profileRecords?.data?.records||{})},l=[];let cl=0;for(const c of Object.values(LV.raw.characterRecords?.data||{}))for(const k in c.records)if(!(k in recs))recs[k]=c.records[k];
+    for(const k in EX.tri){const r=recs[k];if(!r||r.state&1||r.state&24)continue;if(!(r.state&4)){cl++;continue}const io=r.intervalObjectives,os=io?.length?[io[io.length-1]]:r.objectives||[];if(!os.length)continue;let p=0;for(const o of os)p+=o.completionValue?Math.min(1,(o.progress||0)/o.completionValue):0;p/=os.length;if(p>0)l.push({n:EX.tri[k][0],d:EX.tri[k][1],p,os})}
+    l.sort((a,b)=>b.p-a.p);nearHtml.v={l:l.slice(0,40),n:l.length,cl}}
+  const {l,n,cl}=nearHtml.v;return `${cl?`<p class="note nrc"><b>${cl}</b> finished triumph${cl===1?' is':'s are'} waiting to be claimed in game.</p>`:''}<div class="seals">${l.map(x=>{const o=x.os.length===1?x.os[0]:null,pc=Math.min(99,Math.floor(x.p*100));return `<div class="seal"><div class="tx"><div class="tl"><b>${esc(x.n)}</b><span class="n">${o?`${(o.progress||0).toLocaleString()}/${o.completionValue.toLocaleString()}`:`${x.os.filter(q=>q.complete).length}/${x.os.length} steps`}</span></div><small>${esc(x.d)}</small><div class="pb"><i style="width:${pc}%"></i></div></div></div>`}).join('')||'<div class="empty">No triumphs in progress.</div>'}</div>${n>l.length?`<p class="note">The ${l.length} closest of ${n} in progress.</p>`:''}`}
 function drawTri(){
   const d=PRO;if(!d)return signCard('tri','Triumphs','Sign in with Bungie to see your seals and how close you are to each title.');const ss=d.seals.slice().sort((a,b)=>(b.done-a.done)||(b.p/(b.tot||1))-(a.p/(a.tot||1)));
   const done=ss.filter(x=>x.done).length;
   const show=ss.filter(x=>triF==='all'||(triF==='done'?x.done:!x.done));
   $('tri').innerHTML=`<div class="gh"><h2>Triumphs</h2><div class="kpis"><div class="kpi"><b>${done}<small style="font-size:16px;color:var(--mute)"> / ${ss.length}</small></b><span>Seals earned</span></div><div class="kpi"><b>${Number(d.score||0).toLocaleString()}</b><span>Active score</span></div><div class="kpi"><b>${Number(d.lscore||0).toLocaleString()}</b><span>Lifetime score</span></div></div></div>
-  <div class="seg full" id="trif">${[['all','All seals'],['prog','In progress'],['done','Earned']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${triF===k}">${l}</button>`).join('')}</div>
-  ${(()=>{const row=x=>{const pc=x.tot?Math.round(x.p/x.tot*100):0;const where=x.n&&x.n!==(x.t||x.n)?x.n:'';
+  <div class="seg full" id="trif">${[['all','All seals'],['prog','In progress'],['done','Earned'],['near','Almost done']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${triF===k}">${l}</button>`).join('')}</div>
+  ${triF==='near'?nearHtml():(()=>{const row=x=>{const pc=x.tot?Math.round(x.p/x.tot*100):0;const where=x.n&&x.n!==(x.t||x.n)?x.n:'';
     const sub=x.done?[where,x.gild?`<span class="gd">Gilded ×${x.gild}</span>`:''].filter(Boolean).join(' · '):[where,`${pc}%`].filter(Boolean).join(' · ');
     return `<div class="seal${x.done?' done':''}">${x.img?`<img src="${encodeURI(x.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:''}<div class="tx"><div class="tl"><b>${esc(x.t||x.n)}</b><span class="n">${x.done?'✓ Earned':`${x.p}/${x.tot}`}</span>${x.done?'':`<button class="spin" data-pin="${x.cr}" aria-pressed="${!!GX.pn[x.cr]?.v}" aria-label="Pin to Guardian">${GX.pn[x.cr]?.v?'Pinned':'Pin'}</button>`}</div><small>${sub.replace(/<(?!\/?span)/g,'&lt;')||(x.done?'Complete':'')}</small><div class="pb"><i style="width:${x.done?100:pc}%"></i></div></div></div>`};
     if(!show.length)return '<div class="empty">Nothing here yet.</div>';
     if(triF!=='all')return `<div class="seals">${show.map(row).join('')}</div>`;
     const e=show.filter(x=>x.done),g=show.filter(x=>!x.done);
-    return (e.length?`<h3 class="sgh">Earned<span>${e.length}</span></h3><div class="seals">${e.map(row).join('')}</div>`:'')+(g.length?`<h3 class="sgh">In progress<span>${g.length}</span></h3><div class="seals">${g.map(row).join('')}</div>`:'')})()}'}</div>
-  <p class="note">Sorted by how close each seal is to done. Updated ${new Date(d.updated).toLocaleTimeString()}.</p>`;
+    return (e.length?`<h3 class="sgh">Earned<span>${e.length}</span></h3><div class="seals">${e.map(row).join('')}</div>`:'')+(g.length?`<h3 class="sgh">In progress<span>${g.length}</span></h3><div class="seals">${g.map(row).join('')}</div>`:'')})()}
+  <p class="note">Sorted by how close each ${triF==='near'?'triumph':'seal'} is to done. Updated ${new Date(d.updated).toLocaleTimeString()}.</p>`;
 }
 function drawCol(){
   const d=PRO;if(!d)return signCard('col','Exotic collection','Sign in with Bungie to see which exotics you have and which you are missing.');
@@ -1717,11 +1754,13 @@ $('gdn').addEventListener('click',e=>{
   const pb=e.target.closest('[data-pm]');if(pb){const x=(LV.pm[pb.dataset.pc]||[])[+pb.dataset.pm];if(x)pull(pb.dataset.pc,[x]);return}const t=e.target.closest('.csel button');if(t){gSel=+t.dataset.ci;$('gdn').querySelectorAll('.csel button').forEach(x=>x.setAttribute('aria-selected',x===t));$('gdn').querySelectorAll('.chars .ch').forEach((x,i)=>{x.classList.toggle('on',i===gSel)});if(gT==='hist')drawProf();return}const b=e.target.closest('.gi[data-h]');if(!b)return;const x=b.dataset.id&&LV.items.find(y=>y.id===b.dataset.id);x?openOwn(x):open(+b.dataset.h)});
 $('gdn').addEventListener('submit',e=>{if(e.target.id!=='plkf')return;e.preventDefault();lookUp($('plkq').value)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pgcr]');if(b&&b.dataset.pgcr)matchInfo(b.dataset.pgcr,b.dataset.pn)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.pgcr)matchInfo(e.target.dataset.pgcr,e.target.dataset.pn)});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-pl]');if(m)return lookUp(m.dataset.pl);if(e.target.closest('[data-maps]')){MAPS=null;loadMaps();return drawPvps()}const v=e.target.closest('[data-mpv]');if(v){mapV=v.dataset.mpv;drawPvps()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.pl)lookUp(e.target.dataset.pl);if(e.key==='Enter'&&e.target.dataset?.pgcr)matchInfo(e.target.dataset.pgcr,e.target.dataset.pn)});
 const PGC={};
+async function pgcr(id){if(PGC[id])return PGC[id];const q=await fetch(`https://stats.bungie.net/Platform/Destiny2/Stats/PostGameCarnageReport/${id}/`,{headers:{'X-API-Key':LV.key}}),j=await q.json();if(j.ErrorCode!==1)throw new Error(j.Message||'Bungie has no report for this one.');return j.Response}
 async function matchInfo(id,name){const pk=$('picker');pk.dataset.for='pgcr';pk.dataset.id=id;
   pk.innerHTML=`<div class="pbk"></div><div class="psh" role="dialog" aria-label="Match details"><div class="phd"><b>${esc(name||'Match')}</b><button class="px" aria-label="Close">×</button></div><div id="pgb"><div class="empty">Loading the report…</div></div></div>`;pk.classList.add('on');
-  let out;try{let r=PGC[id];if(!r){const q=await fetch(`https://stats.bungie.net/Platform/Destiny2/Stats/PostGameCarnageReport/${id}/`,{headers:{'X-API-Key':LV.key}}),j=await q.json();if(j.ErrorCode!==1)throw new Error(j.Message||'Bungie has no report for this one.');r=PGC[id]=j.Response}
+  let out;try{const r=PGC[id]=await pgcr(id);
     const g=(e,k)=>e.values?.[k]?.basic?.value||0,nmW=hh=>byHash[hh]?.n||DEF?.[hh]?.[0]||'';
     const es=(r.entries||[]).slice().sort((a,b)=>g(b,'kills')-g(a,'kills')),pvp=(r.teams||[]).length>1,by={};for(const e of es){const t=pvp?g(e,'team'):0;(by[t]=by[t]||[]).push(e)}
     const row=e=>{const u=e.player?.destinyUserInfo||{},me=String(u.membershipId)===String(LV.mid),ws=(e.extended?.weapons||[]).map(w=>[nmW(w.referenceId),w.values?.uniqueWeaponKills?.basic?.value||0]).filter(w=>w[0]&&w[1]).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -1845,17 +1884,18 @@ async function defs(){
   try{await idb('readwrite',s=>s.put({v:path+'|4',d,pl},'items'))}catch(e){}
   LV.msg='';PL=pl;return DEF=d;
 }
-async function loadLive(force){
+async function loadLive(force,quiet){
   if(!signed()||LV.busy)return drawVault();
   if(!force&&LV.items.length&&Date.now()-LV.at<60e3)return drawVault();
-  LV.busy=true;LV.err='';drawVault();drawProf();
+  LV.busy=true;if(!quiet){LV.err='';drawVault();drawProf()}
   try{
     if(!LV.mid){const m=await bapi('/User/GetMembershipsForCurrentUser/');const ms=m.destinyMemberships||[];
       const p=ms.find(x=>x.membershipId===m.primaryMembershipId)||ms.find(x=>!x.crossSaveOverride||x.crossSaveOverride===x.membershipType)||ms[0];
       if(!p)throw new Error('No Destiny 2 account on this Bungie login.');LV.mt=p.membershipType;LV.mid=p.membershipId}
     const [D,R]=await Promise.all([defs(),bapi(`/Destiny2/${LV.mt}/Profile/${LV.mid}/?components=100,102,103,200,201,205,206,300,304,305,309,310,800,900`)]);
-    await build(R,D);
-  }catch(e){LV.err=e.message}
+    if(quiet&&LV.op){LV.busy=false;return}
+    await build(R,D);LV.err='';
+  }catch(e){if(quiet){LV.busy=false;return}LV.err=e.message}
   LV.busy=false;LV.msg='';drawVault();drawProf();
 }
 async function build(R,D){
@@ -1878,7 +1918,8 @@ async function build(R,D){
   {let seen=null;try{const s=localStorage.getItem('ga-seen');if(s)seen=new Set(JSON.parse(s))}catch(e){}
    const pmW=[];for(const inv of Object.values(R.characterInventories?.data||{}))for(const it of inv.items)if(it.bucketHash===215593132){const x=mk(it,'pm',false);if(x&&WB.includes(x.b))pmW.push(x)}
    const all=[...items.filter(x=>WB.includes(x.b)),...pmW];
-   if(seen){const nw=all.filter(x=>!seen.has(x.id));if(nw.length){let dr=[];try{dr=JSON.parse(localStorage.getItem('ga-drops')||'[]')}catch(e){}
+   LV.nw=seen?all.filter(x=>!seen.has(x.id)):[];
+   if(seen){const nw=LV.nw;if(nw.length){let dr=[];try{dr=JSON.parse(localStorage.getItem('ga-drops')||'[]')}catch(e){}
      const now=Date.now();dr=[...nw.filter(x=>!dr.some(d=>d.id===x.id)).map(x=>({id:x.id,h:x.h,n:x.n,t:x.t,ic:x.ic,at:now})),...dr].slice(0,30);try{localStorage.setItem('ga-drops',JSON.stringify(dr))}catch(e){}}}
    if(seen)LV.fresh=[...(LV.fresh||[]).filter(x=>all.some(y=>y.id===x.id)),...all.filter(x=>!seen.has(x.id)&&!(LV.fresh||[]).some(y=>y.id===x.id))];else LV.fresh=[];
    try{localStorage.setItem('ga-seen',JSON.stringify(all.map(x=>x.id)))}catch(e){}}
@@ -1955,27 +1996,29 @@ function drawVault(){
   if(!LV.tok){el.innerHTML=`<div class="vcard"><h2>Vault</h2><p>Sign in with your Bungie account to see your vault and move or equip gear.</p>
     ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}<button class="vbtn" id="vin">Sign in with Bungie</button><p class="note">${window.D2_API_KEY?'':'<button class="lnk" id="vkeyx">Change API key</button>'}</p></div>`;return}
   if(!LV.items.length){el.innerHTML=LV.err?`<div class="vcard"><h2>Vault</h2><p class="verr">${esc(LV.err)}</p><button class="vbtn" id="vre">Try again</button> <button class="lnk" id="vout">Sign out</button></div>`:`<div class="empty" id="vmsg">${esc(LV.msg||'Loading your vault…')}</div>`;return}
-  if(!RR&&!drawVault.w){drawVault.w=1;loadRR().then(()=>{drawVault.w=0;RR&&drawVault()})}
+  if((!RR||!PPOP)&&!drawVault.w){drawVault.w=1;const a=!!RR,b=!!PPOP;Promise.all([loadRR(),loadPop()]).then(()=>{drawVault.w=0;if((RR&&!a)||(PPOP&&!b))drawVault()})}
+  const LOM=drawVault.lo=loMap();
   const q=vF.q.trim().toLowerCase(),bs=vF.kind==='w'?WB:AB2,isW=vF.kind==='w';
   if((vF.f==='good'||vF.f==='pf'||vF.f==='near')&&!isW)vF.f='';if(vF.f==='weak'&&isW)vF.f='';
   const all=LV.items.filter(x=>bs.includes(x.b));
-  const nc={};all.forEach(x=>nc[x.n]=(nc[x.n]||0)+1);
+  const nc={};all.forEach(x=>nc[x.n]=(nc[x.n]||0)+1);drawVault.nc=nc;const sf=q?sParse(q,isW):[];
   const weak=new Set();if(!isW){const g={};for(const x of all)if(x.st&&!x.x)(g[x.b+'|'+x.cl]=g[x.b+'|'+x.cl]||[]).push(x);
-    for(const l of Object.values(g)){if(l.length<2)continue;const best=Math.max(...l.map(tot));for(const x of l)if(tot(x)<best*.85&&!x.eq&&!['fav','keep'].includes(tagOf(x)))weak.add(x.id)}}
+    for(const l of Object.values(g)){if(l.length<2)continue;const best=Math.max(...l.map(tot));for(const x of l)if(tot(x)<best*.85&&!x.eq&&!LOM.has(x.id)&&!['fav','keep'].includes(tagOf(x)))weak.add(x.id)}}
   const fOk=x=>!vF.f||(vF.f==='weak'?weak.has(x.id):vF.f==='dup'?nc[x.n]>1:vF.f==='good'?!!(rmatch(x)||smatch(x)):vF.f==='near'?!!rnear(x):vF.f==='pf'?hasFavX(x):tagOf(x)===vF.f);
   const snOk=x=>!vF.sn||snOf(x)==vF.sn;
   let kset=null,kjunk=[];if(vF.f==='dup'){kset=new Set();const gr={};for(const x of all)if(nc[x.n]>1)(gr[x.n]=gr[x.n]||[]).push(x);
     const ks=x=>isW?[rmatch(x)||smatch(x)?1:0,x.cr?(x.lv||0)+1:0,x.mw?1:0,x.pl,x.kc||0]:[tot(x),x.mw?1:0,x.pl];
     for(const g of Object.values(gr)){const s=g.map(x=>[ks(x),x]).sort((a,b)=>{for(let i=0;i<a[0].length;i++)if(a[0][i]!==b[0][i])return b[0][i]-a[0][i];return 0});
-      kset.add(s[0][1].id);for(const[,x]of s.slice(1)){const tg=tagOf(x);if(!x.lk&&!x.eq&&tg!=='fav'&&tg!=='keep'&&tg!=='junk')kjunk.push(x)}}}
-  const show=all.filter(x=>(!vF.loc||x.loc===vF.loc)&&fOk(x)&&snOk(x)&&(!q||x.q.includes(q))&&(!vF.el||DMG[x.e]===vF.el)&&(!vF.am||amOf(x)==vF.am));
-  if(isW&&!['pl','new','name'].includes(vF.sort))vF.sort='pl';
+      kset.add(s[0][1].id);for(const[,x]of s.slice(1)){const tg=tagOf(x);if(!x.lk&&!x.eq&&!LOM.has(x.id)&&tg!=='fav'&&tg!=='keep'&&tg!=='junk')kjunk.push(x)}}}
+  const show=all.filter(x=>(!vF.loc||x.loc===vF.loc)&&fOk(x)&&snOk(x)&&(!q||sOk(x,q,sf))&&(!vF.el||DMG[x.e]===vF.el)&&(!vF.am||amOf(x)==vF.am));
+  if(isW&&!['pl','new','name','gr'].includes(vF.sort))vF.sort='pl';
   const sk=vF.sort,sv=x=>sk==='tot'?tot(x):sk==='pl'||sk==='new'||sk==='name'||isW?x.pl:(x.st?.[sk]||0);
   const cnt=l=>all.filter(x=>x.loc===l).length;
   const vn=LV.vn??LV.items.filter(x=>x.loc==='v').length,VMAX=DF?.vmax||700;
-  const tile=x=>{const m=isW&&rmatch(x),tg=TAGS.find(t=>t[0]===tagOf(x));return `<button class="vt${SEL.has(x.id)?' sel':''}${x.x?' x':''}${x.eq?' eq':''}${x.mw?' mw':''}${drawVault.sh?'':' shn'}${LV.op===x.id?' busy':''}" data-id="${x.id}"><span class="ic">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy" decoding="async">`:''}${x.wm?`<img class="wm" src="${BN+x.wm}" alt="" loading="lazy" decoding="async">`:''}<span class="bdg">${m?`<i class="gr" title="Matches a popular roll">★</i>`:''}${isW&&smatch(x)?'<i class="sr" title="Matches your saved roll">⚑</i>':''}${!isW&&weak.has(x.id)?'<i class="wk" title="Low stats for this slot">▼</i>':''}${kset&&kset.has(x.id)?'<i class="kp" title="Best copy: keep this one">KEEP</i>':''}${tg?`<i class="tg ${tg[0]}" title="${tg[2]}">${tg[1]}</i>`:''}${noteOf(x)?'<i class="nt" title="Has a note">✎</i>':''}${isW&&hasFavX(x)?'<i class="pf" title="Has a favourite perk">◆</i>':''}${x.lk?'<i class="lk" title="Locked">🔒</i>':''}</span><em>${esc(x.loc==='v'?'V':locN(x.loc)[0])}</em>${x.pl?`<b>${x.pl}</b>`:''}${x.cr&&x.lv!=null?`<u class="lvb">Lv ${x.lv}</u>`:''}</span><h3>${esc(x.n)}</h3>${isW&&x.sk?`<span class="vtp">${x.sk.filter(s=>/trait/i.test(pq(s.e)[2])&&!/origin/i.test(pq(s.e)[2])).slice(-2).map(s=>pI(s.e)).join('')}</span>`:''}${isW&&vF.f==='near'&&rnear(x)?`<small class="ts nr">needs ${esc(rnear(x).miss)}</small>`:''}${!isW&&x.st?`<small class="ts">${sk==='pl'||sk==='tot'||sk==='new'||sk==='name'?'Total '+tot(x):esc(AST.find(a=>a[0]==sk)[1])+' '+(x.st[sk]||0)}</small>`:''}</button>`};
+  const tile=x=>{const m=isW&&rmatch(x),tg=TAGS.find(t=>t[0]===tagOf(x));return `<button class="vt${SEL.has(x.id)?' sel':''}${x.x?' x':''}${x.eq?' eq':''}${x.mw?' mw':''}${drawVault.sh?'':' shn'}${LV.op===x.id?' busy':''}" data-id="${x.id}"><span class="ic">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy" decoding="async">`:''}${x.wm?`<img class="wm" src="${BN+x.wm}" alt="" loading="lazy" decoding="async">`:''}<span class="bdg">${m?`<i class="gr" title="Matches a popular roll">★</i>`:''}${isW&&smatch(x)?'<i class="sr" title="Matches your saved roll">⚑</i>':''}${!isW&&weak.has(x.id)?'<i class="wk" title="Low stats for this slot">▼</i>':''}${kset&&kset.has(x.id)?'<i class="kp" title="Best copy: keep this one">KEEP</i>':''}${tg?`<i class="tg ${tg[0]}" title="${tg[2]}">${tg[1]}</i>`:''}${drawVault.lo?.has(x.id)?'<i class="ld" title="Used in a loadout">▣</i>':''}${noteOf(x)?'<i class="nt" title="Has a note">✎</i>':''}${isW&&hasFavX(x)?'<i class="pf" title="Has a favourite perk">◆</i>':''}${x.lk?'<i class="lk" title="Locked">🔒</i>':''}</span><em>${esc(x.loc==='v'?'V':locN(x.loc)[0])}</em>${x.pl?`<b>${x.pl}</b>`:''}${x.cr&&x.lv!=null?`<u class="lvb">Lv ${x.lv}</u>`:''}</span><h3>${esc(x.n)}</h3>${isW&&x.sk?`<span class="vtp">${grI(x)}${x.sk.filter(s=>/trait/i.test(pq(s.e)[2])&&!/origin/i.test(pq(s.e)[2])).slice(-2).map(s=>pI(s.e)).join('')}</span>`:''}${isW&&vF.f==='near'&&rnear(x)?`<small class="ts nr">needs ${esc(rnear(x).miss)}</small>`:''}${!isW&&x.st?`<small class="ts">${sk==='pl'||sk==='tot'||sk==='new'||sk==='name'?'Total '+tot(x):esc(AST.find(a=>a[0]==sk)[1])+' '+(x.st[sk]||0)}</small>`:''}</button>`};
   drawVault.tile=tile;if(!drawVault.sh)setTimeout(()=>drawVault.sh=1,50);
-  const kindSeg=`<div class="seg vscr" id="vkind">${[['w','Weapons'],['a','Armor'],['l','Loadouts'],['b','Builder'],['i','Infuse']].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${vF.kind===k}">${l}</button>`).join('')}</div>`;
+  const kindSeg=`<div class="seg vscr" id="vkind">${[['w','Weapons'],['a','Armor'],['t','Best'],['s','Sets'],['l','Loadouts'],['b','Builder'],['i','Infuse']].map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${vF.kind===k}">${l}</button>`).join('')}</div>`;
+  if(vF.kind==='t'||vF.kind==='s'){drawVault.last='';el.innerHTML=`<div class="gh"><h2>${vF.kind==='t'?'Best weapons':'Armor sets'}</h2></div><div class="bar vbar">${kindSeg}</div>${vF.kind==='t'?bestHtml():setsHtml()}`;return}
   if(vF.kind==='i'){el.innerHTML=`<div class="gh"><h2>Infuse</h2></div><div class="bar vbar">${kindSeg}</div>${infHtml()}`;return}
   if(vF.kind==='b'){el.innerHTML=`<div class="gh"><h2>Armor builder</h2></div><div class="bar vbar">${kindSeg}</div>${bldHtml()}`;ddSync();return}
   if(vF.kind==='l'){el.innerHTML=`<div class="gh"><h2>Loadouts</h2></div><div class="bar vbar">${kindSeg}</div>${rndHtml()}${loHtml()}<p class="note">A loadout keeps a character's equipped weapons and armor. Equip moves each piece to that character and puts it on, so do it in orbit or a social space. <button class="lnk" id="vre">Refresh</button></p>`;return}
@@ -1988,19 +2031,20 @@ function drawVault(){
    <div class="vsc">${VMAX-vn<=0?'Your vault is full.':`${VMAX-vn} free.`}${junk||dupx?' To clear space:':''}${junk?` <button class="lnk" data-clean="junk">${junk} tagged junk</button>`:''}${junk&&dupx?' ·':''}${dupx?` <button class="lnk" data-clean="dup">${dupx} extra cop${dupx===1?'y':'ies'}</button>`:''}</div>${(()=>{const rows=LV.chars.map(c=>{const n={};for(const x of LV.items)if(x.loc===c.id&&!x.eq&&(WB.includes(x.b)||AB2.includes(x.b)))n[x.b]=(n[x.b]||0)+1;
      const hi=[...WB,...AB2].filter(b=>(n[b]||0)>=8);return `<div class="csp"><b>${esc(c.c)}</b>${hi.length?hi.map(b=>`<span class="${n[b]>=9?'full':''}">${esc(SLOT[b].replace(' Weapons',''))} ${n[b]}/9</span>`).join(''):'<span class="ok">Room in every slot</span>'}${Object.keys(n).length?`<button class="lnk" data-room="${c.id}"${LV.op?' disabled':''}>Make room</button>`:''}</div>`}).join('');return `<div class="csps">${rows}</div>`})()}${junkOut.length?`<button class="ghost jk" id="junkmv"${LV.op?' disabled':''}>Move ${junkOut.length} junk item${junkOut.length>1?'s':''} to the vault</button>`:''}</div>`;
   const vh=`<div class="gh"><h2>Vault</h2><div class="kpis"><div class="kpi"><b>${vn}</b><span>In vault</span></div>${LV.chars.map(c=>`<div class="kpi"><b>✦${c.pl}</b><span>${esc(c.c)}</span></div>`).join('')}</div></div>
-  <div class="bar vbar"><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="vq" type="search" placeholder="${isW?'Search gear or perks, e.g. Kill Clip':'Search your gear'}" aria-label="Search your gear or perks" autocomplete="off" value="${esc(vF.q)}"></div>
+  <div class="bar vbar"><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="vq" type="search" placeholder="${isW?'e.g. solar hand cannon with frenzy':'e.g. unlocked exotic helmet'}" aria-label="Search your gear or perks" autocomplete="off" value="${esc(vF.q)}"></div>
   ${kindSeg}</div>
-  ${!vF.q?qhHtml('ga-vq','vqh'):''}
+  ${!vF.q?qhHtml('ga-vq','vqh'):''}${sf.length?`<p class="note vsm">Showing: <b>${sf.map(k=>esc(k.l)).join('</b> · <b>')}</b></p>`:''}
   <div class="seg full vscr" id="vflt">${flt.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${vF.f===k}">${esc(l)}</button>`).join('')}</div>
-  ${`<select id="vsort" aria-label="Sort by" hidden>${(isW?[['pl','Power'],['new','Newest first'],['name','Name']]:[['pl','Power'],['new','Newest first'],['tot','Total stats'],...AST.map(a=>[a[0],a[1]])]).map(([k,l])=>`<option value="${k}"${String(vF.sort)===String(k)?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="dd vsd" data-for="vsort" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`}
+  ${`<select id="vsort" aria-label="Sort by" hidden>${(isW?[['pl','Power'],['gr','Roll grade'],['new','Newest first'],['name','Name']]:[['pl','Power'],['new','Newest first'],['tot','Total stats'],...AST.map(a=>[a[0],a[1]])]).map(([k,l])=>`<option value="${k}"${String(vF.sort)===String(k)?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="dd vsd" data-for="vsort" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`}
   ${vF.f==='dup'?`<p class="note">Copies of the same item, side by side. KEEP marks the best copy (good roll, crafted level, masterwork, then power${isW?'':'; for armor, total stats'}). Locked and ♥/✓ tagged copies are never marked junk.</p>${kjunk.length?`<button class="ghost jk" data-kjunk="${kjunk.map(x=>x.id).join(',')}">Tag ${kjunk.length} extra cop${kjunk.length===1?'y':'ies'} as junk</button>`:''}`:''}${vF.f==='weak'?'<p class="note">Armor with total stats 15% or more below your best non-exotic piece for the same slot and class. Equipped and ♥/✓ tagged pieces are skipped.</p>':''}${vF.f==='near'?'<p class="note">Weapons one perk away from a popular roll. The perk they need is under each one: look for another copy with it.</p>':''}${vF.f==='good'?'<p class="note">Weapons with the main perks of a popular PvE or PvP roll (★), or all the perks of one of your saved rolls (⚑).</p>'+(lockable().length?`<button class="ghost jk" id="lockall"${LV.op?' disabled':''}>🔒 Lock all ${lockable().length} unlocked good rolls</button>`:''):''}
   ${isW?`<div class="seg full vel" id="vel">${Object.keys(EL).map(e=>`<button class="chip" data-el="${e}" aria-pressed="${vF.el===e}" aria-label="${e}">${eli(e)}</button>`).join('')}${Object.keys(AMMO).map(a=>`<button class="chip" data-am="${a}" aria-pressed="${vF.am===a}" aria-label="${AMMO[a]}">${ammoI(+a)}</button>`).join('')}</div>`:''}
   ${(()=>{const ss=[...new Set(all.map(snOf))].filter(Boolean).sort((a,b)=>b-a);if(!ss.length)return '';if(vF.sn&&!ss.includes(+vF.sn))vF.sn='';
     return `<div class="vsnr"><span>Season</span><select id="vsn" aria-label="Season" hidden><option value="">All seasons</option>${ss.map(n=>`<option value="${n}"${vF.sn==n?' selected':''}>${esc(snName(n))}</option>`).join('')}</select><button type="button" class="dd" data-for="vsn" aria-haspopup="dialog"><span></span><svg viewBox="0 0 12 8" width="12" height="8"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>`})()}
-  <div class="vtap"><button class="chip vcmp" id="vcmp" aria-pressed="${!!vF.cmp}" title="Smaller tiles">Compact</button><span>Tap to</span><div class="seg" id="vtap"><button class="chip" data-tp="" aria-pressed="${!vF.tap}">Menu</button><button class="chip" data-tp="send" aria-pressed="${vF.tap==='send'}">To ${esc(LV.chars[0]?.c||'main')}</button><button class="chip" data-tp="sel" aria-pressed="${vF.tap==='sel'}">Select</button></div></div>
+  <div class="vopt"><button class="chip" id="vlive" aria-pressed="${LIVE}">${LIVE?'<i class="dot"></i>':''}Live${LIVE?' on':''}</button>${isW?`<button class="chip" id="vgrp" aria-pressed="${!!vF.grp}">By type</button>`:''}<button class="chip vcmp" id="vcmp" aria-pressed="${!!vF.cmp}" title="Smaller tiles">Compact</button></div>
+  <div class="vtap"><span>Tap to</span><div class="seg" id="vtap"><button class="chip" data-tp="" aria-pressed="${!vF.tap}">Menu</button><button class="chip" data-tp="send" aria-pressed="${vF.tap==='send'}">To ${esc(LV.chars[0]?.c||'main')}</button><button class="chip" data-tp="sel" aria-pressed="${vF.tap==='sel'}">Select</button></div></div>
   <div class="seg full" id="vloc">${[['','All'],...LV.chars.map(c=>[c.id,c.c]),['v','Vault']].map(([k,l])=>`<button class="chip" data-l="${k}" aria-pressed="${vF.loc===k}">${esc(l)}<em>${k?cnt(k):all.length}</em></button>`).join('')}</div>
   ${LV.err?`<p class="verr">${esc(LV.err)}</p>`:''}${alert}${space}
-  ${bs.map(b=>{const a=show.filter(x=>x.b===b).sort(vF.f==='dup'?(p,q)=>p.n.localeCompare(q.n)||(!!rmatch(q))-(!!rmatch(p))||q.pl-p.pl:sk==='new'?(p,q)=>q.id.length-p.id.length||(q.id>p.id?1:q.id<p.id?-1:0):sk==='name'?(p,q)=>p.n.localeCompare(q.n)||q.pl-p.pl:(p,q)=>(q.eq-p.eq)||(p.loc==='v')-(q.loc==='v')||sv(q)-sv(p)||q.pl-p.pl);return a.length?`<div class="vs"><h3>${SLOT[b]}<span>${a.length}</span></h3><div class="vg">${a.map(tile).join('')}</div></div>`:''}).join('')||'<div class="empty">Nothing matches.</div>'}
+  ${(isW&&vF.grp?[...new Set(show.map(x=>x.t))].sort():bs).map(b=>{const byT=isW&&vF.grp,a=show.filter(x=>byT?x.t===b:x.b===b).sort(vF.f==='dup'?(p,q)=>p.n.localeCompare(q.n)||(!!rmatch(q))-(!!rmatch(p))||q.pl-p.pl:sk==='new'?(p,q)=>q.id.length-p.id.length||(q.id>p.id?1:q.id<p.id?-1:0):sk==='gr'?(p,q)=>(grade(q)?.v??-1)-(grade(p)?.v??-1)||q.pl-p.pl:sk==='name'?(p,q)=>p.n.localeCompare(q.n)||q.pl-p.pl:(p,q)=>(q.eq-p.eq)||(p.loc==='v')-(q.loc==='v')||sv(q)-sv(p)||q.pl-p.pl);return a.length?`<div class="vs"><h3>${byT?esc(b)+(/s$/.test(b)?'':'s'):SLOT[b]}<span>${a.length}</span></h3><div class="vg">${a.map(tile).join('')}</div></div>`:''}).join('')||'<div class="empty">Nothing matches.</div>'}
   <p class="note">Tap an item to move or equip it. Equipping only works in orbit, the Tower or another social space. Updated ${new Date(LV.at).toLocaleTimeString()}. <button class="lnk" id="vre">Refresh</button> · <button class="lnk" id="vout">Sign out</button></p>`;
   el.classList.toggle('cmp',!!vF.cmp);
   if(vh===drawVault.last&&el.querySelector('#vflt'))return drawSel();drawVault.last=vh;el.innerHTML=vh;drawSel();
@@ -2017,7 +2061,8 @@ function vSheet(x){
   if(w)opts.push(['open',w.h,'See perks & stats']);
   const m=rmatch(x),tg=tagOf(x);
   const perkH=x.sk?.length?`<div class="vpk">${x.sk.map(s=>`<div class="vpc">${[s.e,...s.o.filter(o=>o!==s.e)].map((q,j)=>`<span class="${j?'alt':'on'}" title="${esc(pq(q)[0])}">${pI(q)||esc(pq(q)[0].slice(0,3))}</span>`).join('')}<small>${esc(pq(s.e)[0])}</small></div>`).join('')}</div>`:'';
-  const extra=`${perkH}${rnear(x)?`<div class="vgood nr">◐ One perk from popular ${rnear(x).m==='pve'?'PvE':'PvP'} roll #${rnear(x).r}: needs ${esc(rnear(x).miss)}</div>`:''}${smatch(x)?'<div class="vgood">⚑ Matches one of your saved rolls</div>':''}${m?`<div class="vgood">★ Has the main perks of popular ${[m.pve?'PvE roll #'+m.pve:'',m.pvp?'PvP roll #'+m.pvp:''].filter(Boolean).join(' and ')}</div>`:''}
+  const inL=loMap().get(x.id);
+  const extra=`${perkH}${grHtml(x)}${inL?`<div class="vgood ldn">▣ Used in your loadout “${esc(inL)}”</div>`:''}${rnear(x)?`<div class="vgood nr">◐ One perk from popular ${rnear(x).m==='pve'?'PvE':'PvP'} roll #${rnear(x).r}: needs ${esc(rnear(x).miss)}</div>`:''}${smatch(x)?'<div class="vgood">⚑ Matches one of your saved rolls</div>':''}${m?`<div class="vgood">★ Has the main perks of popular ${[m.pve?'PvE roll #'+m.pve:'',m.pvp?'PvP roll #'+m.pvp:''].filter(Boolean).join(' and ')}</div>`:''}
    ${x.st?`<div class="vst">${AST.map(([hh,n])=>`<div class="sr"><span>${n}</span><span class="b"><i style="width:${Math.min(100,(x.st[hh]||0)/45*100)}%"></i></span><span class="v">${x.st[hh]||0}</span></div>`).join('')}<div class="sr tt"><span>Total</span><span></span><span class="v">${tot(x)}</span></div></div>`:''}
    <div class="vtags">${TAGS.map(([k,i,l])=>`<button data-tag="${k}" aria-pressed="${tg===k}">${i} ${l}</button>`).join('')}<button data-lock="1" aria-pressed="${x.lk}">${x.lk?'🔒 Locked':'🔓 Lock'}</button></div>
    <div class="vnote"><textarea id="vnt" maxlength="300" rows="2" placeholder="Your note, e.g. keep for raids">${esc(noteOf(x))}</textarea><button class="ghost" data-note="1">Save note</button></div>`;
@@ -2030,7 +2075,7 @@ function vSheet(x){
 $('picker').addEventListener('click',e=>{const pk=$('picker');if(pk.dataset.for!=='vault')return;
   const lb=e.target.closest('[data-lock]');if(lb){const x=LV.items.find(y=>y.id===pk.dataset.id);if(x)setLock(x);return}
   const nb=e.target.closest('[data-note]');if(nb){const x=LV.items.find(y=>y.id===pk.dataset.id);if(!x)return;const v=$('vnt').value.trim().slice(0,300);GX.nt[x.id]={v,t:Date.now()};x.q=x.q.replace(/ \u0001.*$/,'')+(v?' \u0001'+v.toLowerCase():'');gxSet();toast(v?'Note saved':'Note removed');const tl=document.querySelector(`#vlt .vt[data-id="${x.id}"]`);if(tl&&drawVault.tile)tl.outerHTML=drawVault.tile(x);return}
-  const tb=e.target.closest('[data-tag]');if(tb){const x=LV.items.find(y=>y.id===pk.dataset.id);if(!x)return;const v=tagOf(x)===tb.dataset.tag?'':tb.dataset.tag;GX.tg[x.id]={v,t:Date.now()};gxSet();vSheet(x);if((vF.f&&vF.f!=='good'&&vF.f!=='dup')||v==='junk'||tb.dataset.tag==='junk')drawVault();else{const tl=document.querySelector(`#vlt .vt[data-id="${x.id}"]`);if(tl)tl.outerHTML=drawVault.tile(x)}return}
+  const tb=e.target.closest('[data-tag]');if(tb){const x=LV.items.find(y=>y.id===pk.dataset.id);if(!x)return;const v=tagOf(x)===tb.dataset.tag?'':tb.dataset.tag;if(v==='junk'){const l=loMap().get(x.id);if(l&&!confirm(`${x.n} is used in your loadout “${l}”. Tag it as junk anyway?`))return}GX.tg[x.id]={v,t:Date.now()};gxSet();vSheet(x);if((vF.f&&vF.f!=='good'&&vF.f!=='dup')||v==='junk'||tb.dataset.tag==='junk')drawVault();else{const tl=document.querySelector(`#vlt .vt[data-id="${x.id}"]`);if(tl)tl.outerHTML=drawVault.tile(x)}return}
   const o=e.target.closest('[data-act]');if(!o)return;
   const x=LV.items.find(y=>y.id===pk.dataset.id);ddClose();if(!x)return;
   if(o.dataset.act==='open')return openOwn(x);act(x,o.dataset.act,o.dataset.to)});
@@ -2063,11 +2108,16 @@ $('vlt').addEventListener('click',e=>{const t=e.target;
   const le=t.closest('[data-loeq]');if(le)return loEquip(le.dataset.loeq);
   const ld=t.closest('[data-lodel]');if(ld){const lo=GX.lo.find(l=>l.id===ld.dataset.lodel);if(lo&&confirm(`Delete the loadout "${lo.n}"?`)){GX.lo=GX.lo.filter(l=>l!==lo);DEL[lo.id]=Date.now();lsSave();gxSet();drawVault()}return}
   const l=t.closest('#vloc .chip');if(l){vF.loc=l.dataset.l;return drawVault()}
+  if(t.closest('#vgrp')){vF.grp=!vF.grp;try{localStorage.setItem('ga-grp',vF.grp?'1':'0')}catch(e){}return drawVault()}
+  if(t.closest('#vlive')){LIVE=!LIVE;try{localStorage.setItem('ga-live',LIVE?'1':'0')}catch(e){}toast(LIVE?'Live mode on: checks for new gear every minute while the site is open':'Live mode off');lvAt=0;drawVault();return liveTick()}
+  const bm=t.closest('[data-bwm]');if(bm){BW.m=bm.dataset.bwm;return drawVault()}
+  const bw=t.closest('[data-bwe]');if(bw)return eqIds(bw.dataset.ids.split(','),chr(bw.dataset.bwe));
+  const sc=t.closest('[data-stc]');if(sc){ST.c=sc.dataset.stc;return drawVault()}
   if(t.closest('#vcmp')){vF.cmp=!vF.cmp;try{localStorage.setItem('ga-cmp',vF.cmp?'1':'0')}catch(e){}el0().classList.toggle('cmp',vF.cmp);t.closest('#vcmp').setAttribute('aria-pressed',vF.cmp);return}
   const tp=t.closest('#vtap .chip');if(tp){vF.tap=tp.dataset.tp;if(vF.tap!=='sel')SEL.clear();return drawVault()}
   const v=t.closest('.vt');if(v&&!LV.op){const x=LV.items.find(y=>y.id===v.dataset.id);if(!x)return;if(vF.tap==='sel'){SEL.has(x.id)?SEL.delete(x.id):SEL.add(x.id);v.classList.toggle('sel',SEL.has(x.id));drawVault.last='';return drawSel()}if(vF.tap==='send'){const m=LV.chars[0];if(!m)return;const to=x.loc===m.id?'v':m.id;if(to!=='v'&&!(x.cl===3||x.cl===m.cls))return toast(`${m.c} can't use that`);return act(x,'mv',to)}vSheet(x)}});
 $('vlt').addEventListener('change',e=>{if(e.target.id==='vsn'){vF.sn=e.target.value;drawVault()}if(e.target.id==='vsort'){vF.sort=e.target.value;drawVault()}if(e.target.id==='bs1'){BF.s1=e.target.value;drawVault()}if(e.target.id==='bs2'){BF.s2=e.target.value;drawVault()}});
-var SEL=new Set();try{vF.cmp=localStorage.getItem('ga-cmp')==='1'}catch(e){}
+var SEL=new Set();try{vF.cmp=localStorage.getItem('ga-cmp')==='1';vF.grp=localStorage.getItem('ga-grp')==='1'}catch(e){}
 function drawSel(){let b=$('selbar');const on=vF.tap==='sel'&&location.hash==='#vault'&&LV.items.length;
   if(!on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='selbar';b.className='selbar';document.body.append(b);
     b.addEventListener('click',e=>{const m=e.target.closest('[data-smv]');if(m)return selMove(m.dataset.smv);if(e.target.closest('[data-sclr]')){SEL.clear();drawVault.last='';drawVault()}if(e.target.closest('[data-sx]')){vF.tap='';SEL.clear();drawVault()}})}
@@ -2092,12 +2142,12 @@ const lockable=()=>LV.items.filter(x=>WB.includes(x.b)&&!x.lk&&(rmatch(x)||smatc
 async function junkMove(){if(LV.op)return;const l=LV.items.filter(x=>tagOf(x)==='junk'&&x.loc!=='v'&&!x.eq);LV.op='junk';drawVault();let n=0;
   for(const x of l){try{await move(x,'v');n++}catch(e){toast(e.message);break}}LV.op=null;toast(`Moved ${n} junk item${n===1?'':'s'} to the vault`);drawVault()}
 /* ---- infuse helper: gear you use that a higher-power item in the same slot could power up ---- */
-function infHtml(){const keep=x=>x.eq||x.x||['fav','keep'].includes(tagOf(x))||(WB.includes(x.b)&&(rmatch(x)||smatch(x)));const prot=x=>keep(x)||x.lk;
+function infHtml(){const keep=x=>x.eq||x.x||['fav','keep'].includes(tagOf(x))||(WB.includes(x.b)&&(rmatch(x)||smatch(x)));const lom=loMap(),prot=x=>keep(x)||x.lk||lom.has(x.id);
   const rows=[];for(const b of [...WB,...AB2]){const its=LV.items.filter(x=>x.b===b&&x.pl);
     for(const t of its.filter(keep)){const fuel=its.filter(f=>f!==t&&f.pl>t.pl&&(WB.includes(b)||f.cl===t.cl||f.cl===3)).sort((p,q)=>(prot(p)-prot(q))||(tagOf(q)==='junk')-(tagOf(p)==='junk')||q.pl-p.pl)[0];
       if(fuel)rows.push({t,f:fuel,g:fuel.pl-t.pl})}}
   rows.sort((a,b)=>b.g-a.g);
-  const it=x=>`<span class="ifi${x.x?' x':''}">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}</b><small>✦${x.pl} · ${esc(x.loc==='v'?'Vault':locN(x.loc))}${prot(x)&&x!==undefined&&!keep(x)?' · locked':''}</small></span></span>`;
+  const it=x=>`<span class="ifi${x.x?' x':''}">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}</b><small>✦${x.pl} · ${esc(x.loc==='v'?'Vault':locN(x.loc))}${prot(x)&&x!==undefined&&!keep(x)?(x.lk?' · locked':' · in a loadout'):''}</small></span></span>`;
   return `${rows.slice(0,40).map(r=>`<button class="ifr" data-ifo="${r.t.id}">${it(r.t)}<span class="ifa">+${r.g}<i>←</i></span>${it(r.f)}</button>`).join('')||'<div class="empty">Nothing to infuse: your gear is already at its best power.</div>'}
   <p class="note">Left: gear you use (equipped, exotic, ♥/✓ tagged or a good roll). Right: a higher-power item in the same slot you could feed into it, picking junk-tagged and unlocked items first. Infusing destroys the item on the right and costs materials, so check before you do it in game.</p>`}
 /* ---- armor builder: best armor set for the stats you care about ---- */
@@ -2129,6 +2179,68 @@ async function eqIds(ids,c){if(LV.op)return;const its=ids.map(i=>LV.items.find(y
     const r=await bapi('/Destiny2/Actions/Items/EquipItems/',{itemIds:its.filter(x=>x.loc===c.id).map(x=>x.id),characterId:c.id,membershipType:LV.mt});
     bad+=(r?.equipResults||[]).filter(q=>q.equipStatus!==1).length;toast(bad?`Equipped, but ${bad} item${bad>1?'s':''} didn't work`:`Equipped on ${c.c}`)}catch(e){toast(e.message)}
   LV.op=null;await loadLive(true)}
+/* extra.json: triumph names, armor sets and PvP maps, fetched the first time a page needs it */
+let EX=null,exP=null;const loadEx=()=>exP=exP||fetch('extra.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>EX=d).catch(e=>{exP=null;throw new Error('Could not load the list. Try again.')});
+/* ---- roll grade: how often the community picks this copy's perks, next to the best pick in each column ---- */
+const GRT=[['S',.88],['A',.72],['B',.5],['C',.3],['D',0]];
+function grade(x){if(!PPOP||!x.pk||x.x)return null;if(x._gp===PPOP&&x._gr===RR)return x._g;x._gp=PPOP;x._gr=RR;x._g=null;
+  const w=byHash[x.h]||W.find(y=>y.n===x.n),po=w&&PPOP[w.h];if(!po)return null;let s=0,t=0,tr=0;const cs=[];
+  w.p.forEach((c,i)=>{const k=ty(c[0]);if(/origin/i.test(k)||c.length<2)return;let m=0,b=0,bp='',mp='';for(const q of c){const v=po[q]||0,n=P[q]?.[0];if(v>m){m=v;mp=n}if(v>b&&x.pk.has(n)){b=v;bp=n}}if(!m)return;
+    const g=/trait/i.test(k)?.4:.1;if(g===.4)tr++;s+=g*b/m;t+=g;cs.push({c:COLN(w,i),b,bp,m,mp})});
+  if(tr<2)return null;const v=s/t,m=rmatch(x);let g=GRT.find(q=>v>=q[1])[0];if(m){if((m.pve===1||m.pvp===1)&&v>=.6)g='S';else if(g>'A'&&g!=='S')g='A'}
+  return x._g={g,v,cs}}
+const grI=x=>{const g=grade(x);return g?`<i class="rgd g${g.g}" title="Roll grade ${g.g}">${g.g}</i>`:''};
+function grHtml(x){const g=grade(x);if(!g)return '';return `<div class="grb">${grI(x)}<div><b>Roll grade ${g.g}</b><small>${g.cs.map(c=>`${esc(c.c)}: ${c.bp?`${esc(c.bp)} ${c.b}%`:'no popular perk'}${c.b<c.m?` (top pick ${esc(c.mp)} ${c.m}%)`:' ✓'}`).join(' · ')}</small></div></div>`}
+/* ---- items used by a loadout, on this site or in the game: id -> loadout name ---- */
+function loMap(){const m=new Map();for(const cid in LV.raw?.characterLoadouts?.data||{})(LV.raw.characterLoadouts.data[cid].loadouts||[]).forEach(l=>(l.items||[]).forEach(q=>{if(q.itemInstanceId&&q.itemInstanceId!=='0')m.set(q.itemInstanceId,(DF?.ld?.n?.[l.nameHash]||'Loadout')+' (in game)')}));
+  for(const l of GX.lo||[])for(const i of l.items||[])m.set(i,l.n);return m}
+/* ---- smart search ---- */
+const TYW=[['Linear Fusion Rifle','linear fusions?(?: rifles?)?|linears?|lfrs?'],['Hand Cannon','hand ?cannons?|hcs?'],['Auto Rifle','auto ?rifles?|autos?|ars?'],['Pulse Rifle','pulse ?rifles?|pulses?'],['Scout Rifle','scout ?rifles?|scouts?'],['Sniper Rifle','sniper ?rifles?|snipers?'],['Trace Rifle','trace ?rifles?|traces?'],['Fusion Rifle','fusion ?rifles?|fusions?'],['Submachine Gun','sub ?-?machine ?guns?|smgs?'],['Machine Gun','machine ?guns?|lmgs?|hmgs?'],['Rocket Launcher','rocket ?launchers?|rockets?'],['Grenade Launcher','grenade ?launchers?|gls?'],['Combat Bow','combat ?bows?|bows?'],['Shotgun','shotguns?|shotties'],['Sidearm','side ?arms?'],['Sword','swords?'],['Glaive','glaives?']];
+const SRL=(()=>{const l=[],a=(re,lab,fn,k)=>l.push({re:new RegExp('(?:\\b(not|no|non|without)[ -]+)?\\b(?:'+re+')(?=$|[^a-z0-9])','i'),lab,fn,k});
+  a('(?:good|god|great)[ -]?rolls?','good rolls',()=>x=>!!(rmatch(x)||smatch(x)),'w');a('grade ([sabcd])|([sabcd])[ -](?:grade|tier|rolls?)',m=>'grade '+(m[2]||m[3]).toUpperCase(),m=>x=>grade(x)?.g===(m[2]||m[3]).toUpperCase(),'w');
+  a('(?:over|above|at least) (\\d{2,4})',m=>'power '+m[2]+' or more',m=>x=>x.pl>=+m[2]);a('(?:under|below) (\\d{2,4})',m=>'power under '+m[2],m=>x=>x.pl<+m[2]);
+  a('unlocked','unlocked',()=>x=>!x.lk);a('locked','locked',()=>x=>x.lk);a('crafted|shaped','crafted',()=>x=>x.cr,'w');a('master ?worked|masterworks?|mw','masterworked',()=>x=>x.mw);
+  a('exotics?','exotic',()=>x=>x.x);a('legendary|legendaries','legendary',()=>x=>!x.x);a('dupes?|duplicates?','duplicates',()=>x=>drawVault.nc?.[x.n]>1);a('junk','junk',()=>x=>tagOf(x)==='junk');a('fav(?:ou?rite)?s?','favourite',()=>x=>tagOf(x)==='fav');a('untagged','untagged',()=>x=>!tagOf(x));
+  a('(?:in|from) (?:a |my )?loadouts?','in a loadout',()=>x=>drawVault.lo?.has(x.id));a('equipped','equipped',()=>x=>x.eq);a('(?:in|from) (?:the |my )?vault','in the vault',()=>x=>x.loc==='v');
+  a('(?:on|from) (?:the |my )?(titan|hunter|warlock)',m=>'on '+m[2][0].toUpperCase()+m[2].slice(1).toLowerCase(),m=>x=>locN(x.loc).toLowerCase()===m[2].toLowerCase());
+  ['Titan','Hunter','Warlock'].forEach((n,i)=>a(n+'s?',n,()=>x=>x.cl===i,'a'));
+  for(const e of Object.keys(EL))a(e,e,()=>x=>DMG[x.e]===e,'w');for(const k in AMMO)a(AMMO[k]+'(?: ammo)?',AMMO[k]+' ammo',()=>x=>amOf(x)==k,'w');
+  for(const[t,r]of TYW)a(r,t,()=>x=>x.t===t,'w');return l})();
+const SSTOP=new Set('with,and,the,a,an,my,that,has,have,is,are,gun,guns,weapon,weapons,armor,armour,in,on,of,for,roll,rolls,perk,perks,all,show,me,or'.split(','));
+function sParse(q,isW){const key=q+(isW?'w':'a');if(sParse.k===key)return sParse.v;let s=' '+q+' ';const f=[];
+  for(const r of SRL){if(r.k&&r.k!==(isW?'w':'a'))continue;const m=s.match(r.re);if(!m)continue;const t=r.fn(m),neg=!!m[1];f.push({l:(neg?'not ':'')+(typeof r.lab==='function'?r.lab(m):r.lab),t:neg?x=>!t(x):t});s=s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)}
+  if(f.length){let neg=false;for(const w of s.split(/[\s,]+/)){if(!w)continue;if(/^(not|no|without)$/.test(w)){neg=true;continue}if(SSTOP.has(w))continue;const n=neg;neg=false;f.push({l:(n?'not ':'')+'“'+w+'”',t:x=>(' '+x.q).includes(' '+w)!==n})}}
+  sParse.k=key;return sParse.v=f}
+function sOk(x,q,f){if(!f.length)return x.q.includes(q);if(f.every(k=>k.t(x)))return true;const i=(' '+x.n.toLowerCase()).indexOf(' '+q);if(i>=0)return true;return /\s/.test(q)&&!!x.pk&&[...x.pk].some(k=>k.toLowerCase()===q)}
+/* ---- best weapons you own, per slot ---- */
+let BW={m:'pve',c:''};
+function bwScore(x,m){if(x._bw!==RR){x._bw=RR;x._bs={}}if(m in x._bs)return x._bs[m];const rs=RR?.[x.h]||RR?.[(byHash[x.h]||W.find(w=>w.n===x.n))?.h];let b=null,rk=0;
+  if(rs&&x.pk)for(const r of rs){if(r[0]!==m)continue;rk++;const tr=[],ot=[];for(const p of r[1])if(p&&!/origin/i.test(P[p]?.[2]||''))(/trait/i.test(P[p]?.[2]||'')?tr:ot).push(P[p]?.[0]);if(tr.length<2)continue;
+    const miss=tr.filter(n=>!x.pk.has(n)),o=ot.length?ot.filter(n=>x.pk.has(n)).length/ot.length:.5,v=(.8*(1-miss.length/tr.length)+.2*o)*(1-.05*(rk-1));if(!b||v>b.v)b={v,rk,miss,n:r[2]||0}}
+  return x._bs[m]=b}
+function bestHtml(){if(!RR)return '<div class="empty">Loading the community rolls…</div>';const c=chr(BW.c)||LV.chars[0];if(!c)return '<div class="empty">No characters found.</div>';BW.c=c.id;const top=[];
+  const secs=WB.map(b=>{const seen=new Set(),l=LV.items.filter(x=>x.b===b&&tagOf(x)!=='junk').map(x=>({x,s:bwScore(x,BW.m)})).filter(o=>o.s&&o.s.miss.length<2).sort((p,q)=>q.s.v-p.s.v||q.s.n-p.s.n||q.x.pl-p.x.pl).filter(o=>!seen.has(o.x.n)&&seen.add(o.x.n)).slice(0,5);if(l[0])top.push(l[0].x.id);
+    return `<div class="vs"><h3>${SLOT[b]}</h3>${l.map(({x,s})=>`<button class="bwr" data-ifo="${x.id}">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}</b><small>${esc(x.t)} · ${x.eq?'equipped on ':''}${esc(locN(x.loc))}</small><small class="${s.miss.length?'nr':'ok'}">${s.miss.length?'Needs '+esc(s.miss[0])+' for':'★ Matches'} ${BW.m==='pve'?'PvE':'PvP'} roll #${s.rk}</small></span>${grI(x)}</button>`).join('')||'<p class="note">Nothing you own here is close to a popular roll yet.</p>'}</div>`}).join('');
+  return `<div class="seg full" id="bwm">${[['pve','PvE'],['pvp','PvP']].map(([k,l])=>`<button class="chip" data-bwm="${k}" aria-pressed="${BW.m===k}">${l}</button>`).join('')}</div>
+  ${top.length?`<div class="lob bwe">${LV.chars.map(k=>`<button class="ghost" data-bwe="${k.id}" data-ids="${top.join(',')}"${LV.op?' disabled':''}>${LV.op==='b'?'Equipping…':`Equip top ${top.length} on ${esc(k.c)}`}</button>`).join('')}</div>`:''}${secs}
+  <p class="note">Ranked by how close your copy is to the community's most recommended rolls. Exotics and junk-tagged weapons are left out.</p>`}
+/* ---- armor sets ---- */
+let ST={c:''};
+function setsHtml(){if(!EX){loadEx().then(()=>drawVault()).catch(e=>toast(e.message));return '<div class="empty">Loading armor sets…</div>'}const c=chr(ST.c)||LV.chars[0];if(!c)return '<div class="empty">No characters found.</div>';
+  if(!EX.sx){EX.sx={};EX.sets.forEach((s,i)=>s[1].forEach(q=>EX.sx[q]=i))}const by={};
+  for(const x of LV.items){const i=EX.sx[x.h];if(i==null||x.cl!==c.cls||!AB2.includes(x.b))continue;const o=by[i]=by[i]||{};if(!o[x.b]||tot(x)>tot(o[x.b]))o[x.b]=x}
+  const l=Object.entries(by).sort((a,b)=>Object.keys(b[1]).length-Object.keys(a[1]).length||EX.sets[a[0]][0].localeCompare(EX.sets[b[0]][0])),SN=['Helmet','Arms','Chest','Legs','Class item'];
+  return `<div class="seg full" id="stc">${LV.chars.map(x=>`<button class="chip" data-stc="${x.id}" aria-pressed="${x.id===c.id}">${esc(x.c)}</button>`).join('')}</div>
+  ${l.map(([i,o])=>{const s=EX.sets[i],n=Object.keys(o).length,miss=AB2.map((b,k)=>o[b]?'':SN[k]).filter(Boolean);return `<div class="bset ast"><div class="bsh"><b>${esc(s[0])}</b><span class="${n===5?'ok':''}">${n===5?'✓ Complete':n+' / 5'}</span></div><div class="asp">${AB2.map((b,k)=>o[b]?`<button data-ifo="${o[b].id}" title="${esc(o[b].n)}" class="${o[b].mw?'mw':''}">${o[b].ic?`<img src="${BN+o[b].ic}" alt="${esc(o[b].n)}" loading="lazy">`:''}</button>`:`<span class="no" title="Missing">${SN[k]}</span>`).join('')}</div>${miss.length?`<small class="nr">Missing: ${miss.join(', ')}</small>`:''}${s[2].map(p=>`<p class="${n>=p[0]?'on':''}"><b>${p[0]} pieces: ${esc(p[1])}</b> ${esc(p[2])}</p>`).join('')}</div>`}).join('')||`<div class="empty">No armor set pieces for your ${esc(c.c)} yet.</div>`}
+  <p class="note">Shows your copy with the most stats for each slot. Gold bonuses are ones you have enough pieces for. Older armor doesn't belong to a set.</p>`}
+/* ---- live mode: a small check every minute, a full reload only when something changed ---- */
+var LIVE=false,lvB=0,lvAt=0;try{LIVE=localStorage.getItem('ga-live')==='1'}catch(e){}
+function lvSig(R){const o=[],a=(k,l)=>{for(const i of l||[])if(i.itemInstanceId)o.push(k+i.itemInstanceId+':'+(i.state||0)+(i.bucketHash===215593132?'p':''))};a('v',R.profileInventory?.data?.items);for(const c in R.characterInventories?.data||{})a(c+'i',R.characterInventories.data[c].items);for(const c in R.characterEquipment?.data||{})a(c+'e',R.characterEquipment.data[c].items);return o.sort().join()}
+const lvIdle=()=>!document.hidden&&!LV.op&&!LV.busy&&!$('picker').classList.contains('on')&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')&&vF.tap!=='sel';
+async function liveTick(){if(!LIVE||lvB||!signed()||!LV.mid||!LV.raw||!lvIdle()||Date.now()-lvAt<45e3)return;lvB=1;lvAt=Date.now();
+  try{const r=await bapi(`/Destiny2/${LV.mt}/Profile/${LV.mid}/?components=102,201,205`);if(lvSig(r)!==lvSig(LV.raw)&&LIVE&&lvIdle()){await loadLive(true,1);const n=LV.nw||[];LV.nw=[];
+    if(n.length){const good=n.filter(x=>rmatch(x)||smatch(x)),x=good[0]||n[0],g=grade(x);toastAct(good.length?`★ Great roll: ${x.n}`:n.length>1?`${n.length} new weapons`:`New: ${x.n}${g?', grade '+g.g:''}`,'See',()=>{const y=LV.items.find(k=>k.id===x.id);if(y)openOwn(y);else{gT='pm';location.hash='#guardian';drawGdn()}})}}}catch(e){}lvB=0}
+setInterval(liveTick,60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)liveTick()});
 /* ---- loadouts ---- */
 function iglHtml(c){const ls=(LV.raw?.characterLoadouts?.data?.[c.id]?.loadouts||[]).map((l,i)=>({l,i,its:(l.items||[]).filter(q=>q.itemInstanceId&&q.itemInstanceId!=='0').map(q=>LV.items.find(y=>y.id===q.itemInstanceId)||null)})).filter(o=>o.its.length);
   if(!ls.length)return '';const D=DF?.ld||{};
