@@ -1299,7 +1299,7 @@ function simHtml(w){if(w.r||!w.f)return '';const own=new Set(LV.items.map(x=>bnm
   return `<div class="sec sim"><h4>Similar weapons</h4><div class="simr">${l.slice(0,15).map(y=>`<button data-sim="${y.h}" class="${own.has(bnm(y.n))?'own':''}"><span class="ic" style="${icn(y)}"></span>${own.has(bnm(y.n))?'<i>✓</i>':''}<small>${esc(y.n)}</small></button>`).join('')}</div><p class="note">Same type, frame and element.${signed()&&LV.items.length?' ✓ = you own it.':''}</p></div>`}
 /* champion it stuns; for the few Bungie hasn't listed, use the value on your own copy if there is one */
 const CHN=[,'Barrier','Overload','Unstoppable'];
-function chI(w){const b=w.b||OWN?.bt||LV.items.find(x=>x.bt&&x.n===w.n)?.bt;return CHN[b]?`<span class="chb" title="Stuns ${CHN[b]} Champions"><img class="el" src="img/b/${b}.png" alt="">${CHN[b]}</span>`:''}
+function chI(w){const b=w.b||OWN?.bt||LV.items.find(x=>x.bt&&x.n===w.n)?.bt;return CHN[b]?`<img class="el chb" src="img/b/${b}.png" alt="${CHN[b]}" title="Stuns ${CHN[b]} Champions">`:''}
 function drawSheet(){
   const w=cur;if(!w)return;if(!PPOP)loadPop();
   const mine=saved.filter(s=>s.w===w.h),inSaved=new Set(mine.flatMap(s=>s.p)),note=$('rn')?.value||'';
@@ -1307,7 +1307,7 @@ function drawSheet(){
   $('pn').innerHTML=`<div class="wp${w.r?' x':''}" style="--ec:${EL[w.e]||'#b47cf0'}"><div class="bgb" style="${shot(w)}"></div>
   <div class="hero2"><i class="shotl" style="${shot(w)}"></i><button class="close" id="cls" aria-label="Close">×</button>
   <div class="hcap"><div class="rar">${w.r?'Exotic':'Legendary'} <i></i> ${esc(w.t)}</div><h2 id="dn">${esc(w.n)}</h2>
-  <div class="hchips"><span>${eli(w.e)}${esc(w.e)}</span><span>${ammoI(w.a)}${AMMO[w.a]||''}</span>${w.f?`<span class="fr">${esc(w.f)}</span>`:''}${chI(w)}${w.c===1?`<span class="crf">Craftable</span>`:''}</div></div>
+  <div class="hchips"><span>${eli(w.e)}${esc(w.e)}</span><span>${ammoI(w.a)}${AMMO[w.a]||''}</span>${w.f?`<span class="fr">${chI(w)}${esc(w.f)}</span>`:''}${w.c===1?`<span class="crf">Craftable</span>`:''}</div></div>
   <span class="ic big" style="${icn(w)}">${wmI(w)}</span></div>
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
   ${w.o?`<div class="wsrc"><span>How to get it</span>${w.o.split('\n').map(x=>`<b>${esc(x)}</b>`).join('')}${/Classic Collector/.test(w.o)?'<small class="ccn">You need to own the season or expansion it came from.</small>':''}</div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
