@@ -27,6 +27,8 @@ jobs:
       - run: python tools/rolls.py
       - run: python tools/rotation.py
       - run: python tools/defs.py
+      - name: Check the new data before it goes live
+        run: python tools/check.py
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
