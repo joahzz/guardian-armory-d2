@@ -99,7 +99,7 @@ for d in best.values():
    'a':d.get('equippingBlock',{}).get('ammoType',0),'f':frame,'p':cols,
    's':stats(d),
    'x':re.sub(r'\s+',' ',d.get('flavorText',''))[:240],
-   'o':src(d),**({'t5':1} if any(e['socketTypeHash']==1236068212 for e in d['sockets']['socketEntries']) else {})})  # t5: has a gear tier slot, so it can drop at Tier 5
+   'o':src(d)})
 out.sort(key=lambda w:w['n'])
 # origin traits: gather them from the current copy of a weapon and any newer one (newer copies can roll extra ones, e.g. Accelerated Assault)
 isO=lambda h:'Origin' in I.get(str(h),{}).get('itemTypeDisplayName','') and 'Enhanced' not in I.get(str(h),{}).get('itemTypeDisplayName','')
