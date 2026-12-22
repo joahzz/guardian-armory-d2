@@ -101,11 +101,10 @@ for d in best.values():
    'x':re.sub(r'\s+',' ',d.get('flavorText',''))[:240],
    'o':src(d)})
 out.sort(key=lambda w:w['n'])
-# where to get it today ('o'), and Bungie's older text when that changed ('oo')
+# where to get it today
 now=sources.build({w['n'] for w in out},L('DestinyVendorDefinition'),I,P)
 for w in out:
-  w['o'],oo=now(w['h'],w['n'],w['o'])
-  if oo:w['oo']=oo
+  w['o']=now(w['h'],w['n'],w['o'])
 # origin traits: gather them from the current copy of a weapon and any newer one (newer copies can roll extra ones, e.g. Accelerated Assault)
 isO=lambda h:'Origin' in I.get(str(h),{}).get('itemTypeDisplayName','') and 'Enhanced' not in I.get(str(h),{}).get('itemTypeDisplayName','')
 ORG={}

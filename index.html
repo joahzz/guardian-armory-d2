@@ -1306,7 +1306,7 @@ function drawSheet(){
   <div class="hchips"><span>${eli(w.e)}${esc(w.e)}</span><span>${ammoI(w.a)}${AMMO[w.a]||''}</span>${w.f?`<span class="fr">${esc(w.f)}</span>`:''}${w.c===1?`<span class="crf">Craftable</span>`:''}</div></div>
   <span class="ic big" style="${icn(w)}">${wmI(w)}</span></div>
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
-  ${w.o?`<div class="wsrc"><span>How to get it</span>${w.o.split('\n').map(x=>`<b>${esc(x)}</b>`).join('')}${/Classic Collector/.test(w.o)?'<small class="ccn">You need to own the season or expansion it came from.</small>':''}${w.oo?`<small class="ccn">Originally: ${esc(w.oo)}</small>`:''}</div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
+  ${w.o?`<div class="wsrc"><span>How to get it</span>${w.o.split('\n').map(x=>`<b>${esc(x)}</b>`).join('')}${/Classic Collector/.test(w.o)?'<small class="ccn">You need to own the season or expansion it came from.</small>':''}</div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
   ${statsHtml(w,1)}${cmpHtml(w)}
   ${OWN?ownHtml(w):`<div class="sec"><h4>Perks</h4>
   <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}${favS().has(P[p]?.[0])?' fv':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}${ppB(w,p)}</button>`).join('')}</div>`).join('')}</div>${PPOP?.[w.h]?'<p class="note ppn">% = how many community roll lists pick that perk for this weapon.</p>':''}
@@ -1383,7 +1383,7 @@ function drawSaved(only){
   const none='<div class="empty">No saved rolls yet. Open a weapon, tap the perks you want and press Save roll.</div>';
   if(drawSaved.g!=='o'||!saved.length){$('slist').classList.remove('grp');$('slist').innerHTML=saved.map(card).join('')||none}
   else{const feat=ROT?[...ROT.raids,...(ROT.dungeons||[])].filter(x=>x.f).map(x=>x.n.toLowerCase()):[];const by={};
-    for(const s of saved){const o=(byHash[s.w]?.o||'Other').split('\n')[0].replace(' (attune to it for more drops)','');(by[o]=by[o]||[]).push(s)}
+    for(const s of saved){const o=(byHash[s.w]?.o||'Other').split('\n')[0].replace('. Attune to it for more drops','');(by[o]=by[o]||[]).push(s)}
     const isF=o=>feat.some(f=>o.toLowerCase().includes(f));
     $('slist').classList.add('grp');
     $('slist').innerHTML=Object.entries(by).sort((a,b)=>isF(b[0])-isF(a[0])||b[1].length-a[1].length).map(([o,ss])=>`<div class="fgrp"><h3 class="fgh"><span>${esc(o)}</span>${isF(o)?'<em>Featured this week</em>':''}<b>${ss.length} roll${ss.length>1?'s':''}</b></h3><div class="rolls">${ss.map(card).join('')}</div></div>`).join('')}

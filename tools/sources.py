@@ -8,7 +8,7 @@ CC={"Presage":["Firefright","Without Remorse","Bump in the Night","Tears of Cont
 "Starcrossed":["Appetence","Scalar Potential","Adhortative","Doomed Petitioner","Imperative","Lethophobia","Optative","Scatter Signal","Subjunctive","Supercluster"],
 "Encore":["Aberrant Action","Chronophage","Corrasion","Faith-Keeper","Ill Omen","Lost Signal","Sightline Survey","Speleologist","Timeworn Wayfarer","Veiled Threat"],
 "Kell's Fall":["Insurmountable","Red Tape","Sovereignty","Heretic's Fervor"]}
-ATT={'Solo Ops':'Portal → Solo Ops','Fireteam Ops':'Portal → Fireteam Ops','Arena Ops':'Portal → Arena Ops','Pinnacle Ops':'Portal → Pinnacle Ops','Crucible Ops':'Portal → Crucible Ops','Gambit Ops':'Gambit','Onslaught':'Onslaught','Trials of Osiris':'Trials of Osiris','Iron Banner':'Iron Banner','Sparrow Racing League':'Sparrow Racing League','Distortions':'Distortions on destinations','World':'World drops'}
+ATT={'Solo Ops':'Just play Solo Ops in the Portal','Fireteam Ops':'Just play Fireteam Ops in the Portal','Arena Ops':'Just play Arena Ops in the Portal','Pinnacle Ops':'Just play Pinnacle Ops in the Portal','Crucible Ops':'Just play Crucible Ops in the Portal','Gambit Ops':'Just play Gambit','Onslaught':'Just play Onslaught','Trials of Osiris':'Just play Trials of Osiris','Iron Banner':'Just play Iron Banner','Sparrow Racing League':'Just play Sparrow Racing League','Distortions':'Just play Distortions on destinations','World':'World drop, from playing almost anything'}
 # weapons refreshed for a place share an origin trait that only drops there
 ORIG={'Ignoble Deeds':'"Shattered Throne" Dungeon','Heretical Behavior':'"Pit of Heresy" Dungeon','Crossing Over':'"Prophecy" Dungeon','Eyes Up':'Exploring the Cosmodrome','Veteran\'s Wisdom':'Exploring the EDZ','Fail-deadly':'Exploring Nessus','Advanced Reflexes':'Exploring the Dreaming City','Winterized Gear':'Exploring Europa','Elliptical Orbit':'Pantheon'}
 NPC={'Commander Zavala':'Commander Zavala','Lord Shaxx':'Lord Shaxx','The Drifter':'the Drifter','Banshee-44':'Banshee-44','Saint-14':'Saint-14','Valus Saladin':'Saladin'}
@@ -25,7 +25,7 @@ def build(names,V,I,P):
   for h,v in V.items():
     d=v['displayProperties'];n=d.get('name') or '';t=d.get('description') or '';its=[x for x in(nm(i['itemHash']) for i in v.get('itemList',[])) if x in names]
     if t.startswith('Attune to an item') and (n.endswith(' Attunement') or 'Kepler' in t):
-      w='Exploring Kepler' if 'Kepler' in t else ATT.get(n[:-11],n[:-11])
+      w='Just play activities on Kepler' if 'Kepler' in t else ATT.get(n[:-11],n[:-11])
       for x in its:att.setdefault(x,w)
     npc=next((NPC[p] for p in par.get(h,()) if p in NPC),None)
     if npc and (n=='Weapons' or n in('Legacy Gear','Legacy Focused Decoding')):
@@ -41,9 +41,9 @@ def build(names,V,I,P):
       for q in [e.get('singleInitialItemHash')]+[x['plugItemHash'] for x in ps]:
         if 'Origin' in (I.get(str(q),{}).get('itemTypeDisplayName') or '') and nm(q) in ORIG:return ORIG[nm(q)]
   def now(h,n,o):
-    """-> (text shown, old text or '')"""
+    """-> text shown"""
     r=[]
-    if n in att:r.append(att[n]+(' (attune to it for more drops)'))
+    if n in att:r.append(att[n]+('. Attune to it for more drops'))
     pl='' if n.endswith('(Adept)') else 'The Pouka Pond on Neomuna' if n=='Epochal Integration' else place(h)
     if pl:r.append(pl)
     if n in cc:r.append(f'Portal → Pinnacle Ops → {cc[n]} → Customize → turn on Classic Collector')
@@ -54,8 +54,8 @@ def build(names,V,I,P):
     if not r and n=='Refurbished A499':r.append('Renegades')
     if r:
       if re.search(r'"[^"]+" (Raid|Dungeon)|^Last Wish raid',o) and o not in r and 'Scourge' not in o:r.append(o)
-      return '\n'.join(r),'' if o in r else o
-    if ex(h):return o,''
-    if o and GONE.search(o) or o=='Season Pass Reward' or n.endswith('(Adept)') and 'Trials' in o:return 'No current way to get it that we know of',o
-    return o,''
+      return '\n'.join(r)
+    if ex(h):return o
+    if o and GONE.search(o) or o=='Season Pass Reward' or n.endswith('(Adept)') and 'Trials' in o:return 'No current way to get it that we know of'
+    return o
   return now
