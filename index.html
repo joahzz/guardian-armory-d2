@@ -1599,13 +1599,16 @@ function gBody2(c,i){
     for(const it of R.profileCurrencies?.data?.items||[]){q[it.itemHash]=(q[it.itemHash]||0)+(it.quantity||0);cur.add(it.itemHash)}
     for(const it of R.profileInventory?.data?.items||[])if(MATB.includes(it.bucketHash))q[it.itemHash]=(q[it.itemHash]||0)+(it.quantity||1);
     const qc={};for(const it of R.characterInventories?.data?.[c.id]?.items||[])if(MATB.includes(it.bucketHash))qc[it.itemHash]=(qc[it.itemHash]||0)+(it.quantity||1);
-    const hs=Object.keys(q).filter(x=>q[x]>0),miss=[...new Set([...hs,...Object.keys(qc)])].filter(x=>!MATD[x]);
+    // Synthweave and Synthcord belong to one class each; the shared list can't be trusted for them, so ask for each character's own amounts
+    if(SYL.r!==R){if(!SYL.p){SYL.p=bapi(`/Destiny2/${LV.mt}/Profile/${LV.mid}/?components=600`).then(r=>r.characterCurrencyLookups?.data||{},()=>({})).then(d=>{SYL.r=R;SYL.d=d;SYL.p=null;drawProf()})}if(!SYL.r)return '<div class="empty">Loading…</div>'}
+    const SY=[[4238733045,3855200273],[4019412287,3107195131],[1498161294,3552107018]],SA=SY.flat().map(String),sw=String(SY[c.cls]?.[0]),qs={};
+    for(const h of SY[c.cls]||[]){const v=SYL.d[c.id]?.itemQuantities,n=v?.[h]??qc[h]??q[h]??(v&&String(h)===sw?0:null);if(n!=null&&(n>0||String(h)===sw))qs[h]=n}
+    const hs=Object.keys(q).filter(x=>q[x]>0&&!SA.includes(x)),miss=[...new Set([...hs,...Object.keys(qc),...Object.keys(qs)])].filter(x=>!MATD[x]);
     if(miss.length&&!gBody.mL){gBody.mL=1;Promise.all(miss.map(x=>defOf('DestinyInventoryItemDefinition',x,MATD))).then(()=>{gBody.mL=0;try{localStorage.setItem('ga-md',JSON.stringify(MATD))}catch(e){}drawProf()});return '<div class="empty">Loading material names…</div>'}
     const row=(x,_,src=q)=>`<div class="mti">${MATD[x]?.ic?`<img src="${BN+MATD[x].ic}" alt="" loading="lazy">`:'<span></span>'}<span>${esc(MATD[x]?.n||'Item')}</span><b>${src[x].toLocaleString()}</b></div>`;
-    const SYN={strap:1,plate:0,bolt:2},syn=x=>{const m=(MATD[x]?.n||'').match(/synthweave (strap|plate|bolt)/i);return m?SYN[m[1].toLowerCase()]:null};
-    const own=hs.filter(x=>syn(x)===c.cls),cc=Object.keys(qc).filter(x=>MATD[x]?.n&&qc[x]>0&&!own.includes(x));
-    const cs=hs.filter(x=>cur.has(+x)&&MATD[x]?.n).sort((a,b)=>q[b]-q[a]),ms=hs.filter(x=>!cur.has(+x)&&MATD[x]?.n&&syn(x)==null).sort((a,b)=>MATD[a].n.localeCompare(MATD[b].n));
-    return `<div class="hist">${own.length||cc.length?`<h4 class="hh">${esc(c.c)} only</h4><div class="mtg">${own.map(x=>row(x)).join('')}${cc.map(x=>row(x,0,qc)).join('')}</div>`:''}<h4 class="hh">Currencies</h4><div class="mtg">${cs.map(x=>row(x)).join('')||'<p class="note">None.</p>'}</div><h4 class="hh">Materials</h4><div class="mtg">${ms.map(x=>row(x)).join('')||'<p class="note">None.</p>'}</div><p class="note">Currencies and materials are shared by all your characters. Synthweave is different for each class (Strap for Hunter, Plate for Titan, Bolt for Warlock), so each character shows only its own.</p></div>`}
+    const own=Object.keys(qs).filter(x=>MATD[x]?.n),cc=Object.keys(qc).filter(x=>MATD[x]?.n&&qc[x]>0&&!SA.includes(x));
+    const cs=hs.filter(x=>cur.has(+x)&&MATD[x]?.n).sort((a,b)=>q[b]-q[a]),ms=hs.filter(x=>!cur.has(+x)&&MATD[x]?.n).sort((a,b)=>MATD[a].n.localeCompare(MATD[b].n));
+    return `<div class="hist">${own.length||cc.length?`<h4 class="hh">${esc(c.c)} only</h4><div class="mtg">${own.map(x=>row(x,0,qs)).join('')}${cc.map(x=>row(x,0,qc)).join('')}</div>`:''}<h4 class="hh">Currencies</h4><div class="mtg">${cs.map(x=>row(x)).join('')||'<p class="note">None.</p>'}</div><h4 class="hh">Materials</h4><div class="mtg">${ms.map(x=>row(x)).join('')||'<p class="note">None.</p>'}</div><p class="note">Currencies and materials are shared by all your characters. Synthweave is different for each class (Strap for Hunter, Plate for Titan, Bolt for Warlock), so each character shows only its own.</p></div>`}
   if(gT==='hist'){const H=HIST[c.id];if(!H){if(i===gSel)setTimeout(()=>loadHist(c),0);return '<div class="empty">Loading recent activity…</div>'}
     if(H==='…')return '<div class="empty">Loading recent activity…</div>';if(H.err)return `<p class="verr">${esc(H.err)}</p>`;
     return `<div class="hist">${H.map(a=>{const v=a.values||{},g=k=>v[k]?.basic?.value,ref=a.activityDetails.referenceId,dir=a.activityDetails.directorActivityHash,nm=(actN(ref)||actN(dir)||'Activity').split(':')[0],sub=actN(dir)&&actN(dir)!==nm?actN(dir):'',pvp=g('standing')!=null&&[5,10,12,15,19,25,31,37,38,48,59,60,61,62,65,68,69,70,71,72,73,74,80,81,84,89,90,91].some(m=>(a.activityDetails.modes||[]).includes(m));
@@ -1630,7 +1633,7 @@ function gBody2(c,i){
     const on=CLAN.m.filter(x=>x.on),off=CLAN.m.filter(x=>!x.on);
     return `<div class="hist"><div class="clh"><b>${esc(CLAN.n)}</b><span><i class="dot"></i>${on.length} online · ${CLAN.m.length} members</span></div>${[...on,...off].map(x=>`<div class="hr"><div><b>${x.on?'<i class="dot"></i>':''}${esc(x.n)}</b><small>${x.on?'Online now':x.last?'Last seen '+ago(x.last*1000):''}</small></div><div class="hv"><small>${x.r}</small></div></div>`).join('')}</div>`}
   return ''}
-let CLAN=null,clanP=null,TOPW=null,topP=null,topF='all',PVPS=null,pvpP=null,MATD={};const MATB=[3865314626,1469714392];
+let CLAN=null,clanP=null,TOPW=null,topP=null,topF='all',PVPS=null,pvpP=null,MATD={};var SYL={r:null,d:{},p:null};const MATB=[3865314626,1469714392];
 try{MATD=JSON.parse(localStorage.getItem('ga-md')||'{}')}catch(e){}
 let PLAY=null,playP=null,WKC=null,wkP=null;
 async function loadWk(){if(wkP)return wkP;wkP=(async()=>{try{const st=ROT?.start?new Date(ROT.start):(()=>{const d=new Date();d.setUTCHours(17,0,0,0);while(d.getUTCDay()!==2||d>new Date())d.setUTCDate(d.getUTCDate()-1);return d})(),d={};
