@@ -1084,6 +1084,8 @@ img.pi{object-fit:cover;border-radius:50%}
 .nrc b{color:var(--exo)}
 .bgo{grid-template-columns:repeat(3,1fr)}.bgo label{min-width:0}.bgo .set .dd{border-color:var(--exo);color:var(--exo)}.bgc{margin:0 0 10px}
 .bsh{gap:10px}.bsh em{font-style:normal;font-size:13px;color:#e8b86a;margin-left:auto}.bsh em.ok{color:#7ee08a}.bst b i{font-style:normal;font-size:11px;margin-left:4px}.bst .met b{color:#7ee08a}.bst .miss b{color:#e8b86a}
+.pkn{margin:0 0 10px}
+.pc h5{flex-direction:column;align-items:center;gap:1px;white-space:nowrap}.pc h5 small{display:block;font-size:9px;letter-spacing:.04em;opacity:.7;text-transform:none;font-weight:600}.pkn b{color:var(--exo)}
 </style>
 </head>
 <body>
@@ -1223,10 +1225,10 @@ function drawList(){
 /* ---- inspect ---- */
 function openOwn(x){
   const w=byHash[x.h]||W.find(y=>y.n===x.n);if(!w)return toast('No details for this one yet');
-  open(w.h);OWN=x;pick={};w.p.forEach((c,i)=>{const s=x.sk?.find(s=>c.includes(s.e));if(s)pick[i]=s.e});drawSheet();$('pn').scrollTop=0}
+  open(w.h);OWN=x;pick={};w.p.forEach((c,i)=>{const s=x.sk?.find(s=>c.includes(s.e));if(s)pick[i]=[s.e]});drawSheet();$('pn').scrollTop=0}
 function open(h){
   const w=byHash[h];if(!w)return;
-  cur=w;OWN=null;pick=hold.pick&&hold.cur==h?hold.pick:{};focusP=null;hold={};
+  cur=w;OWN=null;pick=hold.pick&&hold.cur==h?Object.fromEntries(Object.entries(hold.pick).map(([k,v])=>[k,[].concat(v)])):{};focusP=null;hold={};
   drawSheet();$('sheet').classList.add('on');$('pn').scrollTop=0;
   setTimeout(()=>$('cls')?.focus(),0);
 }
@@ -1243,7 +1245,7 @@ function close(){cur=null;OWN=null;$('sheet').classList.remove('on');if(close.di
 const SHORT={'Rounds Per Minute':'RPM','Airborne Effectiveness':'Airborne','Ammo Generation':'Ammo Gen'};
 function statsHtml(w,fresh){
   if(!w.s?.length)return'';
-  const add={};Object.values(pick).forEach(p=>(P[p]?.[3]||[]).forEach(([i,v])=>add[i]=(add[i]||0)+v));
+  const add={};Object.values(pick).map(l=>l[l.length-1]).forEach(p=>(P[p]?.[3]||[]).forEach(([i,v])=>add[i]=(add[i]||0)+v));
   return `<div class="sec stats${fresh?' fresh':''}" id="stats"><h4>Stats</h4>${w.s.map(([i,v])=>{const n=SHORT[SN[i]]||SN[i];
     if(NUM.has(i))return `<div class="sr"><span>${esc(n)}</span><span></span><span class="v">${v}</span></div>`;
     const d=add[i]||0,t=Math.max(0,Math.min(100,v+d)),lo=Math.min(v,t);
@@ -1273,7 +1275,7 @@ function rollsHtml(w){
   return `<div class="sec rr" id="rr"><h4>Popular rolls</h4>
   ${ms.length>1?`<div class="seg rrm">${ms.map(m=>`<button class="chip" data-rm="${m}" aria-pressed="${rrM===m}">${m==='pve'?'PvE':'PvP'}</button>`).join('')}</div>`:`<div class="rrone">${rrM==='pve'?'PvE':'PvP'}</div>`}
   <div class="rrhd"><span></span><span class="rp" style="--n:${uc.length}">${uc.map(i=>`<span>${esc(COLN(w,i))}</span>`).join('')}</span><span></span></div>
-  ${rs.map((r,k)=>{const on=r[1].every((p,i)=>!p||pick[i]===p);return `<button class="rrow${on?' on':''}" data-rr="${k}"><span class="rk">${k+1}</span><span class="rp" style="--n:${uc.length}">${uc.map(i=>{const p=r[1][i];return p?`<span class="rpk" data-p="${p}">${pic(p)}<em>${esc((P[p]||[])[0])}</em></span>`:'<span class="rpk"></span>'}).join('')}</span><span class="rn"><i style="width:${Math.round(r[2]/top*100)}%"></i><b>${r[2]}</b> pick${r[2]===1?'':'s'}</span></button>`}).join('')}
+  ${rs.map((r,k)=>{const on=r[1].every((p,i)=>!p||pick[i]?.includes(p));return `<button class="rrow${on?' on':''}" data-rr="${k}"><span class="rk">${k+1}</span><span class="rp" style="--n:${uc.length}">${uc.map(i=>{const p=r[1][i];return p?`<span class="rpk" data-p="${p}">${pic(p)}<em>${esc((P[p]||[])[0])}</em></span>`:'<span class="rpk"></span>'}).join('')}</span><span class="rn"><i style="width:${Math.round(r[2]/top*100)}%"></i><b>${r[2]}</b> pick${r[2]===1?'':'s'}</span></button>`}).join('')}
   <p class="rrnote">From the community god-roll list DIM uses. Tap a roll to select its perks.</p></div>`;
 }
 function infoHtml(){
@@ -1283,9 +1285,12 @@ function infoHtml(){
   const fv=favS().has(q[0]);
   return `<div class="info" id="info"><span class="ib">${pI(p)}</span><span><b>${esc(q[0])}</b><small>${esc(q[2])}</small><p>${esc(q[1])}</p><button class="pfb" data-pf="${esc(q[0])}" aria-pressed="${fv}">${fv?'◆ Favourite perk':'◇ Add to favourite perks'}</button></span></div>`;
 }
+/* how many perks one drop can have in a column: only guns that can be Tier 5 get 3; magazines never more than 2 */
+const capN=(w,i)=>w.t5&&/barrel|trait|scope|sight|blade|haft|bowstring|launcher/i.test(ty(w.p[i]?.[0]))&&!/origin/i.test(ty(w.p[i]?.[0]))?3:2;
+const pickL=()=>Object.keys(pick).sort((a,b)=>a-b).flatMap(k=>pick[k]);
 function pickedHtml(){
-  const ks=Object.keys(pick).sort();
-  return `<div class="picked" id="picked">${ks.map(k=>`<span>${pic(pick[k])}${esc((P[pick[k]]||[])[0])}</span>`).join('')}</div>`;
+  const ks=pickL();
+  return `<div class="picked" id="picked">${ks.map(k=>`<span>${pic(k)}${esc((P[k]||[])[0])}</span>`).join('')}</div>`;
 }
 let PPOP=null,ppP=null;const loadPop=()=>ppP=ppP||fetch('perkpop.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{PPOP=d;if(cur&&!OWN)drawSheet()}).catch(()=>{ppP=null});
 const ppB=(w,p)=>{const v=PPOP?.[w.h]?.[p];return v?`<i class="pp${v>=40?' hi':''}" title="${v}% of community roll lists include this perk">${v}%</i>`:''};
@@ -1306,8 +1311,8 @@ function drawSheet(){
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
   ${w.o?`<div class="wsrc"><span>How to get it</span><b>${esc(w.o)}</b></div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
   ${statsHtml(w,1)}${cmpHtml(w)}
-  ${OWN?ownHtml(w):`<div class="sec"><h4>Perks</h4>
-  <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}${favS().has(P[p]?.[0])?' fv':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}${ppB(w,p)}</button>`).join('')}</div>`).join('')}</div>${PPOP?.[w.h]?'<p class="note ppn">% = how many community roll lists pick that perk for this weapon.</p>':''}
+  ${OWN?ownHtml(w):`<div class="sec"><h4>Perks</h4><p class="note pkn">${w.t5?'This gun can drop at <b>Tier 5</b>, so it can have up to 3 perks in a column.':'This gun can\'t be Tier 5, so it can have up to 2 perks in a column.'} Pick what you want, then save: the site looks for a copy that has all of them.</p>
+  <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}${c.length>1?`<small>max ${Math.min(c.length,capN(w,i))}</small>`:'<small>&nbsp;</small>'}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}${favS().has(P[p]?.[0])?' fv':''}" data-c="${i}" data-p="${p}" aria-pressed="${!!pick[i]?.includes(p)}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}${ppB(w,p)}</button>`).join('')}</div>`).join('')}</div>${PPOP?.[w.h]?'<p class="note ppn">% = how many community roll lists pick that perk for this weapon.</p>':''}
   ${infoHtml()}${pickedHtml()}
   ${mine.length?`<p class="note">You have ${mine.length} saved roll${mine.length>1?'s':''} for this weapon. Their perks have a gold dot.</p>`:''}</div>`}
   ${rollsHtml(w)}${simHtml(w)}
@@ -1327,7 +1332,7 @@ function cmpHtml(w){if(!cmp)return'';
   ${ks.map(i=>{const x=a[i],y=b[i],lowBetter=i===1||i===2,bt=(p,q)=>i!==0&&p!=null&&q!=null&&p!==q&&(lowBetter?p<q:p>q);
     return `<div class="cr"><span>${esc(SHORT[SN[i]]||SN[i])}</span><b class="${bt(x,y)?'up':bt(y,x)?'dn':''}">${x??'–'}</b><b class="${bt(y,x)?'up':bt(x,y)?'dn':''}">${y??'–'}</b></div>`}).join('')}</div>
   <p class="note">${esc(w.t)} vs ${esc(cmp.t)}. Base stats; green is better.</p></div>`}
-function upd(){if(OWN)return;const n=Object.keys(pick).length;const b=$('sv');if(b){b.disabled=!n;b.textContent=n?`Save roll (${n})`:'Pick perks'}}
+function upd(){if(OWN)return;const n=pickL().length;const b=$('sv');if(b){b.disabled=!n;b.textContent=n?`Save roll (${n})`:'Pick perks'}}
 $('pn').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='cls')return close();
@@ -1335,21 +1340,22 @@ $('pn').addEventListener('click',e=>{
   if(b.id==='cmpb'||b.id==='cmpx'){if(b.id==='cmpx'||cmp?.h===cur.h)cmp=null;else{cmp=cur;toast('Now open another weapon to compare')}drawSheet();return}
   if(b.id==='clr'){pick={};focusP=null;drawSheet();return}
   if(b.id==='sv'){
-    const w=cur,ps=Object.keys(pick).sort().map(k=>pick[k]);if(!ps.length)return;
+    const w=cur,ps=pickL();if(!ps.length)return;
     addRoll({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),w:w.h,n:w.n,p:ps,note:$('rn').value.slice(0,200),t:Date.now()});
     pick={};focusP=null;$('rn').value='';toast('Roll saved');drawSheet();return;
   }
   if(b.dataset.rm){rrM=b.dataset.rm;$('rr').outerHTML=rollsHtml(cur);return}
-  if(b.dataset.rr!=null){const r=(RR[cur.h]||[]).filter(x=>x[0]===rrM)[+b.dataset.rr];if(!r)return;pick={};r[1].forEach((p,i)=>{if(p)pick[i]=p});focusP=r[1].filter(Boolean).pop()||null;drawSheet();
+  if(b.dataset.rr!=null){const r=(RR[cur.h]||[]).filter(x=>x[0]===rrM)[+b.dataset.rr];if(!r)return;pick={};r[1].forEach((p,i)=>{if(p)pick[i]=[p]});focusP=r[1].filter(Boolean).pop()||null;drawSheet();
     document.querySelectorAll('#pn .pk[aria-pressed=true]').forEach((x,i)=>{x.classList.add('pop');setTimeout(()=>x.classList.remove('pop'),600+i*40)});toast('Roll selected');return}
   if(b.dataset.pf!=null){const n=b.dataset.pf,on=!favS().has(n);GX.pf[n]={v:on?1:0,t:Date.now()};gxSet();$('info').outerHTML=infoHtml();document.querySelectorAll('#pn .pk').forEach(x=>x.classList.toggle('fv',favS().has(pq(x.dataset.p)?.[0])));toast(on?'Added to favourite perks':'Removed from favourite perks');return}
   if(b.dataset.own){focusP=b.dataset.p;$('info').outerHTML=infoHtml();return}
   if(OWN&&b.dataset.rr!=null)return;
   if(b.classList.contains('pk')){
     const c=+b.dataset.c,p=b.dataset.p;
-    if(pick[c]===p){delete pick[c];focusP=p}else{pick[c]=p;focusP=p}
-    b.parentNode.querySelectorAll('.pk').forEach(x=>x.setAttribute('aria-pressed',pick[c]===x.dataset.p));
-    b.classList.remove('pop','unpop');void b.offsetWidth;b.classList.add(pick[c]===p?'pop':'unpop');clearTimeout(b._pt);b._pt=setTimeout(()=>b.classList.remove('pop','unpop'),600);
+    const l=pick[c]||[],on=!l.includes(p);const mx=capN(cur,c);if(on&&l.length>=mx)return toast(`This column can have ${mx} at most. Tap one to remove it first.`);
+    pick[c]=on?[...l,p]:l.filter(q=>q!==p);if(!pick[c].length)delete pick[c];focusP=p;
+    b.parentNode.querySelectorAll('.pk').forEach(x=>x.setAttribute('aria-pressed',!!pick[c]?.includes(x.dataset.p)));
+    b.classList.remove('pop','unpop');void b.offsetWidth;b.classList.add(on?'pop':'unpop');clearTimeout(b._pt);b._pt=setTimeout(()=>b.classList.remove('pop','unpop'),600);
     $('stats')&&($('stats').outerHTML=statsHtml(cur));
     $('info').outerHTML=infoHtml();$('picked').outerHTML=pickedHtml();
     upd();
