@@ -50,5 +50,22 @@ try:
 except Exception as e:print('seasons skipped',e)
 try:vmax=L('DestinyInventoryBucketDefinition')['138197802']['itemCount']
 except Exception:vmax=0
-json.dump({'seals':seals,'col':col,'act':act,'wms':wms,'sns':sns,'vmax':vmax},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
+# in-game loadout names, icons and colours
+ld={}
+try:
+  ld={'n':{h:x['name'] for h,x in L('DestinyLoadoutNameDefinition').items() if x.get('name')},
+      'i':{h:x['iconImagePath'] for h,x in L('DestinyLoadoutIconDefinition').items() if x.get('iconImagePath')},
+      'c':{h:x['colorImagePath'] for h,x in L('DestinyLoadoutColorDefinition').items() if x.get('colorImagePath')}}
+except Exception as e:print('loadouts skipped',e)
+# mods.json: subclass abilities, aspects, fragments and armor mods -> [name, icon, kind]
+KIND=[('supers','Super'),('aspects','Aspect'),('totems','Aspect'),('fragments','Fragment'),('trinkets','Fragment'),('grenades','Grenade'),('melee','Melee'),('class_abilities','Class ability'),('movement','Jump')]
+mods={}
+for h,x in I.items():
+  pc=(x.get('plug') or {}).get('plugCategoryIdentifier','');dp=x.get('displayProperties',{});n=dp.get('name','')
+  if not n or n.startswith('Empty ') or n.endswith('Socket') or 'Deprecated' in (x.get('itemTypeDisplayName') or ''):continue
+  k=next((v for q,v in KIND if q in pc.split('.')),None) or ('Mod' if pc.startswith('enhancements.') else None)
+  if k:mods[h]=[n,dp.get('icon',''),k]
+json.dump(mods,open(OUT+'mods.json','w'),separators=(',',':'),ensure_ascii=False)
+print('mods',len(mods))
+json.dump({'seals':seals,'col':col,'act':act,'wms':wms,'sns':sns,'vmax':vmax,'ld':ld},open(OUT+'defs.json','w'),separators=(',',':'),ensure_ascii=False)
 print('seals',len(seals),'col',len(col),'activities',len(act))
