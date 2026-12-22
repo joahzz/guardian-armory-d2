@@ -1,7 +1,7 @@
 # Rebuilds weapons.json and the weapon/perk image sheets when Bungie's game data changes.
 import sys,os,json,re,urllib.request,urllib.error,concurrent.futures as cf
 sys.path.insert(0,os.path.dirname(__file__))
-import manifest
+import manifest,sources
 from manifest import L
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/';O=ROOT+'img/'
@@ -101,6 +101,11 @@ for d in best.values():
    'x':re.sub(r'\s+',' ',d.get('flavorText',''))[:240],
    'o':src(d)})
 out.sort(key=lambda w:w['n'])
+# where to get it today ('o'), and Bungie's older text when that changed ('oo')
+now=sources.build({w['n'] for w in out},L('DestinyVendorDefinition'),I,P)
+for w in out:
+  w['o'],oo=now(w['h'],w['n'],w['o'])
+  if oo:w['oo']=oo
 # origin traits: gather them from the current copy of a weapon and any newer one (newer copies can roll extra ones, e.g. Accelerated Assault)
 isO=lambda h:'Origin' in I.get(str(h),{}).get('itemTypeDisplayName','') and 'Enhanced' not in I.get(str(h),{}).get('itemTypeDisplayName','')
 ORG={}

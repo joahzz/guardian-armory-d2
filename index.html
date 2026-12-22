@@ -793,6 +793,7 @@ main section.go-r,main section.go-l{will-change:transform,opacity}
 .chars .ch{display:none}
 .chars .ch.on{display:block;animation:rise .25s ease-out}
 }
+.ccn{color:var(--mute);font-size:13px;margin-top:3px}
 .wsrc{margin:14px 18px 4px;padding:10px 14px;border:1px solid #e2bf3a33;border-left:2px solid var(--exo);background:#0c0c0c;display:flex;flex-direction:column;gap:2px}
 .wsrc span{font:600 11px Rajdhani,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}.wsrc b{font-weight:500;color:#f4efe4;font-size:15px}
 @media(min-width:900px){@keyframes secR{from{opacity:0;transform:translate3d(36px,0,0)}}@keyframes secL{from{opacity:0;transform:translate3d(-36px,0,0)}}
@@ -1305,7 +1306,7 @@ function drawSheet(){
   <div class="hchips"><span>${eli(w.e)}${esc(w.e)}</span><span>${ammoI(w.a)}${AMMO[w.a]||''}</span>${w.f?`<span class="fr">${esc(w.f)}</span>`:''}${w.c===1?`<span class="crf">Craftable</span>`:''}</div></div>
   <span class="ic big" style="${icn(w)}">${wmI(w)}</span></div>
   ${w.x?`<blockquote class="lore2">${esc(w.x)}</blockquote>`:''}
-  ${w.o?`<div class="wsrc"><span>How to get it</span><b>${esc(w.o)}</b></div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
+  ${w.o?`<div class="wsrc"><span>How to get it</span>${w.o.split('\n').map(x=>`<b>${esc(x)}</b>`).join('')}${/Classic Collector/.test(w.o)?'<small class="ccn">You need to own the season or expansion it came from.</small>':''}${w.oo?`<small class="ccn">Originally: ${esc(w.oo)}</small>`:''}</div>`:''}${w.c?`<div class="wsrc${w.c===1?' cr':''}"><span>${w.c===1?'Craftable':'Not craftable'}</span><b>${w.c===1?'Unlock its pattern by extracting it from red-border (Deepsight) copies, then craft it at the Enclave.':'This version only drops with random rolls. An older version of it was craftable.'}</b></div>`:''}
   ${statsHtml(w,1)}${cmpHtml(w)}
   ${OWN?ownHtml(w):`<div class="sec"><h4>Perks</h4>
   <div class="pgrid">${w.p.map((c,i)=>`<div class="pc"><h5>${esc(COLN(w,i))}</h5>${c.map(p=>`<button class="pk${inSaved.has(p)?' saved':''}${favS().has(P[p]?.[0])?' fv':''}" data-c="${i}" data-p="${p}" aria-pressed="${pick[i]===p}" aria-label="${esc((P[p]||[])[0])}">${pic(p)||`<span class="nm">${esc((P[p]||[''])[0].slice(0,3))}</span>`}${ppB(w,p)}</button>`).join('')}</div>`).join('')}</div>${PPOP?.[w.h]?'<p class="note ppn">% = how many community roll lists pick that perk for this weapon.</p>':''}
@@ -1369,7 +1370,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg
 /* ---- saved ---- */
 /* closest owned copy of a saved roll: {x, miss:[perk names]} or null if the weapon isn't owned */
 function rollHave(s){const w=byHash[s.w];let b=null;for(const x of LV.items){if(!x.pk||!(x.h==s.w||x.n===(w?.n||s.n)))continue;const miss=(s.p||[]).map(q=>P[q]?.[0]).filter(n=>n&&!x.pk.has(n));if(!b||miss.length<b.miss.length)b={x,miss};if(!miss.length)break}return b}
-function haveHtml(s){const w=byHash[s.w],src=w?.o?`<small>How to get it: ${esc(w.o)}</small>`:'';if(!signed()||!LV.items.length)return src?`<div class="rhv">${src}</div>`:'';const o=rollHave(s);
+function haveHtml(s){const w=byHash[s.w],src=w?.o?`<small>How to get it: ${esc(w.o.split('\n').join('. Or: '))}</small>`:'';if(!signed()||!LV.items.length)return src?`<div class="rhv">${src}</div>`:'';const o=rollHave(s);
   if(o&&!o.miss.length)return `<div class="rhv ok"><b>✓ You have this roll</b><small>${o.x.eq?'Equipped on ':'On '}${esc(locN(o.x.loc))}</small></div>`;
   return `<div class="rhv">${o?`<b>Closest copy is missing ${o.miss.map(esc).join(', ')}</b>`:"<b>You don't own this weapon yet</b>"}${src}</div>`}
 function drawSaved(only){
@@ -1382,7 +1383,7 @@ function drawSaved(only){
   const none='<div class="empty">No saved rolls yet. Open a weapon, tap the perks you want and press Save roll.</div>';
   if(drawSaved.g!=='o'||!saved.length){$('slist').classList.remove('grp');$('slist').innerHTML=saved.map(card).join('')||none}
   else{const feat=ROT?[...ROT.raids,...(ROT.dungeons||[])].filter(x=>x.f).map(x=>x.n.toLowerCase()):[];const by={};
-    for(const s of saved){const o=byHash[s.w]?.o||'Other';(by[o]=by[o]||[]).push(s)}
+    for(const s of saved){const o=(byHash[s.w]?.o||'Other').split('\n')[0].replace(' (attune to it for more drops)','');(by[o]=by[o]||[]).push(s)}
     const isF=o=>feat.some(f=>o.toLowerCase().includes(f));
     $('slist').classList.add('grp');
     $('slist').innerHTML=Object.entries(by).sort((a,b)=>isF(b[0])-isF(a[0])||b[1].length-a[1].length).map(([o,ss])=>`<div class="fgrp"><h3 class="fgh"><span>${esc(o)}</span>${isF(o)?'<em>Featured this week</em>':''}<b>${ss.length} roll${ss.length>1?'s':''}</b></h3><div class="rolls">${ss.map(card).join('')}</div></div>`).join('')}
@@ -1460,10 +1461,10 @@ function loadNews(){if(newsP)return newsP;try{const c=JSON.parse(sessionStorage.
 function drawNews(){const el=$('news');if(!el)return;if(!NEWS){if(LV.key&&location.hash==='#pve')loadNews();el.innerHTML='';return}if(!NEWS.length){el.innerHTML='';return}
   const url=u=>/^https?:/.test(u)?u:BN+u;
   el.innerHTML=`<h3 class="sgh">Bungie news</h3><div class="nws">${NEWS.map(a=>`<a class="nw" href="${esc(url(a.u))}" target="_blank" rel="noopener">${a.i?`<img src="${esc(url(a.i))}" alt="" loading="lazy">`:''}<span><b>${esc(a.t)}</b><small>${new Date(a.d).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${a.s?' · '+esc(a.s):''}</small></span></a>`).join('')}</div>`}
-function lootSrc(o){if(!/raid|dungeon/i.test(o||''))return null;const q=o.match(/"([^"]+?)\.?"/);let n=q?q[1]:o.replace(/^(Acquired from the raid|Found in the)\s*/i,'').replace(/\s*(raid lair|raid|dungeon)\.?$/i,'').trim();return [n,/dungeon/i.test(o)?'d':'r']}
+function lootSrc(o){const cc=(o||'').match(/→ ([^→\n]+) → Customize → turn on Classic Collector/);if(cc)return [cc[1],'m'];o=(o||'').split('\n').find(x=>/raid|dungeon/i.test(x));if(!o)return null;const q=o.match(/"([^"]+?)\.?"/);let n=q?q[1]:o.replace(/^(Acquired from the raid|Found in the)\s*/i,'').replace(/\s*(raid lair|raid|dungeon)\.?$/i,'').trim();return [n,/dungeon/i.test(o)?'d':'r']}
 function drawLoot(){const el=$('loot');if(!el||!W.length)return;const g={};for(const w of W){const s=lootSrc(w.o);if(!s)continue;const o=g[s[0]]=g[s[0]]||{k:s[1],w:[]};const bn=w.n.replace(/\s*\((Adept|Harrowed|Timelost)\)$/,'');if(!o.w.some(y=>y.n.replace(/\s*\((Adept|Harrowed|Timelost)\)$/,'')===bn))o.w.push(w)}
   const ks=Object.keys(g).sort((a,b)=>g[a].k.localeCompare(g[b].k)*-1||a.localeCompare(b));if(!ks.length){el.innerHTML='';return}
-  el.innerHTML=`<h3 class="sgh">Loot tables</h3><p class="note">Tap a raid or dungeon to see the weapons it drops.${signed()?' ✓ marks the ones you have.':''}</p>${ks.map(k=>`<details class="lt" data-lt="${esc(k)}"><summary><b>${esc(k)}</b><small>${g[k].k==='r'?'Raid':'Dungeon'} · ${g[k].w.length} weapons</small></summary><div class="ltb"></div></details>`).join('')}`;
+  el.innerHTML=`<h3 class="sgh">Loot tables</h3><p class="note">Tap one to see the weapons it drops. For exotic missions, go to Portal → Pinnacle Ops → the mission → Customize and turn on Classic Collector first.${signed()?' ✓ marks the ones you have.':''}</p>${ks.map(k=>`<details class="lt" data-lt="${esc(k)}"><summary><b>${esc(k)}</b><small>${{r:'Raid',m:'Exotic mission',d:'Dungeon'}[g[k].k]} · ${g[k].w.length} weapons</small></summary><div class="ltb"></div></details>`).join('')}`;
   drawLoot.g=g}
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details.lt')||!d.open)return;const o=drawLoot.g?.[d.dataset.lt];if(!o)return;const own=new Set(LV.items.map(x=>x.n.replace(/\s*\((Adept|Harrowed|Timelost)\)$/,'')));
   d.querySelector('.ltb').innerHTML=o.w.map(w=>`<button class="lti${own.has(w.n.replace(/\s*\((Adept|Harrowed|Timelost)\)$/,''))?' own':''}" data-h="${w.h}"><span class="ic" style="${icn(w)}"></span><span><b>${esc(w.n)}</b><small>${esc(w.t)}</small></span>${own.has(w.n.replace(/\s*\((Adept|Harrowed|Timelost)\)$/,''))?'<i>✓</i>':''}</button>`).join('')},true);
