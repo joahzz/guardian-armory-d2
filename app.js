@@ -364,10 +364,10 @@ function drawCru(){
     const live=t?.live?'Trials of Osiris is live':ce.length?ce.map(g=>g.n).join(' and ')+' is live':'';
     prep=`<h3 class="rsec">${live?esc(live)+': your best PvP rolls':'Your best PvP rolls'}</h3><div class="pvpb">${best.map(x=>{const r=rmatch(x).pvp;return `<button class="pvr" data-pv="${x.id}">${x.ic?`<img src="${BN+x.ic}" alt="" loading="lazy">`:'<span></span>'}<span><b>${esc(x.n)}</b><small>${esc(x.t)} · ${esc(locN(x.loc))}</small></span><em>PvP roll #${r}</em></button>`}).join('')||'<p class="note">None of your weapons match a popular PvP roll yet.</p>'}</div>`}
   $('cru').innerHTML=`<div class="rot-hd"><h2>PvP</h2><div class="cd">Week of ${fmtD(d.start)}<small>Resets ${new Date(d.end).toLocaleString(undefined,{weekday:'long',hour:'numeric',minute:'2-digit'})}</small></div></div>
-  ${prep}<h3 class="rsec">This week</h3><div class="feat wk">${ce.map(g=>rcard({n:g.n,img:g.img,d:g.d,f:0,ev:1,m:g.m})).join('')}
+  <h3 class="rsec">This week</h3><div class="feat wk">${ce.map(g=>rcard({n:g.n,img:g.img,d:g.d,f:0,ev:1,m:g.m})).join('')}
   ${t?`<div class="trials${t.live?'':' off'}"><div class="rc" style="background-image:url(${encodeURI(t.img)})"><div class="in"><h3>Trials of Osiris</h3><p>${esc(t.d)}</p><div class="bd">${t.live?'<span class="ch">Live now</span>'+t.m.map(m=>`<span>${esc(m)}</span>`).join(''):'<span class="no">Not live right now</span>'}</div>${t.live?'':'<small class="tn">Trials runs from the Friday reset until the weekly reset on the weekends it is scheduled. This card shows Live now once a refresh picks it up.</small>'}</div></div></div>`:''}</div>
   <h3 class="rsec">Playlists</h3><div class="others">${cn.map(g=>rcard({n:g.n,img:g.img,d:g.d,f:0,m:g.x})).join('')||'<div class="empty">No Crucible playlists listed this week.</div>'}</div>
-  <p class="note">The Crucible playlists Bungie lists as available this week, last updated ${new Date(d.updated).toLocaleString()}.</p>`;
+  <p class="note">The Crucible playlists Bungie lists as available this week, last updated ${new Date(d.updated).toLocaleString()}.</p>${prep}`;
 }
 /* ---- weekly checklist: ticks reset each weekly reset ---- */
 function chkRows(){const d=ROT;if(!d)return[];const r=[];
