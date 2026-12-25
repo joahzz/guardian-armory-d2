@@ -412,10 +412,12 @@ async function loadClr(){if(clrP)return clrP;clrP=(async()=>{try{const by={};
 function gTabs(){return `<div class="seg full gtabs vscr">${[['gear','Gear'],['top','Top weapons'],['rec','Records'],['hist','History'],['ppl','Played with'],['clr','Clears'],['drops','Recent drops'],['craft','Crafted'],['play','Play time'],['mat','Materials'],['pm','Postmaster'],['ars','Arsenal'],['clan','Clan']].map(([k,l])=>`<button class="chip" data-gt="${k}" aria-pressed="${gT===k}">${l}</button>`).join('')}</div>`}
 function gBody(c,i){
   if(gT==='top'){if(!TOPW){if(!topP)setTimeout(loadTop,0);return '<div class="empty">Counting your weapon kills…</div>'}if(TOPW.err)return `<p class="verr">${esc(TOPW.err)}</p>`;
-    const by={};for(const[hh,v]of Object.entries(TOPW.all)){const n=byHash[hh]?.n||DEF?.[hh]?.[0];if(!n)continue;by[n]={n,hh,k:v.k,p:v.p,x:1}}
-    for(const x of LV.items)if(WB.includes(x.b)&&!x.x&&x.kc>0){const o=by[x.n];if(o&&o.x)continue;if(o){o.k+=x.kc}else by[x.n]={n:x.n,hh:x.h,k:x.kc,p:null}}
+    const by={};for(const[hh,v]of Object.entries(TOPW.all)){const n=byHash[hh]?.n||DEF?.[hh]?.[0];if(!n)continue;const o=by[n]=by[n]||{n,hh,k:0,p:0,s:0,t:0};if(v.k>o.s)o.hh=hh;o.s+=v.k;o.p+=v.p}
+    for(const x of LV.items)if(WB.includes(x.b)&&x.kc>0){const o=by[x.n]=by[x.n]||{n:x.n,hh:x.h,k:0,p:null,s:0,t:0};o.t+=x.kc}
+    /* Bungie's lifetime stats miss kills the weapon's own tracker has, and the tracker misses older kills: use the higher one */
+    for(const o of Object.values(by))o.k=Math.max(o.s,o.t);
     const l=Object.values(by).sort((a,b)=>b.k-a.k).slice(0,20),mx=l[0]?.k||1,ic=hh=>DEF?.[hh]?.[1];
-    return `<div class="hist">${l.map((x,k)=>{const w=byHash[x.hh]||W.find(y=>y.n===x.n);return `<${w?'button':'div'} class="twr"${w?` data-th="${w.h}"`:''}><i class="twn">${k+1}</i>${ic(x.hh)?`<img src="${BN+ic(x.hh)}" alt="" loading="lazy">`:'<span class="twi"></span>'}<span class="twt"><b>${esc(x.n)}</b><span class="twb"><i style="width:${x.k/mx*100}%"></i></span><small>${x.k.toLocaleString()} kills${x.p!=null&&x.k?` · ${Math.round(x.p/x.k*100)}% precision`:''}</small></span></${w?'button':'div'}>`}).join('')||'<div class="empty">No weapon kills found.</div>'}<p class="note">All characters. Exotics use Bungie's lifetime stats. Legendaries use the kill tracker on the copies you still have, so deleted copies and kills from before the tracker aren't counted.</p></div>`}
+    return `<div class="hist">${l.map((x,k)=>{const w=byHash[x.hh]||W.find(y=>y.n===x.n);return `<${w?'button':'div'} class="twr"${w?` data-th="${w.h}"`:''}><i class="twn">${k+1}</i>${ic(x.hh)?`<img src="${BN+ic(x.hh)}" alt="" loading="lazy">`:'<span class="twi"></span>'}<span class="twt"><b>${esc(x.n)}</b><span class="twb"><i style="width:${x.k/mx*100}%"></i></span><small>${x.k.toLocaleString()} kills${x.p!=null&&x.s?` · ${Math.round(x.p/x.s*100)}% precision`:''}</small></span></${w?'button':'div'}>`}).join('')||'<div class="empty">No weapon kills found.</div>'}<p class="note">All characters, PvE and PvP. Kills come from the trackers on the copies you still have. For exotics, Bungie's lifetime count is used when it's higher. Bungie doesn't share kills from legendaries you've deleted.</p></div>`}
   return gBody2(c,i)}
 function pvpHtml(){if(!PVPS){if(!pvpP&&/^#(pvp|crucible)$/.test(location.hash))setTimeout(loadPvp,0);return '<div class="empty">Loading your last matches…</div>'}if(PVPS.err)return `<p class="verr">${esc(PVPS.err)}</p>`;{
     const m=PVPS.m;if(!m.length)return '<div class="empty">No recent PvP matches.</div>';
@@ -519,7 +521,9 @@ async function loadPlay(){if(playP)return playP;playP=(async()=>{try{const acts=
     cat[k]=(cat[k]||0)+s;tot+=s;const d=Math.floor((now-new Date(a.period))/864e5);if(d>=0&&d<14)days[13-d]+=s}
   PLAY={cat,days,tot,n:acts.length}}catch(e){PLAY={err:e.message}}drawProf()})();return playP}
 async function loadTop(){if(topP)return topP;topP=(async()=>{try{const all={},by={};
-  await Promise.all(LV.chars.map(async c=>{const r=await bapi(`/Destiny2/${LV.mt}/Account/${LV.mid}/Character/${c.id}/Stats/UniqueWeapons/`);const o=by[c.id]={};
+  /* deleted characters' kills still count */
+  const gone=await bapi(`/Destiny2/${LV.mt}/Account/${LV.mid}/Stats/?groups=General`).then(r=>(r.characters||[]).filter(c=>c.deleted&&!LV.chars.some(y=>y.id===c.characterId)).map(c=>({id:c.characterId,del:1})),()=>[]);
+  await Promise.all([...LV.chars,...gone].map(async c=>{let r;try{r=await bapi(`/Destiny2/${LV.mt}/Account/${LV.mid}/Character/${c.id}/Stats/UniqueWeapons/`)}catch(e){if(c.del)return;throw e}const o=by[c.id]={};
     for(const w of r.weapons||[]){const k=w.values?.uniqueWeaponKills?.basic?.value||0,pr=w.values?.uniqueWeaponPrecisionKills?.basic?.value||0;if(!k)continue;o[w.referenceId]={k,p:pr};const a=all[w.referenceId]=all[w.referenceId]||{k:0,p:0};a.k+=k;a.p+=pr}}));
   TOPW={all,by}}catch(e){TOPW={err:e.message}}drawProf()})();return topP}
 async function loadPvp(){if(pvpP)return pvpP;pvpP=(async()=>{try{const m=[];
@@ -780,9 +784,11 @@ async function build(R,D){
   const socks=id=>{const out=[],rp=rps[id]?.plugs||{};(sks[id]?.sockets||[]).forEach((k,i)=>{const e=k.plugHash&&String(k.plugHash);if(!e||!pq(e)||k.isVisible===false)return;
     const o=[...new Set((rp[i]||[]).map(q=>String(q.plugItemHash)).filter(q=>pq(q)))];out.push({e,o:o.length>1?o:[]})});return out};
   const perks=id=>{const s=new Set();for(const k of sks[id]?.sockets||[])if(k.plugHash)s.add(String(k.plugHash));for(const a of Object.values(rps[id]?.plugs||{}))for(const q of a)s.add(String(q.plugItemHash));return s};
-  const plo=ic.plugObjectives?.data||{},KILLO=new Set([73837075,90275515,2579044636]);
-  const objs=id=>{let kc=null,lv=null;const on=new Set((sks[id]?.sockets||[]).map(k=>String(k.plugHash)));
-    for(const[ph,os]of Object.entries(plo[id]?.objectivesPerPlug||{}))for(const o of os){if(o.objectiveHash===3077315735)lv=o.progress;else if(KILLO.has(o.objectiveHash)&&on.has(ph))kc=o.progress}return{kc,lv}};
+  const plo=ic.plugObjectives?.data||{},KILLO=new Set([73837075,90275515,2579044636]),PVPO=new Set([74070459,2439952408,1501870536]);
+  /* kills = Kill Tracker + Crucible Tracker: neither includes the other, whichever one is showing on the weapon */
+  const objs=id=>{let ek=null,pk=null,lv=null;
+    for(const os of Object.values(plo[id]?.objectivesPerPlug||{}))for(const o of os){const v=o.progress||0;if(o.objectiveHash===3077315735)lv=v;else if(KILLO.has(o.objectiveHash))ek=Math.max(ek||0,v);else if(PVPO.has(o.objectiveHash))pk=Math.max(pk||0,v)}
+    return{kc:ek==null&&pk==null?null:(ek||0)+(pk||0),lv}};
   const astat=id=>{const o=sts[id]?.stats;if(!o)return null;const r={};for(const[hh]of AST)r[hh]=o[hh]?.value||0;return r};
   const mk=(it,loc,eq)=>{const d=D[it.itemHash];if(!d||!it.itemInstanceId)return null;const i=inst[it.itemInstanceId]||{},ob=WB.includes(d[4])?objs(it.itemInstanceId):{};
     return {id:it.itemInstanceId,h:it.itemHash,n:d[0],ic:d[1],t:d[2],x:d[3]===6,b:d[4],cl:d[5],e:d[6],wm:(d[8]||[])[it.versionNumber]||d[7]||'',pl:i.primaryStat?.value||0,bt:i.breakerType||0,loc,eq,mw:!!(it.state&4),cr:!!(it.state&8),lk:!!(it.state&1),kc:ob.kc,lv:ob.lv,pk:WB.includes(d[4])?new Set([...perks(it.itemInstanceId)].map(q=>pq(q)?.[0]).filter(Boolean)):null,sk:WB.includes(d[4])?socks(it.itemInstanceId):null,st:AB2.includes(d[4])?astat(it.itemInstanceId):null}};
